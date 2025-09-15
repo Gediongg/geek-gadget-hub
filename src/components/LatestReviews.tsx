@@ -12,10 +12,10 @@ const LatestReviews = () => {
       alt: "iPhone 17 Pro in Sierra Blue"
     },
     {
-      title: "Samsung Galaxy S24 Review", 
-      description: "A comprehensive review of the Samsung Galaxy S24, highlighting its key features and performance.",
+      title: "Samsung Galaxy S25 Review", 
+      description: "A comprehensive review of the Samsung Galaxy S25, highlighting its key features and performance.",
       image: galaxyS24,
-      alt: "Samsung Galaxy S24 in Amber Yellow"
+      alt: "Samsung Galaxy S25 in Amber Yellow"
     },
     {
       title: "Sony A7 IV Camera Review",
