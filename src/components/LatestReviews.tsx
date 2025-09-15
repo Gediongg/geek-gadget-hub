@@ -1,6 +1,6 @@
 import ReviewCard from "./ReviewCard";
 import iphone15 from "@/assets/iphone15.jpg";
-import galaxyS24 from "@/assets/galaxy-s24.jpg";
+import galaxyS25 from "@/assets/galaxy-s25.jpg";
 import sonyA7IV from "@/assets/sony-a7iv.jpg";
 
 const LatestReviews = () => {
@@ -14,7 +14,7 @@ const LatestReviews = () => {
     {
       title: "Samsung Galaxy S25 Review", 
       description: "A comprehensive review of the Samsung Galaxy S25, highlighting its key features and performance.",
-      image: galaxyS24,
+      image: galaxyS25,
       alt: "Samsung Galaxy S25 in Amber Yellow"
     },
     {
