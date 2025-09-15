@@ -1,5 +1,5 @@
 import ReviewCard from "./ReviewCard";
-import iphone15 from "@/assets/iphone15.jpg";
+import iphone17 from "@/assets/iphone17.jpg";
 import galaxyS25 from "@/assets/galaxy-s25.jpg";
 import sonyA7IV from "@/assets/sony-a7iv.jpg";
 
@@ -8,7 +8,7 @@ const LatestReviews = () => {
     {
       title: "iPhone 17 Review",
       description: "The latest iPhone models offer an improved camera system and better battery life.",
-      image: iphone15,
+      image: iphone17,
       alt: "iPhone 17 Pro in Sierra Blue"
     },
     {
