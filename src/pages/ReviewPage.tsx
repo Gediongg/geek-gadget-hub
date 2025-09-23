@@ -122,7 +122,7 @@ const ReviewPage = () => {
             <img 
               src={review.image} 
               alt={review.alt}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
             />
           </div>
         </header>
