@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Footer from "@/components/Footer";
 import iphone17 from "@/assets/iphone17.jpg";
 import galaxyS25 from "@/assets/galaxy-s25.jpg";
 import sonyA7IV from "@/assets/sony-a7iv.jpg";
@@ -100,6 +101,7 @@ const ReviewPage = () => {
             <p className="text-muted-foreground">The review you're looking for doesn't exist.</p>
           </div>
         </div>
+        <Footer />
       </div>
     );
   }
@@ -132,6 +134,7 @@ const ReviewPage = () => {
           />
         </div>
       </div>
+      <Footer />
     </article>
   );
 };
