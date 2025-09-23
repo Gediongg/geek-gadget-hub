@@ -6,7 +6,7 @@ import sonyA7IV from "@/assets/sony-a7iv.jpg";
 const LatestReviews = () => {
   const reviews = [
     {
-      title: "iPhone 17 Review",
+      title: "iPhone Air Review",
       description: "The latest iPhone models offer an improved camera system and better battery life.",
       image: iphone17,
       alt: "iPhone 17 Pro in Sierra Blue"
