@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 interface ReviewCardProps {
   title: string;
   description: string;
@@ -6,6 +8,10 @@ interface ReviewCardProps {
 }
 
 const ReviewCard = ({ title, description, image, alt }: ReviewCardProps) => {
+  const slugify = (text: string) => {
+    return text.toLowerCase().replace(/\s+/g, '-');
+  };
+
   return (
     <article className="bg-white rounded-lg shadow-sm border border-border hover:shadow-md transition-shadow duration-200 overflow-hidden">
       <div className="flex flex-col sm:flex-row">
@@ -23,15 +29,15 @@ const ReviewCard = ({ title, description, image, alt }: ReviewCardProps) => {
           <p className="text-muted-foreground mb-4 leading-relaxed">
             {description}
           </p>
-          <a 
-            href="#" 
+          <Link 
+            to={`/review/${slugify(title)}`}
             className="inline-flex items-center text-primary hover:text-primary/80 font-medium transition-colors duration-200"
           >
             Read more
             <svg className="ml-2 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="m9 18 6-6-6-6"/>
             </svg>
-          </a>
+          </Link>
         </div>
       </div>
     </article>
