@@ -1,6 +1,9 @@
-import { Search } from "lucide-react";
+import { Search, Menu, X } from "lucide-react";
+import { useState } from "react";
 
 const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  
   const navigationItems = [
     "Laptops", 
     "Phones", 
@@ -9,8 +12,10 @@ const Header = () => {
     "Wearables"
   ];
 
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
   return (
-    <header className="bg-white border-b border-border px-4 lg:px-8 py-4">
+    <header className="bg-white border-b border-border px-4 lg:px-8 py-4 relative">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <div className="flex-shrink-0">
@@ -19,7 +24,7 @@ const Header = () => {
           </h1>
         </div>
 
-        {/* Navigation */}
+        {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-8">
           {navigationItems.map((item) => (
             <a
@@ -32,13 +37,40 @@ const Header = () => {
           ))}
         </nav>
 
-        {/* Search Icon */}
-        <div className="flex-shrink-0">
+        {/* Right Side - Search and Mobile Menu Toggle */}
+        <div className="flex items-center gap-2">
           <button className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200">
             <Search size={24} />
           </button>
+          
+          {/* Mobile Menu Toggle */}
+          <button 
+            onClick={toggleMenu}
+            className="md:hidden p-2 text-muted-foreground hover:text-foreground transition-colors duration-200"
+            aria-label="Toggle menu"
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Navigation Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-border shadow-lg z-50">
+          <nav className="px-4 py-4 space-y-4">
+            {navigationItems.map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className="block text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium py-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {item}
+              </a>
+            ))}
+          </nav>
+        </div>
+      )}
     </header>
   );
 };
