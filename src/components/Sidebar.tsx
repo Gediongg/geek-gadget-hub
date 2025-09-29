@@ -45,7 +45,7 @@ const Sidebar = () => {
   return (
     <aside className="space-y-8">
       {/* Popular Reviews Section */}
-      <div className="bg-white p-6 rounded-lg border border-border">
+      <div className="bg-card p-6 rounded-lg border border-border">
         <h3 className="text-xl font-bold text-foreground mb-6">Popular Reviews</h3>
         <div className="space-y-4">
           {popularReviews.map((item, index) => (
@@ -68,7 +68,7 @@ const Sidebar = () => {
       </div>
 
       {/* Subscribe Section */}
-      <div className="bg-white p-6 rounded-lg border border-border">
+      <div className="bg-card p-6 rounded-lg border border-border">
         <h3 className="text-xl font-bold text-foreground mb-4">Subscribe</h3>
         <p className="text-muted-foreground mb-6">
           Get the latest tech reviews and buying guides.
