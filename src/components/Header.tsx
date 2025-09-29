@@ -1,5 +1,6 @@
 import { Search, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,7 +16,7 @@ const Header = () => {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
-    <header className="bg-white border-b border-border px-4 lg:px-8 py-4 relative">
+    <header className="bg-background border-b border-border px-4 lg:px-8 py-4 relative">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <div className="flex-shrink-0">
@@ -37,8 +38,10 @@ const Header = () => {
           ))}
         </nav>
 
-        {/* Right Side - Search and Mobile Menu Toggle */}
+        {/* Right Side - Theme Toggle, Search and Mobile Menu Toggle */}
         <div className="flex items-center gap-2">
+          <ThemeToggle />
+          
           <button className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200">
             <Search size={24} />
           </button>
@@ -56,7 +59,7 @@ const Header = () => {
 
       {/* Mobile Navigation Menu */}
       {isMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-border shadow-lg z-50">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-background border-b border-border shadow-lg z-50">
           <nav className="px-4 py-4 space-y-4">
             {navigationItems.map((item) => (
               <a
