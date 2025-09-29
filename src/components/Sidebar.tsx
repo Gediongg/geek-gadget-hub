@@ -1,21 +1,46 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Star } from "lucide-react";
 
 const Sidebar = () => {
   const popularReviews = [
     {
       title: "Best Smartphones",
-      description: "Our top picks for the best smartphones of 2024."
+      description: "Our top picks for the best smartphones of 2024.",
+      rating: 5,
+      timeAgo: "2 days ago"
     },
     {
       title: "Best Wireless Earbuds", 
-      description: "The best wireless earbuds for clear sound and comfort."
+      description: "The best wireless earbuds for clear sound and comfort.",
+      rating: 4,
+      timeAgo: "4 days ago"
     },
     {
       title: "Comparing Wearables",
-      description: "A detailed comparison of the top wearables in the market."
+      description: "A detailed comparison of the top wearables in the market.",
+      rating: 5,
+      timeAgo: "1 week ago"
     }
   ];
+
+  const renderStars = (rating: number) => {
+    return (
+      <div className="flex items-center gap-1">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <Star
+            key={star}
+            size={14}
+            className={`${
+              star <= rating 
+                ? "fill-primary text-primary" 
+                : "fill-muted text-muted-foreground"
+            }`}
+          />
+        ))}
+      </div>
+    );
+  };
 
   return (
     <aside className="space-y-8">
@@ -29,9 +54,13 @@ const Sidebar = () => {
                 <h4 className="font-medium text-foreground group-hover:text-primary transition-colors duration-200 mb-2">
                   {item.title}
                 </h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground mb-3">
                   {item.description}
                 </p>
+                <div className="flex items-center justify-between">
+                  {renderStars(item.rating)}
+                  <span className="text-xs text-muted-foreground">{item.timeAgo}</span>
+                </div>
               </a>
             </div>
           ))}
