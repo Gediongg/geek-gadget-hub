@@ -1,5 +1,4 @@
 import { Search } from "lucide-react";
-import logo from "@/assets/logo.png";
 
 const Header = () => {
   const navigationItems = [
@@ -14,8 +13,7 @@ const Header = () => {
     <header className="bg-white border-b border-border px-4 lg:px-8 py-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
-        <div className="flex-shrink-0 flex items-center gap-3">
-          <img src={logo} alt="Geek Gadget Logo" className="h-8 w-8" />
+        <div className="flex-shrink-0">
           <h1 className="text-2xl lg:text-3xl font-bold text-foreground">
             GEEK GADGET
           </h1>
