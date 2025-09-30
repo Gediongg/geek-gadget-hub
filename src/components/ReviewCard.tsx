@@ -15,7 +15,7 @@ const ReviewCard = ({ title, description, image, alt }: ReviewCardProps) => {
   return (
     <article className="bg-card rounded-lg shadow-sm border border-border hover:shadow-md transition-shadow duration-200 overflow-hidden">
       <div className="flex flex-col sm:flex-row">
-        <div className="flex-shrink-0 sm:w-32 md:w-40">
+        <div className="flex-shrink-0 sm:w-32 md:w-40 bg-muted/30">
           <img 
             src={image} 
             alt={alt}
