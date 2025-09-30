@@ -35,7 +35,7 @@ const Header = () => {
           <img 
             src={getLogoSrc()} 
             alt="Geek Gadget" 
-            className="h-12 lg:h-16 w-auto"
+            className="h-8 lg:h-10 w-auto"
           />
         </div>
 
