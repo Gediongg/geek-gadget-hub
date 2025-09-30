@@ -1,9 +1,21 @@
 import { Search, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
+import { useTheme } from "./ThemeProvider";
+import logoLight from "@/assets/logo-light.svg";
+import logoDark from "@/assets/logo-dark.svg";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { theme } = useTheme();
+  
+  const getLogoSrc = () => {
+    if (theme === "dark") return logoDark;
+    if (theme === "light") return logoLight;
+    // For system theme, check actual preference
+    const isDarkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    return isDarkMode ? logoDark : logoLight;
+  };
   
   const navigationItems = [
     "Laptops", 
@@ -20,9 +32,11 @@ const Header = () => {
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <div className="flex-shrink-0">
-          <h1 className="text-2xl lg:text-3xl font-bold text-foreground">
-            GEEK GADGET
-          </h1>
+          <img 
+            src={getLogoSrc()} 
+            alt="Geek Gadget" 
+            className="h-10 lg:h-12 w-auto"
+          />
         </div>
 
         {/* Desktop Navigation */}
