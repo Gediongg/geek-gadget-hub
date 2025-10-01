@@ -18,11 +18,9 @@ const Header = () => {
   };
   
   const navigationItems = [
-    "Laptops", 
-    "Phones", 
-    "Tablets", 
-    "Cameras", 
-    "Wearables"
+    "Home", 
+    "Deals", 
+    "Top Review"
   ];
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
