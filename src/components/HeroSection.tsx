@@ -25,7 +25,7 @@ const HeroSection = () => {
               <CarouselContent>
                 {carouselImages.map((image, index) => (
                   <CarouselItem key={index}>
-                    <div className="aspect-square bg-muted/30 rounded-lg">
+                    <div className="aspect-square bg-muted/30 dark:bg-gradient-to-br dark:from-[#0d1117] dark:to-[#1a1f2e] rounded-lg p-6">
                       <img 
                         src={image.src} 
                         alt={image.alt} 
