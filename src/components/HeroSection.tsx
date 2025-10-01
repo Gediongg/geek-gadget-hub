@@ -18,36 +18,44 @@ const HeroSection = () => {
 
   return <section className="bg-background py-12 lg:py-20 px-4 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-          {/* Left side - Product Carousel */}
-          <div className="order-2 lg:order-1 relative">
-            <Carousel className="w-full max-w-md mx-auto lg:max-w-full">
-              <CarouselContent>
-                {carouselImages.map((image, index) => (
-                  <CarouselItem key={index}>
-                    <div className="aspect-square bg-muted/30 rounded-lg">
-                      <img 
-                        src={image.src} 
-                        alt={image.alt} 
-                        className="w-full h-full object-contain rounded-lg" 
-                      />
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
-            </Carousel>
-          </div>
+        <div className="relative">
+          <Carousel className="w-full">
+            <CarouselContent>
+              {carouselImages.map((image, index) => (
+                <CarouselItem key={index}>
+                  <div className="bg-gradient-to-br from-secondary to-secondary/80 rounded-2xl p-6 shadow-lg">
+                    <div className="flex flex-col lg:flex-row items-center gap-8">
+                      {/* Image section */}
+                      <div className="relative w-full lg:w-1/2 flex justify-center items-center">
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          className="rounded-xl drop-shadow-2xl object-contain mix-blend-screen max-h-[400px]"
+                        />
+                      </div>
 
-          {/* Right side - Content */}
-          <div className="order-1 lg:order-2 space-y-6">
-            <h2 className="text-3xl lg:text-5xl font-bold text-foreground leading-tight">Best Gadgets of 2025</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">A comprehensive roundup of the best tech gadgets on the market in 2025. From smartphones to cameras and laptops, we've tested them all to help you make the perfect choice.</p>
-            <Button size="lg" className="text-lg px-8 py-4">
-              Read More
-            </Button>
-          </div>
+                      {/* Text section */}
+                      <div className="w-full lg:w-1/2 text-foreground">
+                        <h2 className="text-3xl lg:text-4xl font-bold mb-3">
+                          Best Gadgets of 2025
+                        </h2>
+                        <p className="text-muted-foreground mb-6 text-base lg:text-lg">
+                          A comprehensive roundup of the best tech gadgets on the market in 2025. 
+                          From smartphones to cameras and laptops, we've tested them all to help 
+                          you make the perfect choice.
+                        </p>
+                        <Button size="lg" className="px-8 py-3">
+                          Read More
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="left-2" />
+            <CarouselNext className="right-2" />
+          </Carousel>
         </div>
       </div>
     </section>;
