@@ -29,8 +29,8 @@ const Header = () => {
 
   return (
     <header className="bg-background border-b border-border px-4 lg:px-8 py-4 relative">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Logo */}
+      <div className="max-w-7xl mx-auto grid grid-cols-3 items-center gap-4">
+        {/* Logo - Left */}
         <div className="flex-shrink-0">
           <img 
             src={getLogoSrc()} 
@@ -39,8 +39,8 @@ const Header = () => {
           />
         </div>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-8">
+        {/* Desktop Navigation - Center */}
+        <nav className="hidden md:flex items-center justify-center space-x-8">
           {navigationItems.map((item) => (
             <a
               key={item}
@@ -53,7 +53,7 @@ const Header = () => {
         </nav>
 
         {/* Right Side - Theme Toggle, Search and Mobile Menu Toggle */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2">
           <ThemeToggle />
           
           <button className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200">
