@@ -40,25 +40,25 @@ const Header = () => {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
-    <header className="bg-background border-b border-border px-4 lg:px-8 py-4 relative">
+    <header className="sticky top-0 bg-background/80 backdrop-blur-md border-b border-border/40 px-4 lg:px-8 py-3 relative z-50 shadow-sm">
       <div className="max-w-7xl mx-auto grid grid-cols-3 items-center gap-4">
         {/* Navigation Icon & Logo - Left */}
-        <div className="flex items-center gap-2 flex-shrink-0">
+        <div className="flex items-center gap-3 flex-shrink-0">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button 
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200"
+                className="p-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300 hover:scale-105 active:scale-95"
                 aria-label="Categories menu"
               >
-                <Menu size={24} />
+                <Menu size={22} />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="bg-background border-border z-50">
+            <DropdownMenuContent className="bg-background/95 backdrop-blur-sm border-border shadow-lg z-50 min-w-[180px] animate-in fade-in-0 zoom-in-95">
               {categoryItems.map((item) => (
                 <DropdownMenuItem key={item} asChild>
                   <a
                     href={`#${item.toLowerCase()}`}
-                    className="cursor-pointer"
+                    className="cursor-pointer font-medium hover:bg-accent transition-colors"
                   >
                     {item}
                   </a>
@@ -69,19 +69,20 @@ const Header = () => {
           <img 
             src={getLogoSrc()} 
             alt="Geek Gadget" 
-            className="h-15 lg:h-20 w-auto"
+            className="h-12 lg:h-16 w-auto transition-transform hover:scale-105 duration-300"
           />
         </div>
 
         {/* Desktop Navigation - Center */}
-        <nav className="hidden md:flex items-center justify-center space-x-8">
+        <nav className="hidden md:flex items-center justify-center gap-1">
           {navigationItems.map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
-              className="text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
+              className="px-4 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300 relative group"
             >
               {item}
+              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary group-hover:w-3/4 transition-all duration-300"></span>
             </a>
           ))}
         </nav>
@@ -90,23 +91,23 @@ const Header = () => {
         <div className="flex items-center justify-end gap-2">
           <ThemeToggle />
           
-          <button className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200">
-            <Search size={24} />
+          <button className="p-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300 hover:scale-105 active:scale-95">
+            <Search size={22} />
           </button>
         </div>
       </div>
 
       {/* Mobile Navigation Menu */}
       {isMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-background border-b border-border shadow-lg z-50">
-          <nav className="px-4 py-4 space-y-4">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-md border-b border-border shadow-xl z-50 animate-in slide-in-from-top duration-300">
+          <nav className="px-4 py-6 space-y-6">
             <div className="mb-4">
-              <h3 className="text-sm font-semibold text-foreground mb-2">Navigation</h3>
+              <h3 className="text-xs font-bold text-foreground/60 uppercase tracking-wider mb-3">Navigation</h3>
               {navigationItems.map((item) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className="block text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium py-2"
+                  className="block text-foreground hover:text-primary hover:translate-x-2 transition-all duration-300 font-medium py-2.5 px-3 rounded-lg hover:bg-accent/50"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item}
@@ -114,12 +115,12 @@ const Header = () => {
               ))}
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-foreground mb-2">Categories</h3>
+              <h3 className="text-xs font-bold text-foreground/60 uppercase tracking-wider mb-3">Categories</h3>
               {categoryItems.map((item) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className="block text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium py-2"
+                  className="block text-foreground hover:text-primary hover:translate-x-2 transition-all duration-300 font-medium py-2.5 px-3 rounded-lg hover:bg-accent/50"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item}
