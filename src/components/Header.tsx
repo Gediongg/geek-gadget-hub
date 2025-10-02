@@ -30,8 +30,15 @@ const Header = () => {
   return (
     <header className="bg-background border-b border-border px-4 lg:px-8 py-4 relative">
       <div className="max-w-7xl mx-auto grid grid-cols-3 items-center gap-4">
-        {/* Logo - Left */}
-        <div className="flex-shrink-0">
+        {/* Navigation Icon & Logo - Left */}
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <button 
+            onClick={toggleMenu}
+            className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200"
+            aria-label="Toggle navigation"
+          >
+            <Menu size={24} />
+          </button>
           <img 
             src={getLogoSrc()} 
             alt="Geek Gadget" 
@@ -52,21 +59,12 @@ const Header = () => {
           ))}
         </nav>
 
-        {/* Right Side - Theme Toggle, Search and Mobile Menu Toggle */}
+        {/* Right Side - Theme Toggle & Search */}
         <div className="flex items-center justify-end gap-2">
           <ThemeToggle />
           
           <button className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200">
             <Search size={24} />
-          </button>
-          
-          {/* Mobile Menu Toggle */}
-          <button 
-            onClick={toggleMenu}
-            className="md:hidden p-2 text-muted-foreground hover:text-foreground transition-colors duration-200"
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
