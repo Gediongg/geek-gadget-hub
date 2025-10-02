@@ -4,13 +4,6 @@ import { ThemeToggle } from "./ThemeToggle";
 import { useTheme } from "./ThemeProvider";
 import logoLight from "@/assets/logo-light.svg";
 import logoDark from "@/assets/logo-dark.svg";
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -25,17 +18,19 @@ const Header = () => {
   };
   
   const navigationItems = [
-    "Home", 
-    "Deals", 
-    "Top Review"
+    "Laptops", 
+    "Phones", 
+    "Tablets", 
+    "Cameras", 
+    "Wearables"
   ];
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
     <header className="bg-background border-b border-border px-4 lg:px-8 py-4 relative">
-      <div className="max-w-7xl mx-auto grid grid-cols-3 items-center gap-4">
-        {/* Left - Logo */}
+      <div className="max-w-7xl mx-auto flex items-center justify-between">
+        {/* Logo */}
         <div className="flex-shrink-0">
           <img 
             src={getLogoSrc()} 
@@ -44,27 +39,24 @@ const Header = () => {
           />
         </div>
 
-        {/* Center - Desktop Navigation */}
-        <NavigationMenu className="hidden md:flex justify-center">
-          <NavigationMenuList>
-            {navigationItems.map((item) => (
-              <NavigationMenuItem key={item}>
-                <NavigationMenuLink 
-                  href={`#${item.toLowerCase().replace(/\s+/g, '-')}`}
-                  className={navigationMenuTriggerStyle()}
-                >
-                  {item}
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
-          </NavigationMenuList>
-        </NavigationMenu>
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center space-x-8">
+          {navigationItems.map((item) => (
+            <a
+              key={item}
+              href={`#${item.toLowerCase()}`}
+              className="text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
+            >
+              {item}
+            </a>
+          ))}
+        </nav>
 
-        {/* Right - Theme Toggle, Search and Mobile Menu Toggle */}
-        <div className="flex items-center gap-2 justify-end">
+        {/* Right Side - Theme Toggle, Search and Mobile Menu Toggle */}
+        <div className="flex items-center gap-2">
           <ThemeToggle />
           
-          <button className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200" aria-label="Search">
+          <button className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200">
             <Search size={24} />
           </button>
           
