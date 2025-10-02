@@ -4,6 +4,12 @@ import { ThemeToggle } from "./ThemeToggle";
 import { useTheme } from "./ThemeProvider";
 import logoLight from "@/assets/logo-light.svg";
 import logoDark from "@/assets/logo-dark.svg";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -17,12 +23,18 @@ const Header = () => {
     return isDarkMode ? logoDark : logoLight;
   };
   
-  const navigationItems = [
+  const categoryItems = [
     "Laptops", 
     "Phones", 
     "Tablets", 
     "Cameras", 
     "Wearables"
+  ];
+
+  const navigationItems = [
+    "Home",
+    "Deals",
+    "Top Review"
   ];
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
@@ -32,13 +44,28 @@ const Header = () => {
       <div className="max-w-7xl mx-auto grid grid-cols-3 items-center gap-4">
         {/* Navigation Icon & Logo - Left */}
         <div className="flex items-center gap-2 flex-shrink-0">
-          <button 
-            onClick={toggleMenu}
-            className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200"
-            aria-label="Toggle navigation"
-          >
-            <Menu size={24} />
-          </button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button 
+                className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200"
+                aria-label="Categories menu"
+              >
+                <Menu size={24} />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="bg-background border-border z-50">
+              {categoryItems.map((item) => (
+                <DropdownMenuItem key={item} asChild>
+                  <a
+                    href={`#${item.toLowerCase()}`}
+                    className="cursor-pointer"
+                  >
+                    {item}
+                  </a>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
           <img 
             src={getLogoSrc()} 
             alt="Geek Gadget" 
@@ -73,16 +100,32 @@ const Header = () => {
       {isMenuOpen && (
         <div className="md:hidden absolute top-full left-0 right-0 bg-background border-b border-border shadow-lg z-50">
           <nav className="px-4 py-4 space-y-4">
-            {navigationItems.map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className="block text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium py-2"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {item}
-              </a>
-            ))}
+            <div className="mb-4">
+              <h3 className="text-sm font-semibold text-foreground mb-2">Navigation</h3>
+              {navigationItems.map((item) => (
+                <a
+                  key={item}
+                  href={`#${item.toLowerCase()}`}
+                  className="block text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium py-2"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {item}
+                </a>
+              ))}
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-foreground mb-2">Categories</h3>
+              {categoryItems.map((item) => (
+                <a
+                  key={item}
+                  href={`#${item.toLowerCase()}`}
+                  className="block text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium py-2"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {item}
+                </a>
+              ))}
+            </div>
           </nav>
         </div>
       )}
