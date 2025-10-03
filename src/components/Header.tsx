@@ -43,7 +43,7 @@ const Header = () => {
     <header className="sticky top-0 bg-background/80 backdrop-blur-md border-b border-border/40 px-4 lg:px-8 py-3 relative z-50 shadow-sm">
       <div className="max-w-7xl mx-auto grid grid-cols-3 items-center gap-4">
         {/* Navigation Icon & Logo - Left */}
-        <div className="flex items-center gap-3 flex-shrink-0">
+        <div className="flex items-center gap-2 flex-shrink-0">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button 
@@ -69,7 +69,7 @@ const Header = () => {
           <img 
             src={getLogoSrc()} 
             alt="Geek Gadget" 
-            className="h-12 lg:h-16 w-auto transition-transform hover:scale-105 duration-300"
+            className="h-9 lg:h-11 w-auto transition-transform hover:scale-105 duration-300"
           />
         </div>
 
