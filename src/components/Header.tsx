@@ -66,11 +66,13 @@ const Header = () => {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <img 
-            src={getLogoSrc()} 
-            alt="Geek Gadget" 
-            className="h-12 lg:h-16 w-auto transition-transform hover:scale-105 duration-300"
-          />
+          <div className="flex-shrink-0">
+            <img 
+              src={getLogoSrc()} 
+              alt="Geek Gadget" 
+              className="h-16 lg:h-20 w-auto" 
+            />
+          </div>
         </div>
 
         {/* Desktop Navigation - Center */}
