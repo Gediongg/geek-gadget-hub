@@ -40,20 +40,20 @@ const Header = () => {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
-    <header className="bg-background border-b border-border px-4 lg:px-8 py-4 relative">
+    <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50 px-4 lg:px-8 py-4 transition-all duration-300">
       <div className="max-w-7xl mx-auto grid grid-cols-3 items-center gap-4">
         {/* Navigation Icon & Logo - Left */}
         <div className="flex items-center gap-2 flex-shrink-0">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button 
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200"
+                className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300"
                 aria-label="Categories menu"
               >
                 <Menu size={24} />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="bg-background border-border z-50">
+            <DropdownMenuContent className="bg-background/95 backdrop-blur-md border-border z-50 shadow-lg">
               {categoryItems.map((item) => (
                 <DropdownMenuItem key={item} asChild>
                   <a
@@ -79,9 +79,10 @@ const Header = () => {
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
-              className="text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
+              className="relative text-muted-foreground hover:text-foreground transition-all duration-300 font-medium group"
             >
               {item}
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </nav>
@@ -90,7 +91,7 @@ const Header = () => {
         <div className="flex items-center justify-end gap-2">
           <ThemeToggle />
           
-          <button className="p-2 text-muted-foreground hover:text-foreground transition-colors duration-200">
+          <button className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300">
             <Search size={24} />
           </button>
         </div>
@@ -98,7 +99,7 @@ const Header = () => {
 
       {/* Mobile Navigation Menu */}
       {isMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-background border-b border-border shadow-lg z-50">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-md border-b border-border/50 shadow-lg z-50 animate-in slide-in-from-top duration-300">
           <nav className="px-4 py-4 space-y-4">
             <div className="mb-4">
               <h3 className="text-sm font-semibold text-foreground mb-2">Navigation</h3>
@@ -106,7 +107,7 @@ const Header = () => {
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className="block text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium py-2"
+                  className="block text-muted-foreground hover:text-foreground hover:bg-accent/50 rounded-lg px-3 transition-all duration-300 font-medium py-2"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item}
@@ -119,7 +120,7 @@ const Header = () => {
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className="block text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium py-2"
+                  className="block text-muted-foreground hover:text-foreground hover:bg-accent/50 rounded-lg px-3 transition-all duration-300 font-medium py-2"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item}
