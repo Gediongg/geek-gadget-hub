@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import iphone17 from "@/assets/iphone17.jpg";
-import galaxyS25 from "@/assets/galaxy-s25.jpg";
+import galaxyS25Ultra from "@/assets/galaxy-s25-ultra.png";
 import sonyA7IV from "@/assets/sony-a7iv.jpg";
 
 const ReviewPage = () => {
@@ -34,8 +34,8 @@ const ReviewPage = () => {
     },
     "samsung-galaxy-s25-ultra-review": {
       title: "Samsung Galaxy S25 Ultra Review",
-      image: galaxyS25,
-      alt: "Samsung Galaxy S25 in Amber Yellow",
+      image: galaxyS25Ultra,
+      alt: "Samsung Galaxy S25 Ultra in Titanium Black with S Pen",
       content: `
         <h2>Revolutionary Design</h2>
         <p>The Samsung Galaxy S25 introduces a bold new design language with its vibrant Amber Yellow finish. The refined curves and premium materials create a device that's both beautiful and functional.</p>
