@@ -3,7 +3,7 @@ import Sidebar from "./Sidebar";
 
 const MainContent = () => {
   return (
-    <main className="py-12 lg:py-16 px-4 lg:px-8">
+    <main className="bg-muted/30 py-12 lg:py-16 px-4 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
           {/* Left Column - Latest Reviews */}

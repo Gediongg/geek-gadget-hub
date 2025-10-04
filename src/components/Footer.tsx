@@ -4,7 +4,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
   
   return (
-    <footer className="border-t border-border/30">
+    <footer className="bg-card border-t border-border">
       <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 lg:py-12">
         <div className="flex flex-col items-center space-y-6">
           {/* Logo/Brand */}
