@@ -13,7 +13,7 @@ const LatestReviews = () => {
     },
     {
       title: "Samsung Galaxy S25 Ultra Review", 
-      description: "A comprehensive review of the Samsung Galaxy S25, highlighting its key features and performance.",
+      description: "A comprehensive review of the Samsung Galaxy S25 Ultra, highlighting its key features and performance.",
       image: galaxyS25Ultra,
       alt: "Samsung Galaxy S25 Ultra in Titanium Black with S Pen"
     },
