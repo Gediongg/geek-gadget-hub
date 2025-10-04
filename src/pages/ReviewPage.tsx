@@ -32,8 +32,8 @@ const ReviewPage = () => {
         <p>The iPhone Air sets a new standard for premium smartphones, combining cutting-edge technology with elegant design. It's a worthy upgrade for anyone seeking the latest in mobile innovation.</p>
       `
     },
-    "samsung-galaxy-s25-review": {
-      title: "Samsung Galaxy S25 Review",
+    "samsung-galaxy-s25-ultra-review": {
+      title: "Samsung Galaxy S25 Ultra Review",
       image: galaxyS25,
       alt: "Samsung Galaxy S25 in Amber Yellow",
       content: `
