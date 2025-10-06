@@ -11,8 +11,8 @@ const ReviewPage = () => {
   
   // Mock review data - in a real app this would come from an API or database
   const reviews = {
-    "iphone-air-review": {
-      title: "iPhone Air Review",
+    "apple-iphone-air": {
+      title: "Apple iPhone Air",
       image: iphone17,
       alt: "iPhone 17 Pro in Sierra Blue",
       content: `
