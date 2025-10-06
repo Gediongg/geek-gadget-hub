@@ -2,18 +2,20 @@ import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import heroLaptop from "@/assets/ai-laptop.png";
 import dellLaptop from "@/assets/dell-laptop.png";
-import galaxyS25 from "@/assets/galaxy-s25.png";
-import iphone15 from "@/assets/iphone15.png";
-import iphone17 from "@/assets/iphone17.png";
-import sonyA7iv from "@/assets/sony-a7iv.png";
+import macbookAir from "@/assets/macbook-air.png";
+import acerLaptop from "@/assets/acer-laptop.png";
+import lenovoLaptop from "@/assets/lenovo-laptop.png";
+import thinkpadLaptop from "@/assets/thinkpad-laptop.png";
+import msiLaptop from "@/assets/msi-laptop.png";
 const HeroSection = () => {
   const carouselImages = [
     { src: heroLaptop, alt: "Best Laptop of 2024" },
     { src: dellLaptop, alt: "Dell Laptop" },
-    { src: galaxyS25, alt: "Samsung Galaxy S25" },
-    { src: iphone15, alt: "iPhone 15" },
-    { src: iphone17, alt: "iPhone 17" },
-    { src: sonyA7iv, alt: "Sony A7 IV Camera" }
+    { src: macbookAir, alt: "MacBook Air" },
+    { src: acerLaptop, alt: "Acer Laptop" },
+    { src: lenovoLaptop, alt: "Lenovo Laptop" },
+    { src: thinkpadLaptop, alt: "ThinkPad Laptop" },
+    { src: msiLaptop, alt: "MSI Gaming Laptop" }
   ];
 
   return <section className="bg-background py-12 lg:py-20 px-4 lg:px-8">
