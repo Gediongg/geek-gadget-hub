@@ -1,5 +1,5 @@
 import ReviewCard from "./ReviewCard";
-import iphone17 from "@/assets/iphone17.jpg";
+import iphone17 from "@/assets/iphone17.png";
 import galaxyS25Ultra from "@/assets/galaxy-s25-ultra.png";
 import sonyA7IV from "@/assets/sony-a7iv.jpg";
 
