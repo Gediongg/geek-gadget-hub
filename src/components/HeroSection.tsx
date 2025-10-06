@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import heroLaptop from "@/assets/ai-laptop.png";
-import galaxyS24 from "@/assets/galaxy-s24.png";
+import dellLaptop from "@/assets/dell-laptop.png";
 import galaxyS25 from "@/assets/galaxy-s25.png";
 import iphone15 from "@/assets/iphone15.png";
 import iphone17 from "@/assets/iphone17.png";
@@ -9,7 +9,7 @@ import sonyA7iv from "@/assets/sony-a7iv.png";
 const HeroSection = () => {
   const carouselImages = [
     { src: heroLaptop, alt: "Best Laptop of 2024" },
-    { src: galaxyS24, alt: "Samsung Galaxy S24" },
+    { src: dellLaptop, alt: "Dell Laptop" },
     { src: galaxyS25, alt: "Samsung Galaxy S25" },
     { src: iphone15, alt: "iPhone 15" },
     { src: iphone17, alt: "iPhone 17" },
