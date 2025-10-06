@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import heroLaptop from "@/assets/hero-laptop.png";
+import heroLaptop from "@/assets/ai-laptop.png";
 import galaxyS24 from "@/assets/galaxy-s24.png";
 import galaxyS25 from "@/assets/galaxy-s25.png";
 import iphone15 from "@/assets/iphone15.png";
