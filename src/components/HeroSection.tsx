@@ -42,7 +42,7 @@ const HeroSection = () => {
 
           {/* Right side - Content */}
           <div className="order-1 lg:order-2 space-y-6">
-            <h2 className="text-3xl lg:text-5xl font-bold text-foreground leading-tight">Best Gadgets of 2025</h2>
+            <h2 className="text-3xl lg:text-5xl font-bold text-foreground leading-tight">Best Laptops for 2025</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">A comprehensive roundup of the best tech gadgets on the market in 2025. From smartphones to cameras and laptops, we've tested them all to help you make the perfect choice.</p>
             <Button size="lg" className="text-lg px-8 py-4">
               Read More
