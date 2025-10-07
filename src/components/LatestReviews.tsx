@@ -6,7 +6,7 @@ import sonyA7IV from "@/assets/sony-a7iv.jpg";
 const LatestReviews = () => {
   const reviews = [
     {
-      title: "Asus ROG Xbox Ally X Review",
+      title: "Apple iPhone Air",
       description: "The latest iPhone models offer an improved camera system and better battery life.",
       image: iphone17,
       alt: "iPhone 17 Pro in Sierra Blue"
@@ -18,7 +18,7 @@ const LatestReviews = () => {
       alt: "Samsung Galaxy S25 Ultra in Titanium Black with S Pen"
     },
     {
-      title: "Sony A7 IV Camera Review",
+      title: "Asus ROG Xbox Ally X Review",
       description: "An in depth look at the Sony A7IV, a powerful mirrorless camera for photographers.",
       image: sonyA7IV,
       alt: "Sony A7 IV Mirrorless Camera"
