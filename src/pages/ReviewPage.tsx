@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
 import iphone17 from "@/assets/iphone17.png";
 import galaxyS25Ultra from "@/assets/galaxy-s25-ultra.png";
+import asusRogAllyX from "@/assets/asus-rog-ally-x.png";
 import sonyA7IV from "@/assets/sony-a7iv.jpg";
 
 const ReviewPage = () => {
@@ -13,8 +14,8 @@ const ReviewPage = () => {
   const reviews = {
     "asus-rog-xbox-ally-x-review": {
       title: "Asus ROG Xbox Ally X Review",
-      image: iphone17,
-      alt: "iPhone 17 Pro in Sierra Blue",
+      image: asusRogAllyX,
+      alt: "Asus ROG Ally X gaming handheld with RGB lighting",
       content: `
         <h2>Design and Build Quality</h2>
         <p>The iPhone Air represents Apple's latest innovation in smartphone design, featuring an incredibly thin profile that doesn't compromise on functionality. The device feels premium in hand with its aerospace-grade aluminum construction.</p>

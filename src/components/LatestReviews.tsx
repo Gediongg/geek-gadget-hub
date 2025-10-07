@@ -1,7 +1,7 @@
 import ReviewCard from "./ReviewCard";
 import iphone17 from "@/assets/iphone17.png";
 import galaxyS25Ultra from "@/assets/galaxy-s25-ultra.png";
-import sonyA7IV from "@/assets/sony-a7iv.jpg";
+import asusRogAllyX from "@/assets/asus-rog-ally-x.png";
 
 const LatestReviews = () => {
   const reviews = [
@@ -19,9 +19,9 @@ const LatestReviews = () => {
     },
     {
       title: "Asus ROG Xbox Ally X Review",
-      description: "An in depth look at the Sony A7IV, a powerful mirrorless camera for photographers.",
-      image: sonyA7IV,
-      alt: "Sony A7 IV Mirrorless Camera"
+      description: "An in depth look at the Asus ROG Ally X, a powerful gaming handheld device.",
+      image: asusRogAllyX,
+      alt: "Asus ROG Ally X gaming handheld with RGB lighting"
     }
   ];
 
