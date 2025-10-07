@@ -71,6 +71,7 @@ const Header = () => {
             <DropdownMenuContent 
               className="bg-background/95 backdrop-blur-md border-border shadow-2xl z-50 min-w-[200px] rounded-xl overflow-hidden animate-in slide-in-from-top-2 duration-300"
               sideOffset={8}
+              align="center"
             >
               {categoryItems.map((item, index) => (
                 <DropdownMenuItem 
