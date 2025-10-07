@@ -27,8 +27,8 @@ const Header = () => {
     "Laptops", 
     "Phones", 
     "Tablets", 
-    "Cameras", 
-    "Game console"
+    "Game console", 
+    "Wearables"
   ];
 
   const navigationItems = [
