@@ -1,15 +1,15 @@
 import ReviewCard from "./ReviewCard";
-import iphone17 from "@/assets/iphone17.png";
+import asusRogAllyX from "@/assets/asus-rog-ally-x.png";
 import galaxyS25Ultra from "@/assets/galaxy-s25-ultra.png";
 import sonyA7IV from "@/assets/sony-a7iv.jpg";
 
 const LatestReviews = () => {
   const reviews = [
     {
-      title: "Apple iPhone Air",
+      title: "Asus ROG Xbox Ally X Review",
       description: "The latest iPhone models offer an improved camera system and better battery life.",
-      image: iphone17,
-      alt: "iPhone 17 Pro in Sierra Blue"
+      image: asusRogAllyX,
+      alt: "Asus ROG Xbox Ally X gaming handheld"
     },
     {
       title: "Samsung Galaxy S25 Ultra Review", 
