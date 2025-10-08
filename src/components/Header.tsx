@@ -82,7 +82,7 @@ const Header = () => {
                 >
                   <a
                     href={`#${item.toLowerCase()}`}
-                    className="cursor-pointer font-medium px-4 py-3 transition-all duration-300 hover:bg-accent/80 hover:text-primary hover:translate-x-1 relative group flex items-center animate-in fade-in-0 slide-in-from-left-2"
+                    className="cursor-pointer font-medium px-4 py-3 transition-all duration-300 hover:bg-accent/80 hover:text-primary relative group flex items-center justify-center animate-in fade-in-0 slide-in-from-top-2"
                   >
                     <span className="relative">
                       {item}
