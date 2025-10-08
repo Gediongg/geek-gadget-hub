@@ -39,9 +39,9 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 bg-background/80 backdrop-blur-md border-b border-border/40 px-4 lg:px-8 py-3 relative z-50 shadow-sm">
-      <div className="max-w-7xl mx-auto grid grid-cols-3 items-center gap-4">
+      <div className="max-w-7xl mx-auto grid grid-cols-3 items-center gap-2 md:gap-4">
         {/* Navigation Icon & Logo - Left */}
-        <div className="flex items-center gap-4 flex-shrink-0">
+        <div className="flex items-center gap-2 md:gap-4 flex-shrink-0">
           <DropdownMenu open={isCategoryMenuOpen} onOpenChange={setIsCategoryMenuOpen}>
             <DropdownMenuTrigger asChild>
               <button 
@@ -117,7 +117,7 @@ const Header = () => {
         </nav>
 
         {/* Right Side - Theme Toggle & Search */}
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-1 md:gap-2">
           <ThemeToggle />
           
           <button className="p-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300 hover:scale-105 active:scale-95">
