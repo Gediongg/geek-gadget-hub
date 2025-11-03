@@ -1,5 +1,6 @@
 import { Search, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 import { useTheme } from "./ThemeProvider";
 import logoLight from "@/assets/logo-light.svg";
@@ -24,17 +25,17 @@ const Header = () => {
   };
   
   const categoryItems = [
-    "Laptops", 
-    "Phones", 
-    "Tablets", 
-    "Game console", 
-    "Wearables"
+    { name: "Laptops", path: "/laptops" },
+    { name: "Phones", path: "/phones" },
+    { name: "Tablets", path: "/tablets" },
+    { name: "Game console", path: "/game-console" },
+    { name: "Wearables", path: "/wearables" }
   ];
 
   const navigationItems = [
-    "Home",
-    "Deals",
-    "Top Review"
+    { name: "Home", path: "/" },
+    { name: "Deals", path: "/deals" },
+    { name: "Top Review", path: "/top-review" }
   ];
 
   return (
@@ -75,44 +76,44 @@ const Header = () => {
             >
               {categoryItems.map((item, index) => (
                 <DropdownMenuItem 
-                  key={item} 
+                  key={item.name} 
                   asChild
                   className="focus:bg-transparent"
                   style={{ animationDelay: `${index * 30}ms` }}
                 >
-                  <a
-                    href={`#${item.toLowerCase()}`}
+                  <Link
+                    to={item.path}
                     className="cursor-pointer font-medium px-4 py-3 transition-all duration-300 hover:bg-accent/80 hover:text-primary relative group flex items-center justify-center animate-in fade-in-0 slide-in-from-top-2"
                   >
                     <span className="relative">
-                      {item}
+                      {item.name}
                       <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
                     </span>
-                  </a>
+                  </Link>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <div className="flex-shrink-0">
+          <Link to="/" className="flex-shrink-0">
             <img 
               src={getLogoSrc()} 
               alt="Geek Gadget" 
               className="h-24 lg:h-28 w-auto transition-transform hover:scale-105 duration-300" 
             />
-          </div>
+          </Link>
         </div>
 
         {/* Desktop Navigation - Center */}
         <nav className="hidden md:flex items-center justify-center gap-1">
           {navigationItems.map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
+            <Link
+              key={item.name}
+              to={item.path}
               className="px-5 py-2.5 rounded-lg text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300 relative group"
             >
-              {item}
+              {item.name}
               <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary group-hover:w-3/4 transition-all duration-300"></span>
-            </a>
+            </Link>
           ))}
         </nav>
 

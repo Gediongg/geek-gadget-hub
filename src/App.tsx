@@ -6,6 +6,13 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import ReviewPage from "./pages/ReviewPage";
+import Deals from "./pages/Deals";
+import TopReview from "./pages/TopReview";
+import Laptops from "./pages/Laptops";
+import Phones from "./pages/Phones";
+import Tablets from "./pages/Tablets";
+import GameConsole from "./pages/GameConsole";
+import Wearables from "./pages/Wearables";
 import Header from "./components/Header";
 
 const queryClient = new QueryClient();
@@ -19,6 +26,13 @@ const App = () => (
         <Header />
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/deals" element={<Deals />} />
+          <Route path="/top-review" element={<TopReview />} />
+          <Route path="/laptops" element={<Laptops />} />
+          <Route path="/phones" element={<Phones />} />
+          <Route path="/tablets" element={<Tablets />} />
+          <Route path="/game-console" element={<GameConsole />} />
+          <Route path="/wearables" element={<Wearables />} />
           <Route path="/review/:title" element={<ReviewPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
