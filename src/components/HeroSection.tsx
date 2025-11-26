@@ -1,57 +1,68 @@
-import { Button } from "@/components/ui/button";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import heroLaptop from "@/assets/ai-laptop.png";
-import dellLaptop from "@/assets/dell-laptop.png";
-import macbookAir from "@/assets/macbook-air.png";
-import acerLaptop from "@/assets/acer-laptop.png";
-import lenovoLaptop from "@/assets/lenovo-laptop.png";
-import thinkpadLaptop from "@/assets/thinkpad-laptop.png";
-import msiLaptop from "@/assets/msi-laptop.png";
 const HeroSection = () => {
-  const carouselImages = [
-    { src: heroLaptop, alt: "Best Laptop of 2024" },
-    { src: dellLaptop, alt: "Dell Laptop" },
-    { src: macbookAir, alt: "MacBook Air" },
-    { src: acerLaptop, alt: "Acer Laptop" },
-    { src: lenovoLaptop, alt: "Lenovo Laptop" },
-    { src: thinkpadLaptop, alt: "ThinkPad Laptop" },
-    { src: msiLaptop, alt: "MSI Gaming Laptop" }
+  const trendingCards = [
+    {
+      icon: "📱",
+      title: "Apple Black Friday Deals",
+      description: "iPads from $279, record-low AirPods prices, and strong iPhone 14 seasonal offers."
+    },
+    {
+      icon: "🎮",
+      title: "PlayStation & Switch 2",
+      description: "Huge PS5 discounts, PS Plus deals, and early Switch 2 Black Friday bundles."
+    },
+    {
+      icon: "⚡",
+      title: "NVIDIA AI Boom",
+      description: "NVIDIA hits record revenues as global demand for AI chips skyrockets."
+    },
+    {
+      icon: "📡",
+      title: "GVTC Outage Alerts",
+      description: "Customers report ongoing service disruptions as network demand spikes."
+    }
   ];
 
-  return <section className="bg-background py-12 lg:py-20 px-4 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-          {/* Left side - Product Carousel */}
-          <div className="order-2 lg:order-1 relative">
-            <Carousel className="w-full max-w-md mx-auto lg:max-w-full">
-              <CarouselContent>
-                {carouselImages.map((image, index) => (
-                  <CarouselItem key={index}>
-                    <div className="aspect-square bg-muted/30  rounded-lg p-6">
-                      <img 
-                        src={image.src} 
-                        alt={image.alt} 
-                        className="w-full h-full object-contain rounded-lg" 
-                      />
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
-            </Carousel>
-          </div>
+  return (
+    <section className="py-[90px] px-5 text-center" style={{ fontFamily: 'Poppins, sans-serif' }}>
+      <div className="max-w-[1250px] mx-auto">
+        <h1 className="text-[52px] font-extrabold leading-[1.15] mb-6 tracking-[-0.5px] text-foreground">
+          🔥 Black Friday 2025 Tech Trends — What Everyone Is Talking About
+        </h1>
+        <p className="text-[20px] opacity-90 leading-[1.65] max-w-[900px] mx-auto text-foreground">
+          Apple discounts, PlayStation game deals, NVIDIA's record-breaking AI surge,<br className="hidden md:block" />
+          and the rise of Switch 2 bundles — here's what's dominating tech this Black Friday.
+        </p>
 
-          {/* Right side - Content */}
-          <div className="order-1 lg:order-2 space-y-6">
-            <h2 className="text-3xl lg:text-5xl font-bold text-foreground leading-tight">Best Laptops for 2025</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">A comprehensive roundup of the best tech gadgets on the market in 2025. From smartphones to cameras and laptops, we've tested them all to help you make the perfect choice.</p>
-            <Button size="lg" className="text-lg px-8 py-4">
-              Read More
-            </Button>
-          </div>
+        <div className="mt-10 flex flex-wrap justify-center gap-6">
+          <a 
+            href="#deals" 
+            className="px-[34px] py-4 rounded-[10px] font-semibold inline-block text-[17px] bg-[#e63946] text-white hover:brightness-110 transition"
+          >
+            🔍 View Top Deals
+          </a>
+          <a 
+            href="#trending" 
+            className="px-[34px] py-4 rounded-[10px] font-semibold inline-block text-[17px] bg-card border border-foreground text-foreground hover:bg-muted transition"
+          >
+            📈 Explore Trends
+          </a>
+        </div>
+
+        <div id="trending" className="mt-[70px] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[30px] text-left">
+          {trendingCards.map((card, index) => (
+            <div key={index} className="bg-card p-[30px] rounded-[14px] border border-border">
+              <h3 className="mb-3 text-[24px] font-semibold text-foreground">
+                {card.icon} {card.title}
+              </h3>
+              <p className="text-[17px] opacity-85 leading-[1.6] text-foreground">
+                {card.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default HeroSection;
