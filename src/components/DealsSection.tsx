@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import galaxyS25 from "@/assets/galaxy-s25.png";
+import galaxyS25 from "@/assets/galaxy-s25-ultra-real.png";
 import macbookAir from "@/assets/macbook-air.png";
 import iphone15 from "@/assets/iphone15.png";
 import sonyA7iv from "@/assets/sony-a7iv.png";
