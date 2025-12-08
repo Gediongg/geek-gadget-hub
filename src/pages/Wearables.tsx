@@ -1,22 +1,129 @@
+import { Watch } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CategoryHero from "@/components/CategoryHero";
+import CategoryProductCard from "@/components/CategoryProductCard";
+import FeaturedProductBanner from "@/components/FeaturedProductBanner";
+
+// Import images - using available assets
+import galaxyS25 from "@/assets/galaxy-s25.png";
+import iphone15 from "@/assets/iphone15.png";
+import sonyA7iv from "@/assets/sony-a7iv.png";
+
+const wearableProducts = [
+  {
+    title: "Apple Watch Ultra 2",
+    image: iphone15,
+    rating: 4.8,
+    reviewCount: 512,
+    price: "$799",
+    excerpt: "The most rugged Apple Watch yet with 36-hour battery and precision dual-frequency GPS.",
+    slug: "apple-watch-ultra-2-review",
+    badge: "Best Premium",
+    badgeVariant: "default" as const,
+    specs: ["S9 SiP", "36hr Battery", "Titanium"],
+  },
+  {
+    title: "Samsung Galaxy Watch 7",
+    image: galaxyS25,
+    rating: 4.6,
+    reviewCount: 345,
+    price: "$299",
+    excerpt: "Samsung's latest smartwatch brings Galaxy AI features to your wrist.",
+    slug: "galaxy-watch-7-review",
+    badge: "Best Android",
+    badgeVariant: "secondary" as const,
+    specs: ["Exynos W1000", "BioActive Sensor", "Wear OS 5"],
+  },
+  {
+    title: "Apple Watch Series 10",
+    image: iphone15,
+    rating: 4.7,
+    reviewCount: 678,
+    price: "$399",
+    excerpt: "Thinner design, larger display, and sleep apnea detection make this a worthy upgrade.",
+    slug: "apple-watch-series-10-review",
+    specs: ["S10 SiP", "Wide-Angle OLED", "Sleep Apnea"],
+  },
+  {
+    title: "Garmin Fenix 8",
+    image: sonyA7iv,
+    rating: 4.9,
+    reviewCount: 234,
+    price: "$999",
+    excerpt: "The ultimate adventure watch with AMOLED display and flashlight built in.",
+    slug: "garmin-fenix-8-review",
+    badge: "Best Fitness",
+    badgeVariant: "default" as const,
+    specs: ["AMOLED", "Solar Charging", "48-Day Battery"],
+  },
+  {
+    title: "Google Pixel Watch 3",
+    image: galaxyS25,
+    rating: 4.4,
+    reviewCount: 189,
+    price: "$349",
+    excerpt: "Google's best smartwatch yet with improved fitness tracking and larger display options.",
+    slug: "pixel-watch-3-review",
+    specs: ["Qualcomm W5", "41mm or 45mm", "Fitbit Integration"],
+  },
+  {
+    title: "Oura Ring Gen 3",
+    image: sonyA7iv,
+    rating: 4.5,
+    reviewCount: 423,
+    price: "$299",
+    excerpt: "The discrete health tracker that monitors sleep, activity, and readiness 24/7.",
+    slug: "oura-ring-gen-3-review",
+    badge: "Most Discrete",
+    badgeVariant: "secondary" as const,
+    specs: ["7-Day Battery", "Titanium", "SpO2 Tracking"],
+  },
+];
 
 const Wearables = () => {
   return (
     <div className="min-h-screen bg-background">
-      <main className="max-w-7xl mx-auto px-auto px-4 lg:px-8 py-12">
-        <h1 className="text-4xl font-bold text-foreground mb-6">Wearables</h1>
-        <p className="text-muted-foreground text-lg mb-8">
-          Reviews of smartwatches, fitness trackers, and wearable technology.
-        </p>
-        <div className="grid gap-6">
-          {/* Content will be added here */}
-          <div className="bg-card border border-border rounded-lg p-6">
-            <h2 className="text-2xl font-semibold mb-4">Coming Soon</h2>
-            <p className="text-muted-foreground">Wearable tech reviews coming soon.</p>
+      <Header />
+      
+      <CategoryHero
+        title="Wearable Reviews"
+        description="From smartwatches to fitness trackers and smart rings, discover the wearable tech that fits your lifestyle and health goals."
+        productCount={wearableProducts.length}
+        icon={<Watch className="w-6 h-6" />}
+      />
+
+      <main className="max-w-7xl mx-auto px-4 lg:px-8 py-12 space-y-12">
+        {/* Featured Product */}
+        <FeaturedProductBanner
+          title="Apple Watch Ultra 2"
+          subtitle="Built for extreme adventures and everyday excellence."
+          image={iphone15}
+          rating={4.8}
+          slug="apple-watch-ultra-2-review"
+          highlights={[
+            "49mm titanium case, extreme durability",
+            "36-hour battery (72 in low power mode)",
+            "Precision dual-frequency GPS",
+            "100m water resistance with dive computer",
+          ]}
+        />
+
+        {/* Product Grid */}
+        <section>
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-2xl font-bold text-foreground">All Wearable Reviews</h2>
+            <span className="text-sm text-muted-foreground">{wearableProducts.length} products</span>
           </div>
-        </div>
+          
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {wearableProducts.map((product) => (
+              <CategoryProductCard key={product.slug} {...product} />
+            ))}
+          </div>
+        </section>
       </main>
+
       <Footer />
     </div>
   );
