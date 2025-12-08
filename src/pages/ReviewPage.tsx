@@ -13,24 +13,33 @@ const ReviewPage = () => {
   // Mock review data - in a real app this would come from an API or database
   const reviews = {
     "asus-rog-xbox-ally-x-review": {
-      title: "Asus ROG Xbox Ally X Review",
+      title: "Asus ROG Ally X Review",
       image: asusRogAllyX,
       alt: "Asus ROG Ally X gaming handheld with RGB lighting",
       content: `
         <h2>Design and Build Quality</h2>
-        <p>The iPhone Air represents Apple's latest innovation in smartphone design, featuring an incredibly thin profile that doesn't compromise on functionality. The device feels premium in hand with its aerospace-grade aluminum construction.</p>
+        <p>The ASUS ROG Ally X represents a significant upgrade over the original Ally, featuring a refined ergonomic design with improved grip textures and a sleeker black colorway. The device weighs 678g and measures 280.3 x 114.1 x 36.9mm, making it comfortable for extended gaming sessions. The build quality feels premium with high-quality plastics and excellent button tactility.</p>
+        
+        <h2>Display</h2>
+        <p>The 7-inch IPS LCD display delivers stunning visuals with a 1920x1080 resolution and 120Hz refresh rate. With 500 nits of brightness and AMD FreeSync Premium support, games look smooth and vibrant. The anti-glare coating reduces reflections for better outdoor visibility, and touch response is crisp and accurate.</p>
         
         <h2>Performance</h2>
-        <p>Powered by the latest A18 chip, the iPhone Air delivers exceptional performance across all tasks. From intensive gaming to professional photo editing, this device handles everything with ease.</p>
+        <p>Powered by the AMD Ryzen Z1 Extreme processor with RDNA 3 graphics, the Ally X handles AAA titles impressively well. The 8-core/16-thread CPU paired with 12 RDNA 3 compute units delivers desktop-class gaming performance. With 24GB of LPDDR5X RAM at 7500MHz, multitasking and memory-intensive games run flawlessly. You can expect 30-60 FPS in demanding titles at medium-high settings.</p>
         
-        <h2>Camera System</h2>
-        <p>The improved camera system offers better low-light performance and enhanced computational photography features. The new Ultra Wide lens captures stunning landscapes and detailed macro shots.</p>
+        <h2>Storage and Expandability</h2>
+        <p>The Ally X comes with a 1TB PCIe 4.0 NVMe SSD, double the original model. The easily accessible M.2 2280 slot allows for future upgrades. Additionally, the UHS-II microSD card slot supports up to 2TB of expanded storage for your growing game library.</p>
         
         <h2>Battery Life</h2>
-        <p>Despite its thin profile, the iPhone Air maintains excellent battery life, easily lasting a full day of heavy usage. The optimized power management ensures efficient energy consumption.</p>
+        <p>The upgraded 80Wh battery (double the original 40Wh) provides 1.5-3 hours of AAA gaming or 6-8 hours of lighter tasks and indie games. The 65W USB-C PD charging can get you from 0-50% in about 30 minutes. Two USB-C ports (one USB 4.0) offer flexible charging and connectivity options.</p>
+        
+        <h2>Controls and Features</h2>
+        <p>The hall-effect analog sticks prevent drift issues, while the improved D-pad and ABXY buttons offer satisfying feedback. Dual rear macro buttons add customization options for competitive play. The enhanced haptic feedback and built-in stereo speakers with Dolby Atmos support create an immersive gaming experience.</p>
+        
+        <h2>Software and Compatibility</h2>
+        <p>Running Windows 11, the Ally X offers full PC game compatibility across Steam, Epic, Xbox Game Pass, and more. The Armoury Crate SE software provides easy access to performance profiles, RGB customization, and game library management. XG Mobile support enables external GPU connectivity for desktop-level performance when docked.</p>
         
         <h2>Conclusion</h2>
-        <p>The iPhone Air sets a new standard for premium smartphones, combining cutting-edge technology with elegant design. It's a worthy upgrade for anyone seeking the latest in mobile innovation.</p>
+        <p>The ASUS ROG Ally X is the definitive Windows gaming handheld for 2024. With doubled battery capacity, increased RAM, improved storage, and refined ergonomics, it addresses nearly every complaint from the original. At $799, it's a premium device that delivers on its promises, making it our top recommendation for portable PC gaming enthusiasts.</p>
       `
     },
     "samsung-galaxy-s25-ultra-review": {
