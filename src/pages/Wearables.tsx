@@ -5,15 +5,15 @@ import CategoryHero from "@/components/CategoryHero";
 import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 
-// Import images - using available assets
-import galaxyS25 from "@/assets/galaxy-s25.png";
-import iphone15 from "@/assets/iphone15.png";
-import sonyA7iv from "@/assets/sony-a7iv.png";
+// Import wearable images
+import appleWatchUltra from "@/assets/apple-watch-ultra.png";
+import galaxyWatch7 from "@/assets/galaxy-watch-7.png";
+import garminFenix8 from "@/assets/garmin-fenix-8.png";
 
 const wearableProducts = [
   {
     title: "Apple Watch Ultra 2",
-    image: iphone15,
+    image: appleWatchUltra,
     rating: 4.8,
     reviewCount: 512,
     price: "$799",
@@ -25,7 +25,7 @@ const wearableProducts = [
   },
   {
     title: "Samsung Galaxy Watch 7",
-    image: galaxyS25,
+    image: galaxyWatch7,
     rating: 4.6,
     reviewCount: 345,
     price: "$299",
@@ -37,7 +37,7 @@ const wearableProducts = [
   },
   {
     title: "Apple Watch Series 10",
-    image: iphone15,
+    image: appleWatchUltra,
     rating: 4.7,
     reviewCount: 678,
     price: "$399",
@@ -47,7 +47,7 @@ const wearableProducts = [
   },
   {
     title: "Garmin Fenix 8",
-    image: sonyA7iv,
+    image: garminFenix8,
     rating: 4.9,
     reviewCount: 234,
     price: "$999",
@@ -59,7 +59,7 @@ const wearableProducts = [
   },
   {
     title: "Google Pixel Watch 3",
-    image: galaxyS25,
+    image: galaxyWatch7,
     rating: 4.4,
     reviewCount: 189,
     price: "$349",
@@ -69,7 +69,7 @@ const wearableProducts = [
   },
   {
     title: "Oura Ring Gen 3",
-    image: sonyA7iv,
+    image: garminFenix8,
     rating: 4.5,
     reviewCount: 423,
     price: "$299",
@@ -98,7 +98,7 @@ const Wearables = () => {
         <FeaturedProductBanner
           title="Apple Watch Ultra 2"
           subtitle="Built for extreme adventures and everyday excellence."
-          image={iphone15}
+          image={appleWatchUltra}
           rating={4.8}
           slug="apple-watch-ultra-2-review"
           highlights={[
