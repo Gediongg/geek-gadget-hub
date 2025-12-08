@@ -5,15 +5,15 @@ import CategoryHero from "@/components/CategoryHero";
 import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 
-// Import images - reusing some laptop/phone images for tablets
-import macbookAir from "@/assets/macbook-air.png";
-import galaxyS25 from "@/assets/galaxy-s25.png";
-import heroLaptop from "@/assets/hero-laptop.png";
+// Import tablet images
+import ipadProM4 from "@/assets/ipad-pro-m4.png";
+import galaxyTabS9 from "@/assets/galaxy-tab-s9.png";
+import surfacePro from "@/assets/surface-pro.png";
 
 const tabletProducts = [
   {
     title: "iPad Pro M4 (2024)",
-    image: macbookAir,
+    image: ipadProM4,
     rating: 4.9,
     reviewCount: 456,
     price: "$999",
@@ -25,7 +25,7 @@ const tabletProducts = [
   },
   {
     title: "Samsung Galaxy Tab S9 Ultra",
-    image: galaxyS25,
+    image: galaxyTabS9,
     rating: 4.7,
     reviewCount: 312,
     price: "$1,199",
@@ -37,7 +37,7 @@ const tabletProducts = [
   },
   {
     title: "iPad Air M2 (2024)",
-    image: heroLaptop,
+    image: ipadProM4,
     rating: 4.6,
     reviewCount: 278,
     price: "$599",
@@ -49,7 +49,7 @@ const tabletProducts = [
   },
   {
     title: "Microsoft Surface Pro 11",
-    image: macbookAir,
+    image: surfacePro,
     rating: 4.5,
     reviewCount: 189,
     price: "$1,099",
@@ -59,7 +59,7 @@ const tabletProducts = [
   },
   {
     title: "OnePlus Pad 2",
-    image: galaxyS25,
+    image: galaxyTabS9,
     rating: 4.3,
     reviewCount: 124,
     price: "$549",
@@ -69,7 +69,7 @@ const tabletProducts = [
   },
   {
     title: "iPad Mini (2024)",
-    image: heroLaptop,
+    image: ipadProM4,
     rating: 4.4,
     reviewCount: 203,
     price: "$499",
@@ -96,7 +96,7 @@ const Tablets = () => {
         <FeaturedProductBanner
           title="iPad Pro M4 (2024)"
           subtitle="Apple's thinnest device ever redefines what a tablet can be."
-          image={macbookAir}
+          image={ipadProM4}
           rating={4.9}
           slug="ipad-pro-m4-review"
           highlights={[
