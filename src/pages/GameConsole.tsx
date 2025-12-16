@@ -1,5 +1,4 @@
 import { Gamepad2 } from "lucide-react";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CategoryHero from "@/components/CategoryHero";
 import CategoryProductCard from "@/components/CategoryProductCard";
@@ -81,7 +80,6 @@ const consoleProducts = [
 const GameConsole = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Header />
       
       <CategoryHero
         title="Gaming Console Reviews"

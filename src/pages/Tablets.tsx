@@ -1,5 +1,4 @@
 import { Tablet } from "lucide-react";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CategoryHero from "@/components/CategoryHero";
 import CategoryProductCard from "@/components/CategoryProductCard";
@@ -82,7 +81,6 @@ const tabletProducts = [
 const Tablets = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Header />
       
       <CategoryHero
         title="Tablet Reviews"
