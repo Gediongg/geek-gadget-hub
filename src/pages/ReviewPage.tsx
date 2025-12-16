@@ -2,103 +2,597 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
+
+// Import images
 import iphone17 from "@/assets/iphone17.png";
-import galaxyS25Ultra from "@/assets/galaxy-s25-ultra.png";
+import iphone15 from "@/assets/iphone15.png";
+import galaxyS25Ultra from "@/assets/galaxy-s25-ultra-real.png";
+import galaxyS25 from "@/assets/galaxy-s25.png";
+import galaxyS24 from "@/assets/galaxy-s24.png";
 import asusRogAllyX from "@/assets/asus-rog-ally-x.png";
-import sonyA7IV from "@/assets/sony-a7iv.jpg";
+import aiLaptop from "@/assets/ai-laptop.png";
+import macbookAir from "@/assets/macbook-air.png";
+import dellLaptop from "@/assets/dell-laptop.png";
+import lenovoLaptop from "@/assets/lenovo-laptop.png";
+import thinkpadLaptop from "@/assets/thinkpad-laptop.png";
+import acerLaptop from "@/assets/acer-laptop.png";
+import msiLaptop from "@/assets/msi-laptop.png";
+import ipadProM4 from "@/assets/ipad-pro-m4.png";
+import galaxyTabS9 from "@/assets/galaxy-tab-s9.png";
+import surfacePro from "@/assets/surface-pro.png";
+import appleWatchUltra from "@/assets/apple-watch-ultra.png";
+import galaxyWatch7 from "@/assets/galaxy-watch-7.png";
+import garminFenix8 from "@/assets/garmin-fenix-8.png";
 
 const ReviewPage = () => {
   const { title } = useParams();
   
-  // Mock review data - in a real app this would come from an API or database
-  const reviews = {
+  const reviews: Record<string, { title: string; image: string; alt: string; content: string }> = {
+    // ASUS ROG Ally X
     "asus-rog-xbox-ally-x-review": {
-      title: "Asus ROG Ally X Review",
+      title: "ASUS ROG Ally X Review",
       image: asusRogAllyX,
-      alt: "Asus ROG Ally X gaming handheld with RGB lighting",
+      alt: "ASUS ROG Ally X gaming handheld",
       content: `
         <h2>Design and Build Quality</h2>
-        <p>The ASUS ROG Ally X represents a significant upgrade over the original Ally, featuring a refined ergonomic design with improved grip textures and a sleeker black colorway. The device weighs 678g and measures 280.3 x 114.1 x 36.9mm, making it comfortable for extended gaming sessions. The build quality feels premium with high-quality plastics and excellent button tactility.</p>
+        <p>The ASUS ROG Ally X represents a significant upgrade over the original Ally, featuring a refined ergonomic design with improved grip textures and a sleeker black colorway. The device weighs 678g and measures 280.3 x 114.1 x 36.9mm, making it comfortable for extended gaming sessions.</p>
         
         <h2>Display</h2>
-        <p>The 7-inch IPS LCD display delivers stunning visuals with a 1920x1080 resolution and 120Hz refresh rate. With 500 nits of brightness and AMD FreeSync Premium support, games look smooth and vibrant. The anti-glare coating reduces reflections for better outdoor visibility, and touch response is crisp and accurate.</p>
+        <p>The 7-inch IPS LCD display delivers stunning visuals with a 1920x1080 resolution and 120Hz refresh rate. With 500 nits of brightness and AMD FreeSync Premium support, games look smooth and vibrant.</p>
         
         <h2>Performance</h2>
-        <p>Powered by the AMD Ryzen Z1 Extreme processor with RDNA 3 graphics, the Ally X handles AAA titles impressively well. The 8-core/16-thread CPU paired with 12 RDNA 3 compute units delivers desktop-class gaming performance. With 24GB of LPDDR5X RAM at 7500MHz, multitasking and memory-intensive games run flawlessly. You can expect 30-60 FPS in demanding titles at medium-high settings.</p>
-        
-        <h2>Storage and Expandability</h2>
-        <p>The Ally X comes with a 1TB PCIe 4.0 NVMe SSD, double the original model. The easily accessible M.2 2280 slot allows for future upgrades. Additionally, the UHS-II microSD card slot supports up to 2TB of expanded storage for your growing game library.</p>
+        <p>Powered by the AMD Ryzen Z1 Extreme processor with RDNA 3 graphics, the Ally X handles AAA titles impressively well. With 24GB of LPDDR5X RAM at 7500MHz, multitasking and memory-intensive games run flawlessly.</p>
         
         <h2>Battery Life</h2>
-        <p>The upgraded 80Wh battery (double the original 40Wh) provides 1.5-3 hours of AAA gaming or 6-8 hours of lighter tasks and indie games. The 65W USB-C PD charging can get you from 0-50% in about 30 minutes. Two USB-C ports (one USB 4.0) offer flexible charging and connectivity options.</p>
-        
-        <h2>Controls and Features</h2>
-        <p>The hall-effect analog sticks prevent drift issues, while the improved D-pad and ABXY buttons offer satisfying feedback. Dual rear macro buttons add customization options for competitive play. The enhanced haptic feedback and built-in stereo speakers with Dolby Atmos support create an immersive gaming experience.</p>
-        
-        <h2>Software and Compatibility</h2>
-        <p>Running Windows 11, the Ally X offers full PC game compatibility across Steam, Epic, Xbox Game Pass, and more. The Armoury Crate SE software provides easy access to performance profiles, RGB customization, and game library management. XG Mobile support enables external GPU connectivity for desktop-level performance when docked.</p>
+        <p>The upgraded 80Wh battery (double the original 40Wh) provides 1.5-3 hours of AAA gaming or 6-8 hours of lighter tasks. The 65W USB-C PD charging can get you from 0-50% in about 30 minutes.</p>
         
         <h2>Conclusion</h2>
-        <p>The ASUS ROG Ally X is the definitive Windows gaming handheld for 2024. With doubled battery capacity, increased RAM, improved storage, and refined ergonomics, it addresses nearly every complaint from the original. At $799, it's a premium device that delivers on its promises, making it our top recommendation for portable PC gaming enthusiasts.</p>
+        <p>The ASUS ROG Ally X is the definitive Windows gaming handheld for 2024. At $799, it's a premium device that delivers on its promises.</p>
       `
     },
+
+    // Laptops
+    "macbook-air-m3-review": {
+      title: "MacBook Air M3 (2024) Review",
+      image: macbookAir,
+      alt: "MacBook Air M3 laptop",
+      content: `
+        <h2>Design Excellence</h2>
+        <p>The MacBook Air M3 maintains Apple's iconic wedge design while being impossibly thin and light. Available in four stunning colors, the aluminum unibody construction feels premium and durable.</p>
+        
+        <h2>M3 Performance</h2>
+        <p>The new M3 chip brings significant improvements with an 8-core CPU and up to 10-core GPU. It handles 4K video editing, photo processing, and even light gaming with ease while maintaining complete silence thanks to its fanless design.</p>
+        
+        <h2>Display Quality</h2>
+        <p>The 13.6-inch or 15.3-inch Liquid Retina display offers 500 nits brightness, P3 wide color, and True Tone technology. Text is razor-sharp and colors are accurate right out of the box.</p>
+        
+        <h2>Battery Life</h2>
+        <p>Apple's efficiency claims hold true with up to 18 hours of video playback. Real-world usage easily gets you through a full workday without reaching for the charger.</p>
+        
+        <h2>Verdict</h2>
+        <p>The MacBook Air M3 is the best laptop for most people. It combines incredible performance, all-day battery life, and a beautiful design at a competitive price point.</p>
+      `
+    },
+    "dell-xps-15-review": {
+      title: "Dell XPS 15 (2024) Review",
+      image: dellLaptop,
+      alt: "Dell XPS 15 laptop",
+      content: `
+        <h2>Stunning OLED Display</h2>
+        <p>The XPS 15's 3.5K OLED display is simply breathtaking. With perfect blacks, vibrant colors, and HDR support, it's ideal for content creators and media consumption.</p>
+        
+        <h2>Intel Core Ultra Performance</h2>
+        <p>Powered by Intel Core Ultra 7 and RTX 4050 graphics, the XPS 15 handles demanding creative workloads with ease. Premiere Pro exports are snappy and Lightroom runs smoothly with large catalogs.</p>
+        
+        <h2>Build Quality</h2>
+        <p>The machined aluminum chassis with carbon fiber palm rest looks and feels premium. The edge-to-edge keyboard and massive touchpad are a joy to use.</p>
+        
+        <h2>Verdict</h2>
+        <p>The Dell XPS 15 remains the Windows ultrabook to beat, offering the best combination of display quality, performance, and build quality in its class.</p>
+      `
+    },
+    "lenovo-yoga-9i-review": {
+      title: "Lenovo Yoga 9i Gen 8 Review",
+      image: lenovoLaptop,
+      alt: "Lenovo Yoga 9i convertible laptop",
+      content: `
+        <h2>Versatile 2-in-1 Design</h2>
+        <p>The Yoga 9i's 360-degree hinge enables seamless transitions between laptop, tent, stand, and tablet modes. The included stylus makes it great for note-taking and creative work.</p>
+        
+        <h2>Outstanding Audio</h2>
+        <p>The rotating soundbar with Bowers & Wilkins speakers delivers the best audio you'll find on any laptop. Music and movies sound rich and immersive.</p>
+        
+        <h2>Performance</h2>
+        <p>Intel Core i7 processing power handles productivity tasks effortlessly. The 14-inch 4K OLED display makes everything look stunning.</p>
+        
+        <h2>Verdict</h2>
+        <p>For users who value versatility and entertainment, the Yoga 9i is an excellent premium convertible with unmatched audio quality.</p>
+      `
+    },
+    "thinkpad-x1-carbon-review": {
+      title: "ThinkPad X1 Carbon Gen 11 Review",
+      image: thinkpadLaptop,
+      alt: "ThinkPad X1 Carbon business laptop",
+      content: `
+        <h2>Legendary Keyboard</h2>
+        <p>ThinkPad keyboards remain the gold standard for typing. The X1 Carbon's keys offer perfect travel, tactile feedback, and accuracy that makes long writing sessions a pleasure.</p>
+        
+        <h2>Business-Class Features</h2>
+        <p>Intel vPro processors, hardware TPM 2.0, and fingerprint reader provide enterprise-grade security. MIL-STD-810H certification ensures durability in demanding environments.</p>
+        
+        <h2>Ultraportable Design</h2>
+        <p>At just 1.12kg, the X1 Carbon is remarkably light for a 14-inch business laptop. The matte black chassis resists fingerprints and looks professional.</p>
+        
+        <h2>Verdict</h2>
+        <p>The ThinkPad X1 Carbon remains the best business laptop for professionals who prioritize typing experience, security, and portability.</p>
+      `
+    },
+    "acer-swift-go-14-review": {
+      title: "Acer Swift Go 14 OLED Review",
+      image: acerLaptop,
+      alt: "Acer Swift Go 14 laptop",
+      content: `
+        <h2>OLED at an Accessible Price</h2>
+        <p>The Swift Go 14 brings premium OLED display technology to a more affordable price point. The 2.8K resolution and 90Hz refresh rate make it fantastic for both work and entertainment.</p>
+        
+        <h2>AMD Ryzen 7 Power</h2>
+        <p>The AMD Ryzen 7 processor provides excellent performance for everyday tasks and light creative work. Battery efficiency is also impressive thanks to AMD's latest architecture.</p>
+        
+        <h2>Lightweight Design</h2>
+        <p>At 1.25kg, the Swift Go 14 is easy to carry all day. The metallic finish looks more expensive than its price suggests.</p>
+        
+        <h2>Verdict</h2>
+        <p>The Acer Swift Go 14 OLED is our pick for best value laptop. You get a stunning display and solid performance without breaking the bank.</p>
+      `
+    },
+    "msi-creator-z16-review": {
+      title: "MSI Creator Z16 HX Studio Review",
+      image: msiLaptop,
+      alt: "MSI Creator Z16 HX Studio laptop",
+      content: `
+        <h2>Desktop-Class Power</h2>
+        <p>The Intel Core i9 HX processor and RTX 4070 GPU deliver workstation-level performance. 3D rendering, 8K video editing, and complex simulations are all handled with ease.</p>
+        
+        <h2>Mini-LED Display</h2>
+        <p>The 16-inch QHD+ Mini-LED display with 1000+ dimming zones offers exceptional HDR performance. Color accuracy is outstanding with factory calibration.</p>
+        
+        <h2>Professional Features</h2>
+        <p>ISV certifications for Adobe, Autodesk, and other creative software ensure compatibility. The 99.9Wh battery provides decent unplugged runtime for a powerhouse.</p>
+        
+        <h2>Verdict</h2>
+        <p>For creative professionals who need maximum performance in a portable form factor, the MSI Creator Z16 HX Studio delivers without compromise.</p>
+      `
+    },
+
+    // Phones
     "samsung-galaxy-s25-ultra-review": {
       title: "Samsung Galaxy S25 Ultra Review",
       image: galaxyS25Ultra,
-      alt: "Samsung Galaxy S25 Ultra in Titanium Black with S Pen",
+      alt: "Samsung Galaxy S25 Ultra smartphone",
       content: `
         <h2>Revolutionary Design</h2>
-        <p>The Samsung Galaxy S25 introduces a bold new design language with its vibrant Amber Yellow finish. The refined curves and premium materials create a device that's both beautiful and functional.</p>
+        <p>The Galaxy S25 Ultra features a stunning titanium frame and flat display design. The refined corners and slimmer bezels make it more comfortable to hold than its predecessor.</p>
         
-        <h2>Display Excellence</h2>
-        <p>The Dynamic AMOLED 2X display delivers breathtaking visuals with perfect blacks and vibrant colors. The 120Hz refresh rate ensures smooth scrolling and responsive gaming.</p>
+        <h2>200MP Camera System</h2>
+        <p>The main 200MP sensor captures incredible detail, while the improved 5x optical zoom and new AI processing deliver stunning photos in any condition. Pro-level video features rival dedicated cameras.</p>
         
-        <h2>Photography Prowess</h2>
-        <p>Samsung's latest camera innovations shine in the Galaxy S25. The advanced AI processing and improved sensors capture stunning photos in any lighting condition.</p>
+        <h2>Galaxy AI</h2>
+        <p>Samsung's Galaxy AI features transform productivity with real-time translation, intelligent photo editing, and contextual suggestions throughout the interface.</p>
         
-        <h2>Performance and Features</h2>
-        <p>With the powerful Snapdragon processor and enhanced S Pen functionality, the Galaxy S25 excels in productivity and creative tasks.</p>
-        
-        <h2>Final Thoughts</h2>
-        <p>The Galaxy S25 continues Samsung's tradition of innovation, offering a comprehensive package that appeals to both casual users and power users alike.</p>
-      `
-    },
-    "sony-a7-iv-camera-review": {
-      title: "Sony A7 IV Camera Review",
-      image: sonyA7IV,
-      alt: "Sony A7 IV Mirrorless Camera",
-      content: `
-        <h2>Professional Grade Performance</h2>
-        <p>The Sony A7 IV represents the pinnacle of mirrorless camera technology, offering professional photographers and videographers an incredibly versatile tool for their creative endeavors.</p>
-        
-        <h2>Image Quality</h2>
-        <p>With its 33-megapixel full-frame sensor, the A7 IV captures exceptional detail and dynamic range. The improved color science delivers more natural skin tones and accurate colors.</p>
-        
-        <h2>Video Capabilities</h2>
-        <p>4K recording at 60fps opens up new creative possibilities, while the advanced stabilization system ensures smooth footage even in challenging conditions.</p>
-        
-        <h2>Autofocus System</h2>
-        <p>The upgraded autofocus system with real-time tracking makes it easier than ever to capture sharp images of moving subjects, from wildlife to sports photography.</p>
-        
-        <h2>User Experience</h2>
-        <p>The intuitive menu system and customizable controls make the A7 IV accessible to photographers of all skill levels while maintaining the depth professionals require.</p>
+        <h2>S Pen Excellence</h2>
+        <p>The integrated S Pen continues to set Samsung apart, offering pressure sensitivity and air gestures for note-taking and creative work.</p>
         
         <h2>Verdict</h2>
-        <p>The Sony A7 IV sets a new benchmark for hybrid cameras, successfully bridging the gap between stills and video in a single, capable body.</p>
+        <p>The Galaxy S25 Ultra is the most capable Android smartphone ever made, combining cutting-edge AI, incredible cameras, and the versatility of the S Pen.</p>
+      `
+    },
+    "iphone-16-pro-max-review": {
+      title: "iPhone 16 Pro Max Review",
+      image: iphone17,
+      alt: "iPhone 16 Pro Max smartphone",
+      content: `
+        <h2>A18 Pro Performance</h2>
+        <p>Apple's A18 Pro chip sets new benchmarks for mobile processing. Gaming performance is console-quality, and AI tasks like photo processing are nearly instantaneous.</p>
+        
+        <h2>Camera Evolution</h2>
+        <p>The new 48MP main sensor with sensor-shift stabilization captures stunning photos. The improved 5x telephoto and enhanced Photographic Styles give you creative control.</p>
+        
+        <h2>Titanium Design</h2>
+        <p>The titanium frame reduces weight while increasing durability. The action button and new capture button add welcome functionality.</p>
+        
+        <h2>All-Day Battery</h2>
+        <p>The largest iPhone battery ever delivers exceptional longevity. Heavy users can confidently leave the charger at home.</p>
+        
+        <h2>Verdict</h2>
+        <p>The iPhone 16 Pro Max is Apple's finest smartphone, offering the perfect blend of performance, camera capabilities, and premium design.</p>
+      `
+    },
+    "samsung-galaxy-s25-plus-review": {
+      title: "Samsung Galaxy S25+ Review",
+      image: galaxyS25,
+      alt: "Samsung Galaxy S25+ smartphone",
+      content: `
+        <h2>Sweet Spot Flagship</h2>
+        <p>The Galaxy S25+ offers flagship features at a more accessible price. The 6.7-inch display is the perfect size for most users.</p>
+        
+        <h2>Same Great Camera</h2>
+        <p>You get the same 50MP main sensor and impressive AI processing as the Ultra, minus the 200MP sensor and S Pen.</p>
+        
+        <h2>Performance</h2>
+        <p>Snapdragon 8 Gen 4 delivers blazing-fast performance for gaming, multitasking, and AI features.</p>
+        
+        <h2>Verdict</h2>
+        <p>The Galaxy S25+ is the smart choice for users who want flagship performance without the Ultra's premium price or massive size.</p>
+      `
+    },
+    "iphone-15-pro-review": {
+      title: "iPhone 15 Pro Review",
+      image: iphone15,
+      alt: "iPhone 15 Pro smartphone",
+      content: `
+        <h2>Titanium First</h2>
+        <p>The iPhone 15 Pro introduced Apple's titanium design language, offering a lighter and more durable device than its predecessors.</p>
+        
+        <h2>Action Button</h2>
+        <p>The customizable Action Button replaces the mute switch, adding quick access to your favorite functions.</p>
+        
+        <h2>USB-C Finally</h2>
+        <p>The switch to USB-C brings faster data transfer and universal charging compatibility.</p>
+        
+        <h2>Verdict</h2>
+        <p>With price reductions following the iPhone 16, the iPhone 15 Pro offers exceptional value for anyone who doesn't need the absolute latest.</p>
+      `
+    },
+    "samsung-galaxy-s24-ultra-review": {
+      title: "Samsung Galaxy S24 Ultra Review",
+      image: galaxyS24,
+      alt: "Samsung Galaxy S24 Ultra smartphone",
+      content: `
+        <h2>Still Incredibly Capable</h2>
+        <p>Despite being the previous generation, the Galaxy S24 Ultra remains one of the most capable smartphones available.</p>
+        
+        <h2>200MP Camera Legacy</h2>
+        <p>The 200MP main sensor delivers incredible detail, and the camera system handles any shooting scenario with ease.</p>
+        
+        <h2>Value Proposition</h2>
+        <p>With recent price drops, the S24 Ultra offers flagship features at a significantly reduced price point.</p>
+        
+        <h2>Verdict</h2>
+        <p>For buyers who don't need the latest AI features, the Galaxy S24 Ultra at its reduced price is an outstanding value.</p>
+      `
+    },
+
+    // Tablets
+    "ipad-pro-m4-review": {
+      title: "iPad Pro M4 (2024) Review",
+      image: ipadProM4,
+      alt: "iPad Pro M4 tablet",
+      content: `
+        <h2>Impossibly Thin</h2>
+        <p>At just 5.1mm, the iPad Pro M4 is Apple's thinnest device ever. Yet it feels solid and premium, with no flex or creaking.</p>
+        
+        <h2>Tandem OLED Display</h2>
+        <p>The new tandem OLED technology delivers unprecedented brightness (1600 nits HDR) with perfect blacks. It's the best display on any tablet, period.</p>
+        
+        <h2>M4 Power</h2>
+        <p>The M4 chip handles pro workflows like 4K video editing and 3D modeling with ease. It's faster than most laptops.</p>
+        
+        <h2>Apple Pencil Pro</h2>
+        <p>The new Apple Pencil Pro adds barrel roll and haptic feedback for more intuitive creative work.</p>
+        
+        <h2>Verdict</h2>
+        <p>The iPad Pro M4 is the ultimate tablet for creative professionals and anyone who wants the best mobile display technology available.</p>
+      `
+    },
+    "galaxy-tab-s9-ultra-review": {
+      title: "Samsung Galaxy Tab S9 Ultra Review",
+      image: galaxyTabS9,
+      alt: "Samsung Galaxy Tab S9 Ultra tablet",
+      content: `
+        <h2>Massive Canvas</h2>
+        <p>The 14.6-inch Dynamic AMOLED 2X display is perfect for multitasking, creative work, and entertainment. It's essentially a portable monitor.</p>
+        
+        <h2>S Pen Included</h2>
+        <p>Unlike Apple, Samsung includes the S Pen in the box, making it immediately ready for note-taking and digital art.</p>
+        
+        <h2>DeX Mode</h2>
+        <p>Samsung DeX transforms the Tab S9 Ultra into a desktop replacement when connected to a monitor, keyboard, and mouse.</p>
+        
+        <h2>Verdict</h2>
+        <p>For Android users wanting a tablet that can truly replace a laptop, the Galaxy Tab S9 Ultra delivers unmatched versatility.</p>
+      `
+    },
+    "ipad-air-m2-review": {
+      title: "iPad Air M2 (2024) Review",
+      image: ipadProM4,
+      alt: "iPad Air M2 tablet",
+      content: `
+        <h2>The Smart Choice</h2>
+        <p>The iPad Air M2 offers 90% of the iPad Pro experience at a significantly lower price. The M2 chip handles everything most users need.</p>
+        
+        <h2>Two Sizes</h2>
+        <p>For the first time, the iPad Air comes in both 11-inch and 13-inch sizes, letting you choose what fits your lifestyle.</p>
+        
+        <h2>Great for Students</h2>
+        <p>With support for Apple Pencil Pro and Magic Keyboard, the iPad Air is perfect for note-taking and studying.</p>
+        
+        <h2>Verdict</h2>
+        <p>The iPad Air M2 is our recommendation for most iPad buyers. It's powerful enough for anything but the most demanding pro workflows.</p>
+      `
+    },
+    "surface-pro-11-review": {
+      title: "Microsoft Surface Pro 11 Review",
+      image: surfacePro,
+      alt: "Microsoft Surface Pro 11 tablet",
+      content: `
+        <h2>Windows on ARM Finally Works</h2>
+        <p>The Snapdragon X Elite processor delivers excellent performance while maintaining ARM's battery efficiency. x86 app compatibility is seamless.</p>
+        
+        <h2>OLED Display</h2>
+        <p>The 13-inch OLED display brings vibrant colors and perfect blacks to the Surface Pro line for the first time.</p>
+        
+        <h2>True Laptop Replacement</h2>
+        <p>With full Windows 11, the Surface Pro 11 runs all your desktop apps, making it a true 2-in-1 device.</p>
+        
+        <h2>Verdict</h2>
+        <p>The Surface Pro 11 is the best Windows tablet ever made, finally delivering on the promise of ARM-based computing.</p>
+      `
+    },
+    "oneplus-pad-2-review": {
+      title: "OnePlus Pad 2 Review",
+      image: galaxyTabS9,
+      alt: "OnePlus Pad 2 tablet",
+      content: `
+        <h2>Flagship Specs, Mid-Range Price</h2>
+        <p>The OnePlus Pad 2 packs Snapdragon 8 Gen 3 performance into a tablet that costs hundreds less than Samsung and Apple alternatives.</p>
+        
+        <h2>Fast Charging</h2>
+        <p>67W charging fills the large battery in under an hour, minimizing downtime.</p>
+        
+        <h2>Clean Software</h2>
+        <p>OxygenOS provides a clean, bloat-free experience that's refreshingly simple.</p>
+        
+        <h2>Verdict</h2>
+        <p>The OnePlus Pad 2 is the best value Android tablet, offering flagship performance without the flagship price.</p>
+      `
+    },
+    "ipad-mini-2024-review": {
+      title: "iPad Mini (2024) Review",
+      image: ipadProM4,
+      alt: "iPad Mini 2024 tablet",
+      content: `
+        <h2>Pocket Powerhouse</h2>
+        <p>The A17 Pro chip brings iPhone 15 Pro-level performance to the most portable iPad.</p>
+        
+        <h2>Apple Intelligence</h2>
+        <p>The new chip enables Apple Intelligence features like advanced Siri and writing tools.</p>
+        
+        <h2>Perfect Portability</h2>
+        <p>At 8.3 inches, the iPad Mini fits in bags where other tablets won't. It's ideal for reading, note-taking, and mobile gaming.</p>
+        
+        <h2>Verdict</h2>
+        <p>For users who prioritize portability above all else, the iPad Mini remains uniquely capable.</p>
+      `
+    },
+
+    // Game Consoles
+    "steam-deck-oled-review": {
+      title: "Steam Deck OLED Review",
+      image: aiLaptop,
+      alt: "Steam Deck OLED gaming handheld",
+      content: `
+        <h2>OLED Makes All the Difference</h2>
+        <p>The 7.4-inch HDR OLED display transforms the Steam Deck experience. Colors pop, blacks are perfect, and games look better than ever.</p>
+        
+        <h2>Improved Battery</h2>
+        <p>A larger 50Wh battery provides 30-50% more playtime depending on the game. You can actually finish a gaming session without reaching for the charger.</p>
+        
+        <h2>Steam OS Excellence</h2>
+        <p>Valve's Linux-based OS provides seamless access to your Steam library with impressive compatibility.</p>
+        
+        <h2>Verdict</h2>
+        <p>The Steam Deck OLED is the best value in handheld gaming, offering an incredible gaming experience at $549.</p>
+      `
+    },
+    "ps5-pro-review": {
+      title: "PlayStation 5 Pro Review",
+      image: aiLaptop,
+      alt: "PlayStation 5 Pro console",
+      content: `
+        <h2>Mid-Gen Powerhouse</h2>
+        <p>The PS5 Pro delivers 45% faster rendering and advanced ray tracing, making games look better than ever.</p>
+        
+        <h2>8K Support</h2>
+        <p>For those with 8K displays, the PS5 Pro can output at native 8K resolution in supported games.</p>
+        
+        <h2>PS5 Enhanced</h2>
+        <p>Many existing PS5 games receive automatic enhancements, even without developer patches.</p>
+        
+        <h2>Verdict</h2>
+        <p>For gamers who want the absolute best console experience, the PS5 Pro delivers meaningful improvements.</p>
+      `
+    },
+    "nintendo-switch-2-review": {
+      title: "Nintendo Switch 2 Review",
+      image: asusRogAllyX,
+      alt: "Nintendo Switch 2 console",
+      content: `
+        <h2>Next-Gen Nintendo</h2>
+        <p>The Switch 2 finally brings Nintendo into the modern era with 4K docked output and dramatically improved performance.</p>
+        
+        <h2>Backwards Compatible</h2>
+        <p>Your entire Switch library carries forward, making the upgrade seamless.</p>
+        
+        <h2>Larger Display</h2>
+        <p>The bigger, brighter screen makes portable gaming more immersive than ever.</p>
+        
+        <h2>Verdict</h2>
+        <p>Nintendo's hybrid magic continues with meaningful improvements to every aspect of the original's winning formula.</p>
+      `
+    },
+    "lenovo-legion-go-review": {
+      title: "Lenovo Legion Go Review",
+      image: aiLaptop,
+      alt: "Lenovo Legion Go gaming handheld",
+      content: `
+        <h2>Detachable Controllers</h2>
+        <p>The Legion Go's party trick is detachable controllers that transform into a compact mouse and keyboard-style setup.</p>
+        
+        <h2>Massive Display</h2>
+        <p>The 8.8-inch QHD+ screen is the largest on any gaming handheld, offering immersive gameplay.</p>
+        
+        <h2>Full Windows Experience</h2>
+        <p>Like the ROG Ally, full Windows 11 means access to every PC game store and launcher.</p>
+        
+        <h2>Verdict</h2>
+        <p>The Legion Go's unique features make it worth considering for gamers who value versatility and screen size.</p>
+      `
+    },
+    "xbox-series-x-review": {
+      title: "Xbox Series X Review",
+      image: aiLaptop,
+      alt: "Xbox Series X console",
+      content: `
+        <h2>Game Pass Value</h2>
+        <p>Xbox Game Pass Ultimate remains the best deal in gaming, offering hundreds of games including day-one releases.</p>
+        
+        <h2>Raw Power</h2>
+        <p>4K/120fps gaming and Quick Resume make for a smooth, modern gaming experience.</p>
+        
+        <h2>Ecosystem Integration</h2>
+        <p>Play across Xbox, PC, and cloud with your saves following you everywhere.</p>
+        
+        <h2>Verdict</h2>
+        <p>The Xbox Series X is the best value home console thanks to Game Pass, offering incredible game access for a monthly fee.</p>
+      `
+    },
+
+    // Wearables
+    "apple-watch-ultra-2-review": {
+      title: "Apple Watch Ultra 2 Review",
+      image: appleWatchUltra,
+      alt: "Apple Watch Ultra 2 smartwatch",
+      content: `
+        <h2>Built for Adventure</h2>
+        <p>The 49mm titanium case withstands extreme conditions, from deep-sea diving to mountain climbing.</p>
+        
+        <h2>Epic Battery</h2>
+        <p>36 hours of normal use or 72 hours in low power mode means less time charging and more time adventuring.</p>
+        
+        <h2>Precision GPS</h2>
+        <p>Dual-frequency GPS provides accurate tracking even in challenging urban canyons and dense forests.</p>
+        
+        <h2>Dive Computer</h2>
+        <p>EN13319 certification and the Oceanic+ app make it a capable dive computer to 40 meters.</p>
+        
+        <h2>Verdict</h2>
+        <p>The Apple Watch Ultra 2 is the ultimate smartwatch for outdoor enthusiasts and athletes who demand the best.</p>
+      `
+    },
+    "galaxy-watch-7-review": {
+      title: "Samsung Galaxy Watch 7 Review",
+      image: galaxyWatch7,
+      alt: "Samsung Galaxy Watch 7 smartwatch",
+      content: `
+        <h2>Galaxy AI on Your Wrist</h2>
+        <p>Samsung's AI features come to wearables with intelligent health insights and personalized recommendations.</p>
+        
+        <h2>BioActive Sensor</h2>
+        <p>The advanced sensor array tracks heart rate, blood pressure, body composition, and more with impressive accuracy.</p>
+        
+        <h2>Wear OS 5</h2>
+        <p>The latest Wear OS brings improved performance, new watch faces, and better app compatibility.</p>
+        
+        <h2>Verdict</h2>
+        <p>The Galaxy Watch 7 is the best smartwatch for Android users, offering comprehensive health tracking and Galaxy AI smarts.</p>
+      `
+    },
+    "apple-watch-series-10-review": {
+      title: "Apple Watch Series 10 Review",
+      image: appleWatchUltra,
+      alt: "Apple Watch Series 10 smartwatch",
+      content: `
+        <h2>Thinner Design</h2>
+        <p>The Series 10 is Apple's thinnest watch yet, sitting more comfortably on the wrist.</p>
+        
+        <h2>Larger Display</h2>
+        <p>The wide-angle OLED display is bigger and brighter, with better off-angle viewing.</p>
+        
+        <h2>Sleep Apnea Detection</h2>
+        <p>New FDA-cleared sleep apnea detection could be a lifesaver for many users.</p>
+        
+        <h2>Verdict</h2>
+        <p>The Apple Watch Series 10 is the best smartwatch for most iPhone users, balancing features, style, and price.</p>
+      `
+    },
+    "garmin-fenix-8-review": {
+      title: "Garmin Fenix 8 Review",
+      image: garminFenix8,
+      alt: "Garmin Fenix 8 smartwatch",
+      content: `
+        <h2>Ultimate Adventure Watch</h2>
+        <p>The Fenix 8 is built for serious athletes and adventurers who need reliable performance in any environment.</p>
+        
+        <h2>AMOLED Brilliance</h2>
+        <p>The new AMOLED display option brings vibrant colors while maintaining Garmin's legendary battery life.</p>
+        
+        <h2>48-Day Battery</h2>
+        <p>With solar charging, the Fenix 8 can last up to 48 days, outlasting any expedition.</p>
+        
+        <h2>Training Metrics</h2>
+        <p>Comprehensive training load, recovery, and performance metrics rival dedicated sports analysis tools.</p>
+        
+        <h2>Verdict</h2>
+        <p>For serious athletes and adventurers, the Garmin Fenix 8 is the ultimate tool watch.</p>
+      `
+    },
+    "pixel-watch-3-review": {
+      title: "Google Pixel Watch 3 Review",
+      image: galaxyWatch7,
+      alt: "Google Pixel Watch 3 smartwatch",
+      content: `
+        <h2>Pure Wear OS</h2>
+        <p>Google's vision for Wear OS is fully realized with seamless integration across Google services.</p>
+        
+        <h2>Two Sizes</h2>
+        <p>Finally available in 41mm and 45mm options, fitting more wrist sizes comfortably.</p>
+        
+        <h2>Fitbit Integration</h2>
+        <p>Deep Fitbit integration brings industry-leading fitness tracking to the Pixel Watch experience.</p>
+        
+        <h2>Verdict</h2>
+        <p>The Pixel Watch 3 is the ideal choice for users invested in Google's ecosystem and Fitbit's fitness tracking.</p>
+      `
+    },
+    "oura-ring-gen-3-review": {
+      title: "Oura Ring Gen 3 Review",
+      image: garminFenix8,
+      alt: "Oura Ring Gen 3 smart ring",
+      content: `
+        <h2>Discrete Health Tracking</h2>
+        <p>The Oura Ring looks like a regular ring while packing serious health monitoring technology.</p>
+        
+        <h2>Sleep Mastery</h2>
+        <p>Oura's sleep tracking remains the gold standard, providing detailed sleep stage analysis and actionable insights.</p>
+        
+        <h2>7-Day Battery</h2>
+        <p>A week of battery life means you can track continuously without daily charging interruptions.</p>
+        
+        <h2>Readiness Score</h2>
+        <p>The Readiness Score helps you understand when to push hard and when to recover.</p>
+        
+        <h2>Verdict</h2>
+        <p>For users who want health tracking without a visible smartwatch, the Oura Ring is the best option available.</p>
       `
     }
   };
 
-  const slugify = (text: string) => {
-    return text.toLowerCase().replace(/\s+/g, '-');
-  };
-
   const reviewKey = title || "";
-  const review = reviews[reviewKey as keyof typeof reviews];
+  const review = reviews[reviewKey];
 
   if (!review) {
     return (
-      <div className="min-h-screen bg-gray-50/30 py-12 px-4">
+      <div className="min-h-screen bg-background py-12 px-4">
         <div className="max-w-4xl mx-auto">
           <Link to="/">
             <Button variant="ghost" className="mb-8">
@@ -117,7 +611,7 @@ const ReviewPage = () => {
   }
 
   return (
-    <article className="min-h-screen bg-gray-50/30 py-12 px-4">
+    <article className="min-h-screen bg-background py-12 px-4">
       <div className="max-w-4xl mx-auto">
         <Link to="/">
           <Button variant="ghost" className="mb-8">
@@ -128,7 +622,7 @@ const ReviewPage = () => {
         
         <header className="mb-8">
           <h1 className="text-4xl font-bold text-foreground mb-6">{review.title}</h1>
-          <div className="aspect-video w-full mb-6 rounded-lg overflow-hidden">
+          <div className="aspect-video w-full mb-6 rounded-xl overflow-hidden bg-muted">
             <img 
               src={review.image} 
               alt={review.alt}
@@ -137,7 +631,7 @@ const ReviewPage = () => {
           </div>
         </header>
 
-        <div className="bg-white rounded-lg shadow-sm border border-border p-8">
+        <div className="bg-card rounded-xl shadow-sm border border-border p-8">
           <div 
             className="prose prose-lg max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-h2:text-2xl prose-h2:font-bold prose-h2:mt-8 prose-h2:mb-4 prose-p:mb-4 prose-p:leading-relaxed"
             dangerouslySetInnerHTML={{ __html: review.content }}
