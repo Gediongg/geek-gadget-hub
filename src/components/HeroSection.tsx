@@ -1,39 +1,39 @@
-import { ArrowRight, Cpu, Smartphone, Gamepad2, Watch, TrendingUp } from "lucide-react";
+import { ArrowRight, Cpu, Smartphone, Gamepad2, Watch, Award, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const HeroSection = () => {
-  const trendingStories = [
+  const featuredStories = [
+    {
+      icon: Award,
+      category: "Awards",
+      title: "Best Tech of 2024",
+      description: "Our editors pick the most innovative gadgets that defined the year.",
+      accent: "from-amber-500/20 to-yellow-500/20",
+      link: "/top-review"
+    },
     {
       icon: Smartphone,
       category: "Mobile",
-      title: "Apple Black Friday Deals",
-      description: "iPads from $279, record-low AirPods prices, and strong iPhone 14 seasonal offers.",
+      title: "iPhone 17 Rumors",
+      description: "Everything we know about Apple's next-gen smartphone launching in 2025.",
       accent: "from-rose-500/20 to-orange-500/20",
       link: "/phones"
     },
     {
-      icon: Gamepad2,
-      category: "Gaming",
-      title: "PlayStation & Switch 2",
-      description: "Huge PS5 discounts, PS Plus deals, and early Switch 2 Black Friday bundles.",
-      accent: "from-blue-500/20 to-indigo-500/20",
-      link: "/game-console"
-    },
-    {
       icon: Cpu,
-      category: "Technology",
-      title: "NVIDIA AI Boom",
-      description: "NVIDIA hits record revenues as global demand for AI chips skyrockets.",
+      category: "CES 2025",
+      title: "What to Expect",
+      description: "AI laptops, smart home tech, and breakthrough displays coming to Vegas.",
       accent: "from-emerald-500/20 to-teal-500/20",
       link: "/laptops"
     },
     {
-      icon: Watch,
-      category: "Wearables",
-      title: "Best Smartwatch Deals",
-      description: "Apple Watch, Galaxy Watch, and Garmin see biggest discounts of the year.",
-      accent: "from-purple-500/20 to-pink-500/20",
-      link: "/wearables"
+      icon: Gamepad2,
+      category: "Gaming",
+      title: "Nintendo Switch 2",
+      description: "Launch window confirmed for 2025. Here's what the leaks reveal.",
+      accent: "from-blue-500/20 to-indigo-500/20",
+      link: "/game-console"
     }
   ];
 
@@ -57,45 +57,45 @@ const HeroSection = () => {
         {/* Top badge */}
         <div className="flex justify-center mb-8">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
-            <TrendingUp className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-primary">Black Friday 2025 Coverage</span>
+            <Sparkles className="w-4 h-4 text-primary" />
+            <span className="text-sm font-medium text-primary">2025 Tech Preview</span>
           </div>
         </div>
 
         {/* Main headline */}
         <div className="text-center max-w-4xl mx-auto mb-16">
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground mb-6 leading-[1.1]">
-            The Definitive Guide to
+            The Future of Tech
             <span className="block mt-2 bg-gradient-to-r from-primary via-primary/80 to-accent bg-clip-text text-transparent">
-              Black Friday Tech Deals
+              Starts Here
             </span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            Expert analysis and curated recommendations from our editorial team. 
-            Discover the best prices on premium technology.
+            Expert reviews, in-depth analysis, and exclusive insights on the technology 
+            shaping tomorrow. Your trusted source since 2018.
           </p>
         </div>
 
         {/* CTA buttons */}
         <div className="flex flex-wrap justify-center gap-4 mb-20">
           <Link 
-            to="/deals"
+            to="/top-review"
             className="group inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-base shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:scale-105 transition-all duration-300"
           >
-            Explore All Deals
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            Best of 2024 Awards
+            <Award className="w-4 h-4 group-hover:rotate-12 transition-transform" />
           </Link>
           <Link 
-            to="/top-review"
+            to="/deals"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-card border border-border text-foreground font-semibold text-base hover:bg-muted hover:border-primary/30 transition-all duration-300"
           >
-            Top Rated Products
+            Holiday Deals
           </Link>
         </div>
 
-        {/* Trending stories grid */}
+        {/* Featured stories grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {trendingStories.map((story, index) => (
+          {featuredStories.map((story, index) => (
             <Link
               key={index}
               to={story.link}
