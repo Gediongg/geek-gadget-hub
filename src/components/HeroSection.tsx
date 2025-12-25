@@ -14,7 +14,7 @@ const HeroSection = () => {
     title: "iPhone 17 Rumors",
     description: "Everything we know about Apple's next-gen smartphone launching in 2025.",
     accent: "from-rose-500/20 to-orange-500/20",
-    link: "/phones"
+    link: "/review/iphone-17-rumors"
   }, {
     icon: Cpu,
     category: "CES 2025",
