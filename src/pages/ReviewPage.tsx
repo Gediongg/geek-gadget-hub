@@ -623,6 +623,44 @@ const ReviewPage = () => {
         <p>Our editors are particularly excited about the convergence of AI across all device categories. From smartphones that understand context to laptops that work as genuine AI assistants, CES 2025 marks the beginning of a new era in personal computing.</p>
         <p>Stay tuned for our live coverage starting January 7th, where we'll bring you hands-on impressions, interviews, and analysis of the most important announcements.</p>
       `
+    },
+
+    // Nintendo Switch 2 Rumors
+    "nintendo-switch-2-rumors": {
+      title: "Nintendo Switch 2: Everything We Know So Far",
+      image: asusRogAllyX,
+      alt: "Nintendo Switch 2 concept",
+      content: `
+        <h2>The Wait Is Almost Over</h2>
+        <p>After years of speculation, Nintendo has officially confirmed that the successor to the Nintendo Switch will be revealed in early 2025, with a launch window expected later in the year. Here's everything we know—and what the rumor mill suggests—about the next-generation Nintendo console.</p>
+        
+        <h2>Confirmed Details</h2>
+        <p>Nintendo President Shuntaro Furukawa confirmed in a rare statement that the company will announce its next gaming platform before March 2025. The announcement is expected to come through a Nintendo Direct presentation, with many insiders pointing to January or February as the likely timeframe.</p>
+        <p>Nintendo has also confirmed backward compatibility with existing Switch games, ensuring your current library won't become obsolete.</p>
+        
+        <h2>Expected Hardware Specifications</h2>
+        <p>Multiple credible leaks suggest the Switch 2 will feature a custom NVIDIA Tegra chip based on the Ampere architecture, offering a significant leap in graphical performance. Expect 4K output when docked and 1080p in handheld mode with improved frame rates.</p>
+        <p>The display is rumored to be an 8-inch LCD panel with a 120Hz refresh rate, or potentially an OLED variant for a premium SKU. The larger screen would make handheld gaming more immersive than ever.</p>
+        
+        <h2>Design Changes</h2>
+        <p>Leaked CAD renders suggest the Switch 2 will maintain the hybrid form factor but with a more refined design. Joy-Cons are expected to attach magnetically rather than sliding on rails, potentially solving the infamous "Joy-Con drift" issue with an entirely new analog stick mechanism.</p>
+        <p>The dock may include additional processing power to boost performance when connected to a TV, similar to how the Steam Deck handles external GPUs.</p>
+        
+        <h2>Launch Games</h2>
+        <p>The biggest rumor surrounds the launch lineup. Industry insiders suggest a new 3D Mario game is in development specifically for the Switch 2 launch. A new Mario Kart is also heavily rumored, potentially titled "Mario Kart 9" or featuring a completely new direction for the franchise.</p>
+        <p>Third-party support is expected to be stronger than ever, with publishers like Ubisoft, EA, and Capcom reportedly preparing titles that take advantage of the improved hardware. Games like Grand Theft Auto V, Hogwarts Legacy, and current-gen ports could finally run smoothly on Nintendo hardware.</p>
+        
+        <h2>Online Services & Features</h2>
+        <p>Nintendo Switch Online is expected to receive a major overhaul. Rumors point to improved online infrastructure, cloud saves becoming standard (not tied to subscription), and potentially a new tier of service with additional benefits.</p>
+        <p>Achievement or trophy system similar to PlayStation and Xbox has been rumored for years and may finally make its debut with the Switch 2.</p>
+        
+        <h2>Pricing Speculation</h2>
+        <p>Industry analysts expect the Switch 2 to launch between $399-$449 USD, positioning it competitively against the PlayStation 5 Digital Edition and Xbox Series S. A premium OLED variant could push prices closer to $499.</p>
+        
+        <h2>What We're Watching</h2>
+        <p>The biggest question remains: can Nintendo deliver meaningful power improvements while maintaining the portability and battery life that made the original Switch a phenomenon? Early indications suggest the company has found a balance, but we'll need to wait for the official reveal to know for sure.</p>
+        <p>Stay tuned to TechReview Hub for complete coverage when Nintendo makes their official announcement.</p>
+      `
     }
   };
 
