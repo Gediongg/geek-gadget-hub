@@ -39,7 +39,7 @@ const HeroSection = () => {
     icon: Smartphone,
     label: "Galaxy S25",
     count: "18 articles",
-    link: "/phones"
+    link: "/review/samsung-galaxy-s25-ultra-review"
   }, {
     icon: Watch,
     label: "Apple Watch Ultra 3",
@@ -81,7 +81,7 @@ const HeroSection = () => {
     title: "Samsung Galaxy S25 Ultra: First Impressions",
     excerpt: "Hands-on with Samsung's most powerful smartphone yet.",
     image: "⭐",
-    link: "/review/galaxy-s25-ultra"
+    link: "/review/samsung-galaxy-s25-ultra-review"
   }, {
     category: "Analysis",
     time: "8 hours ago",
