@@ -5,17 +5,17 @@ import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 
 // Import images
-import macbookAir from "@/assets/macbook-air.png";
-import dellLaptop from "@/assets/dell-laptop.png";
+import macbookAirM3 from "@/assets/macbook-air-m3.png";
+import dellXps15 from "@/assets/dell-xps-15.png";
 import lenovoLaptop from "@/assets/lenovo-laptop.png";
-import thinkpadLaptop from "@/assets/thinkpad-laptop.png";
-import acerLaptop from "@/assets/acer-laptop.png";
-import msiLaptop from "@/assets/msi-laptop.png";
+import thinkpadX1Carbon from "@/assets/thinkpad-x1-carbon.png";
+import acerSwiftGo14 from "@/assets/acer-swift-go-14.png";
+import msiCreatorZ16 from "@/assets/msi-creator-z16.png";
 
 const laptopProducts = [
   {
     title: "MacBook Air M3 (2024)",
-    image: macbookAir,
+    image: macbookAirM3,
     rating: 4.8,
     reviewCount: 324,
     price: "$1,099",
@@ -27,7 +27,7 @@ const laptopProducts = [
   },
   {
     title: "Dell XPS 15 (2024)",
-    image: dellLaptop,
+    image: dellXps15,
     rating: 4.6,
     reviewCount: 218,
     price: "$1,299",
@@ -49,7 +49,7 @@ const laptopProducts = [
   },
   {
     title: "ThinkPad X1 Carbon Gen 11",
-    image: thinkpadLaptop,
+    image: thinkpadX1Carbon,
     rating: 4.7,
     reviewCount: 289,
     price: "$1,549",
@@ -61,7 +61,7 @@ const laptopProducts = [
   },
   {
     title: "Acer Swift Go 14 OLED",
-    image: acerLaptop,
+    image: acerSwiftGo14,
     rating: 4.3,
     reviewCount: 98,
     price: "$899",
@@ -73,7 +73,7 @@ const laptopProducts = [
   },
   {
     title: "MSI Creator Z16 HX Studio",
-    image: msiLaptop,
+    image: msiCreatorZ16,
     rating: 4.4,
     reviewCount: 67,
     price: "$2,799",
@@ -99,7 +99,7 @@ const Laptops = () => {
         <FeaturedProductBanner
           title="MacBook Air M3 (2024)"
           subtitle="The perfect balance of power, portability, and all-day battery life."
-          image={macbookAir}
+          image={macbookAirM3}
           rating={4.8}
           slug="macbook-air-m3-review"
           highlights={[
