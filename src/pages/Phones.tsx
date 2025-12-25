@@ -8,7 +8,7 @@ import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 import galaxyS25Ultra from "@/assets/galaxy-s25-ultra-real.png";
 import galaxyS25 from "@/assets/galaxy-s25.png";
 import iphone15 from "@/assets/iphone15.png";
-import iphone17 from "@/assets/iphone17.png";
+import iphone16ProMax from "@/assets/iphone-16-pro-max.png";
 import galaxyS24 from "@/assets/galaxy-s24.png";
 
 const phoneProducts = [
@@ -26,7 +26,7 @@ const phoneProducts = [
   },
   {
     title: "iPhone 16 Pro Max",
-    image: iphone17,
+    image: iphone16ProMax,
     rating: 4.8,
     reviewCount: 567,
     price: "$1,199",
