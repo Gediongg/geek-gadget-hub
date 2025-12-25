@@ -8,6 +8,9 @@ import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 import appleWatchUltra from "@/assets/apple-watch-ultra.png";
 import galaxyWatch7 from "@/assets/galaxy-watch-7.png";
 import garminFenix8 from "@/assets/garmin-fenix-8.png";
+import appleWatchSeries10 from "@/assets/apple-watch-series-10.png";
+import pixelWatch3 from "@/assets/pixel-watch-3.png";
+import ouraRingGen3 from "@/assets/oura-ring-gen3.png";
 
 const wearableProducts = [
   {
@@ -36,7 +39,7 @@ const wearableProducts = [
   },
   {
     title: "Apple Watch Series 10",
-    image: appleWatchUltra,
+    image: appleWatchSeries10,
     rating: 4.7,
     reviewCount: 678,
     price: "$399",
@@ -58,7 +61,7 @@ const wearableProducts = [
   },
   {
     title: "Google Pixel Watch 3",
-    image: galaxyWatch7,
+    image: pixelWatch3,
     rating: 4.4,
     reviewCount: 189,
     price: "$349",
@@ -68,7 +71,7 @@ const wearableProducts = [
   },
   {
     title: "Oura Ring Gen 3",
-    image: garminFenix8,
+    image: ouraRingGen3,
     rating: 4.5,
     reviewCount: 423,
     price: "$299",
