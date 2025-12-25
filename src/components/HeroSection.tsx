@@ -49,7 +49,7 @@ const HeroSection = () => {
     icon: Camera,
     label: "Sony A9 III",
     count: "9 articles",
-    link: "/top-review"
+    link: "/review/sony-a9-iii-review"
   }, {
     icon: Headphones,
     label: "AirPods Pro 3",

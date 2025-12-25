@@ -23,6 +23,7 @@ import surfacePro from "@/assets/surface-pro.png";
 import appleWatchUltra from "@/assets/apple-watch-ultra.png";
 import galaxyWatch7 from "@/assets/galaxy-watch-7.png";
 import garminFenix8 from "@/assets/garmin-fenix-8.png";
+import sonyA7iv from "@/assets/sony-a7iv.png";
 
 const ReviewPage = () => {
   const { title } = useParams();
@@ -750,6 +751,50 @@ const ReviewPage = () => {
         <h2>What We're Watching</h2>
         <p>The Apple Watch Ultra has carved out a unique space as a premium adventure-focused smartwatch. If the Ultra 3 delivers on blood pressure monitoring while maintaining its rugged appeal, it could further cement Apple's lead in the smartwatch market.</p>
         <p>Stay tuned to TechReview Hub for all the latest Apple Watch Ultra 3 leaks and our hands-on coverage when Apple announces it.</p>
+      `
+    },
+
+    // Sony A9 III Review
+    "sony-a9-iii-review": {
+      title: "Sony A9 III Review: The World's First Global Shutter Full-Frame Camera",
+      image: sonyA7iv,
+      alt: "Sony A9 III mirrorless camera",
+      content: `
+        <h2>A Revolutionary Sensor Technology</h2>
+        <p>The Sony A9 III marks a watershed moment in camera technology. It's the world's first full-frame mirrorless camera with a global shutter sensor, eliminating rolling shutter distortion entirely. For sports, wildlife, and action photographers, this is nothing short of revolutionary.</p>
+        
+        <h2>Global Shutter: Game-Changing Technology</h2>
+        <p>Traditional cameras use rolling shutters that scan the sensor line by line, causing distortion when shooting fast-moving subjects or using flash at high speeds. The A9 III's global shutter captures the entire frame simultaneously, meaning zero distortion at any shutter speed—even at an insane 1/80,000 second.</p>
+        <p>This also enables flash sync at any shutter speed, a first for any camera. Photographers can now use flash in bright sunlight without high-speed sync limitations.</p>
+        
+        <h2>Speed Demon Performance</h2>
+        <p>The A9 III shoots at 120 frames per second with full autofocus and auto-exposure tracking. At this speed, you can capture 2.4 seconds of action in a single burst. The buffer is equally impressive, handling over 500 compressed RAW files before slowing down.</p>
+        <p>Blackout-free shooting ensures you never lose sight of your subject, even during continuous bursts.</p>
+        
+        <h2>Autofocus Excellence</h2>
+        <p>Sony's Real-time Recognition AF has been enhanced with improved subject detection for humans, animals, birds, insects, cars, trains, and aircraft. The 759-point phase-detection system covers 95.6% of the frame with remarkable accuracy.</p>
+        <p>Pre-capture mode stores up to one second of images before you press the shutter, ensuring you never miss the decisive moment.</p>
+        
+        <h2>Image Quality Considerations</h2>
+        <p>The 24.6MP sensor prioritizes speed over resolution, which is appropriate for the target audience. ISO performance is excellent up to 12,800, with usable results at 25,600. The global shutter design does mean slightly more noise at higher ISOs compared to traditional sensors, but the trade-off is worthwhile for action shooters.</p>
+        <p>Dynamic range measures at approximately 13 stops, sufficient for most professional work.</p>
+        
+        <h2>Video Capabilities</h2>
+        <p>The A9 III records 4K 120p internally with no crop, a first for Sony. 4K 60p offers oversampled quality from the full sensor width. S-Log3 and S-Cinetone picture profiles provide flexibility for color grading.</p>
+        <p>The global shutter eliminates the need for ND filters in many situations and allows for creative flash effects in video.</p>
+        
+        <h2>Build and Handling</h2>
+        <p>The body design mirrors the A1 and A9 II with improved weather sealing and a redesigned grip. The menu system has been streamlined, and customizable buttons allow for personalized workflows. Dual CFexpress Type A card slots provide fast, reliable storage.</p>
+        
+        <h2>Battery and Connectivity</h2>
+        <p>Using the NP-FZ100 battery, expect around 400-500 shots per charge in normal use, though continuous shooting depletes the battery faster. Built-in 5GHz Wi-Fi and FTP transfer capabilities enable rapid image delivery for working professionals.</p>
+        
+        <h2>Pricing and Value</h2>
+        <p>At $5,999 body-only, the A9 III is a significant investment. However, for professional sports and wildlife photographers who need the absolute best in speed and accuracy, it represents a new benchmark. The global shutter alone justifies the premium for those who need it.</p>
+        
+        <h2>Verdict</h2>
+        <p>The Sony A9 III is a technological marvel that pushes the boundaries of what's possible in a mirrorless camera. While the price and specialized feature set limit its audience, for action photographers, it's simply the best tool available. This is the future of high-speed photography.</p>
+        <p>Rating: 9.5/10 – Exceptional</p>
       `
     }
   };
