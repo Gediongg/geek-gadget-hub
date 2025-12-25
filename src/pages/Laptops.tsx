@@ -7,7 +7,7 @@ import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 // Import images
 import macbookAirM3 from "@/assets/macbook-air-m3.png";
 import dellXps15 from "@/assets/dell-xps-15.png";
-import lenovoLaptop from "@/assets/lenovo-laptop.png";
+import lenovoYoga9i from "@/assets/lenovo-yoga-9i.png";
 import thinkpadX1Carbon from "@/assets/thinkpad-x1-carbon.png";
 import acerSwiftGo14 from "@/assets/acer-swift-go-14.png";
 import msiCreatorZ16 from "@/assets/msi-creator-z16.png";
@@ -39,7 +39,7 @@ const laptopProducts = [
   },
   {
     title: "Lenovo Yoga 9i Gen 8",
-    image: lenovoLaptop,
+    image: lenovoYoga9i,
     rating: 4.5,
     reviewCount: 156,
     price: "$1,449",

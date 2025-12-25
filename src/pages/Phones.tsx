@@ -5,11 +5,11 @@ import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 
 // Import images
-import galaxyS25Ultra from "@/assets/galaxy-s25-ultra-real.png";
-import galaxyS25 from "@/assets/galaxy-s25.png";
-import iphone15 from "@/assets/iphone15.png";
+import galaxyS25Ultra from "@/assets/galaxy-s25-ultra.png";
+import galaxyS25Plus from "@/assets/galaxy-s25-plus.png";
+import iphone15Pro from "@/assets/iphone-15-pro.png";
 import iphone16ProMax from "@/assets/iphone-16-pro-max.png";
-import galaxyS24 from "@/assets/galaxy-s24.png";
+import galaxyS24Ultra from "@/assets/galaxy-s24-ultra.png";
 
 const phoneProducts = [
   {
@@ -38,7 +38,7 @@ const phoneProducts = [
   },
   {
     title: "Samsung Galaxy S25+",
-    image: galaxyS25,
+    image: galaxyS25Plus,
     rating: 4.6,
     reviewCount: 234,
     price: "$999",
@@ -48,7 +48,7 @@ const phoneProducts = [
   },
   {
     title: "iPhone 15 Pro",
-    image: iphone15,
+    image: iphone15Pro,
     rating: 4.7,
     reviewCount: 689,
     price: "$999",
@@ -60,7 +60,7 @@ const phoneProducts = [
   },
   {
     title: "Samsung Galaxy S24 Ultra",
-    image: galaxyS24,
+    image: galaxyS24Ultra,
     rating: 4.5,
     reviewCount: 823,
     price: "$899",
