@@ -1,4 +1,4 @@
 project_id = "xqfxfqsgzfjxmnczxeto"
 
 [functions.scrape-product]
-verify_jwt = false
+verify_jwt = true

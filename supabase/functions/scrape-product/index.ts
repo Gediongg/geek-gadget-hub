@@ -6,6 +6,18 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+// Whitelist of allowed retailer domains
+const ALLOWED_DOMAINS = [
+  'amazon.com',
+  'bestbuy.com',
+  'newegg.com',
+  'bhphotovideo.com',
+  'bhphoto.com',
+  'microcenter.com',
+  'walmart.com',
+  'target.com'
+];
+
 interface ProductData {
   title: string;
   price: string;
@@ -13,6 +25,97 @@ interface ProductData {
   link: string;
   retailer: string;
   description?: string;
+}
+
+// Validate URL is from allowed domains
+function isAllowedUrl(url: string): boolean {
+  try {
+    const urlObj = new URL(url);
+    const hostname = urlObj.hostname.toLowerCase();
+    return ALLOWED_DOMAINS.some(domain => hostname.includes(domain));
+  } catch {
+    return false;
+  }
+}
+
+// Check if hostname resolves to private/internal IP ranges
+function isPrivateOrReservedHostname(hostname: string): boolean {
+  const privatePatterns = [
+    /^localhost$/i,
+    /^127\./,
+    /^10\./,
+    /^172\.(1[6-9]|2[0-9]|3[01])\./,
+    /^192\.168\./,
+    /^169\.254\./,
+    /^0\./,
+    /^::1$/,
+    /^fc00:/i,
+    /^fe80:/i,
+    /^fd/i,
+  ];
+  return privatePatterns.some(pattern => pattern.test(hostname));
+}
+
+// Validate and sanitize URL
+function validateUrl(url: string): { valid: boolean; error?: string; sanitizedUrl?: string } {
+  if (!url || typeof url !== 'string') {
+    return { valid: false, error: 'URL is required' };
+  }
+
+  const trimmedUrl = url.trim();
+  if (trimmedUrl.length > 2048) {
+    return { valid: false, error: 'URL is too long' };
+  }
+
+  let parsedUrl: URL;
+  try {
+    parsedUrl = new URL(trimmedUrl);
+  } catch {
+    return { valid: false, error: 'Invalid URL format' };
+  }
+
+  // Only allow http and https protocols
+  if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+    return { valid: false, error: 'Only HTTP and HTTPS protocols are allowed' };
+  }
+
+  // Block private/internal IP addresses
+  if (isPrivateOrReservedHostname(parsedUrl.hostname)) {
+    return { valid: false, error: 'Access to private or internal addresses is not allowed' };
+  }
+
+  // Check if domain is in whitelist
+  if (!isAllowedUrl(trimmedUrl)) {
+    return { 
+      valid: false, 
+      error: `Domain not allowed. Supported retailers: ${ALLOWED_DOMAINS.join(', ')}` 
+    };
+  }
+
+  return { valid: true, sanitizedUrl: trimmedUrl };
+}
+
+// Validate and sanitize search query
+function validateSearchQuery(query: string): { valid: boolean; error?: string; sanitizedQuery?: string } {
+  if (!query || typeof query !== 'string') {
+    return { valid: false, error: 'Search query is required' };
+  }
+
+  const trimmedQuery = query.trim();
+  if (trimmedQuery.length === 0) {
+    return { valid: false, error: 'Search query cannot be empty' };
+  }
+
+  if (trimmedQuery.length > 200) {
+    return { valid: false, error: 'Search query is too long (max 200 characters)' };
+  }
+
+  // Remove potentially dangerous characters while preserving search functionality
+  const sanitizedQuery = trimmedQuery
+    .replace(/[<>\"'`;\\]/g, '')
+    .substring(0, 200);
+
+  return { valid: true, sanitizedQuery };
 }
 
 function detectRetailer(url: string): string {
@@ -92,23 +195,32 @@ serve(async (req) => {
     if (!apiKey) {
       console.error('FIRECRAWL_API_KEY not configured');
       return new Response(
-        JSON.stringify({ error: 'Firecrawl API key not configured' }),
+        JSON.stringify({ error: 'Service configuration error' }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
     const { url, searchQuery } = await req.json();
-    console.log('Received request:', { url, searchQuery });
+    console.log('Received request:', { hasUrl: !!url, hasSearchQuery: !!searchQuery });
 
     const firecrawl = new FirecrawlApp({ apiKey });
 
     if (searchQuery) {
-      // Search for products across multiple retailers
-      console.log('Searching for:', searchQuery);
+      // Validate search query
+      const queryValidation = validateSearchQuery(searchQuery);
+      if (!queryValidation.valid) {
+        console.warn('Invalid search query:', queryValidation.error);
+        return new Response(
+          JSON.stringify({ error: queryValidation.error }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+
+      console.log('Searching for:', queryValidation.sanitizedQuery);
       const searchQueries = [
-        `${searchQuery} site:amazon.com`,
-        `${searchQuery} site:bestbuy.com`,
-        `${searchQuery} site:newegg.com`,
+        `${queryValidation.sanitizedQuery} site:amazon.com`,
+        `${queryValidation.sanitizedQuery} site:bestbuy.com`,
+        `${queryValidation.sanitizedQuery} site:newegg.com`,
       ];
 
       const results: ProductData[] = [];
@@ -122,7 +234,7 @@ serve(async (req) => {
           
           if (searchResult.success && searchResult.data) {
             for (const result of searchResult.data) {
-              if (result.url) {
+              if (result.url && isAllowedUrl(result.url)) {
                 results.push({
                   title: result.title || 'Unknown Product',
                   price: 'Click to view price',
@@ -146,23 +258,32 @@ serve(async (req) => {
     }
 
     if (url) {
-      // Scrape a specific product URL
-      console.log('Scraping URL:', url);
-      const scrapeResult = await firecrawl.scrapeUrl(url, {
+      // Validate URL
+      const urlValidation = validateUrl(url);
+      if (!urlValidation.valid) {
+        console.warn('Invalid URL:', urlValidation.error);
+        return new Response(
+          JSON.stringify({ error: urlValidation.error }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+
+      console.log('Scraping URL:', urlValidation.sanitizedUrl);
+      const scrapeResult = await firecrawl.scrapeUrl(urlValidation.sanitizedUrl!, {
         formats: ['markdown'],
         onlyMainContent: true,
       });
 
       if (!scrapeResult.success) {
-        console.error('Scrape failed:', scrapeResult);
+        console.error('Scrape failed');
         return new Response(
-          JSON.stringify({ error: 'Failed to scrape product page' }),
+          JSON.stringify({ error: 'Failed to fetch product information' }),
           { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
 
-      const productData = extractProductData(scrapeResult, url);
-      console.log('Extracted product data:', productData);
+      const productData = extractProductData(scrapeResult, urlValidation.sanitizedUrl!);
+      console.log('Product data extracted successfully');
 
       return new Response(
         JSON.stringify({ product: productData }),
@@ -176,9 +297,9 @@ serve(async (req) => {
     );
 
   } catch (error) {
-    console.error('Error:', error);
+    console.error('Error processing request:', error);
     return new Response(
-      JSON.stringify({ error: error.message || 'An error occurred' }),
+      JSON.stringify({ error: 'An error occurred while processing your request' }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }
