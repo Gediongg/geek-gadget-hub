@@ -8,6 +8,9 @@ import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 import ipadProM4 from "@/assets/ipad-pro-m4.png";
 import galaxyTabS9 from "@/assets/galaxy-tab-s9.png";
 import surfacePro from "@/assets/surface-pro.png";
+import ipadAirM2 from "@/assets/ipad-air-m2.png";
+import oneplusPad2 from "@/assets/oneplus-pad-2.png";
+import ipadMini2024 from "@/assets/ipad-mini-2024.png";
 
 const tabletProducts = [
   {
@@ -36,7 +39,7 @@ const tabletProducts = [
   },
   {
     title: "iPad Air M2 (2024)",
-    image: ipadProM4,
+    image: ipadAirM2,
     rating: 4.6,
     reviewCount: 278,
     price: "$599",
@@ -58,7 +61,7 @@ const tabletProducts = [
   },
   {
     title: "OnePlus Pad 2",
-    image: galaxyTabS9,
+    image: oneplusPad2,
     rating: 4.3,
     reviewCount: 124,
     price: "$549",
@@ -68,7 +71,7 @@ const tabletProducts = [
   },
   {
     title: "iPad Mini (2024)",
-    image: ipadProM4,
+    image: ipadMini2024,
     rating: 4.4,
     reviewCount: 203,
     price: "$499",

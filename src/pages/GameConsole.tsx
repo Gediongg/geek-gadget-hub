@@ -6,7 +6,11 @@ import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 
 // Import images
 import asusRogAllyX from "@/assets/asus-rog-ally-x.png";
-import aiLaptop from "@/assets/ai-laptop.png";
+import steamDeckOled from "@/assets/steam-deck-oled.png";
+import ps5Pro from "@/assets/ps5-pro.png";
+import nintendoSwitch2 from "@/assets/nintendo-switch-2.png";
+import lenovoLegionGo from "@/assets/lenovo-legion-go.png";
+import xboxSeriesX from "@/assets/xbox-series-x.png";
 
 const consoleProducts = [
   {
@@ -23,7 +27,7 @@ const consoleProducts = [
   },
   {
     title: "Steam Deck OLED",
-    image: aiLaptop,
+    image: steamDeckOled,
     rating: 4.8,
     reviewCount: 567,
     price: "$549",
@@ -35,7 +39,7 @@ const consoleProducts = [
   },
   {
     title: "PlayStation 5 Pro",
-    image: aiLaptop,
+    image: ps5Pro,
     rating: 4.6,
     reviewCount: 423,
     price: "$699",
@@ -47,7 +51,7 @@ const consoleProducts = [
   },
   {
     title: "Nintendo Switch 2",
-    image: asusRogAllyX,
+    image: nintendoSwitch2,
     rating: 4.5,
     reviewCount: 834,
     price: "$399",
@@ -57,7 +61,7 @@ const consoleProducts = [
   },
   {
     title: "Lenovo Legion Go",
-    image: aiLaptop,
+    image: lenovoLegionGo,
     rating: 4.3,
     reviewCount: 156,
     price: "$699",
@@ -67,7 +71,7 @@ const consoleProducts = [
   },
   {
     title: "Xbox Series X",
-    image: aiLaptop,
+    image: xboxSeriesX,
     rating: 4.4,
     reviewCount: 912,
     price: "$499",
