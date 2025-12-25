@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import ReviewPage from "./pages/ReviewPage";
 import Deals from "./pages/Deals";
+import DealPage from "./pages/DealPage";
 import TopReview from "./pages/TopReview";
 import Laptops from "./pages/Laptops";
 import Phones from "./pages/Phones";
@@ -27,6 +28,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/deals" element={<Deals />} />
+          <Route path="/deal/:slug" element={<DealPage />} />
           <Route path="/top-review" element={<TopReview />} />
           <Route path="/laptops" element={<Laptops />} />
           <Route path="/phones" element={<Phones />} />
