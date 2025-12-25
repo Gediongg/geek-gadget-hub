@@ -661,6 +661,51 @@ const ReviewPage = () => {
         <p>The biggest question remains: can Nintendo deliver meaningful power improvements while maintaining the portability and battery life that made the original Switch a phenomenon? Early indications suggest the company has found a balance, but we'll need to wait for the official reveal to know for sure.</p>
         <p>Stay tuned to TechReview Hub for complete coverage when Nintendo makes their official announcement.</p>
       `
+    },
+
+    // iPhone 17 Rumors
+    "iphone-17-rumors": {
+      title: "iPhone 17: All the Rumors and What to Expect",
+      image: iphone17,
+      alt: "iPhone 17 concept render",
+      content: `
+        <h2>Apple's Next Big Thing</h2>
+        <p>While the iPhone 16 series just hit shelves, the rumor mill is already churning with details about the iPhone 17 lineup expected in September 2025. From a complete design overhaul to breakthrough camera technology, here's everything we've heard so far.</p>
+        
+        <h2>A New "Slim" Model</h2>
+        <p>The biggest rumor surrounding the iPhone 17 is the introduction of an entirely new model: the iPhone 17 "Air" or "Slim." This ultra-thin device is reportedly designed to replace the Plus model and could be Apple's thinnest iPhone ever, measuring under 6mm thick.</p>
+        <p>To achieve this slim profile, Apple may use a new aluminum-titanium alloy and relocate internal components. The trade-off? Possibly a smaller battery and single rear camera. Think of it as a fashion-forward iPhone for those who prioritize design over specs.</p>
+        
+        <h2>ProMotion for All</h2>
+        <p>After years of reserving the 120Hz ProMotion display for Pro models, Apple is expected to finally bring the smooth scrolling experience to the entire iPhone 17 lineup. This means even the base iPhone 17 will feature adaptive refresh rates up to 120Hz.</p>
+        <p>The Pro models may push further with an always-on display that's more power-efficient and brighter outdoor visibility reaching 3,000 nits peak brightness.</p>
+        
+        <h2>Camera Revolution</h2>
+        <p>The iPhone 17 Pro and Pro Max are rumored to receive a significant camera upgrade. A new 48MP telephoto lens with 5x optical zoom could become standard across both Pro models, eliminating the current differentiation between Pro and Pro Max cameras.</p>
+        <p>The front-facing camera is also due for an upgrade, potentially jumping to 24MP with autofocus improvements for better video calls and selfies. Apple may also introduce a new "spatial video" mode optimized for Vision Pro viewing.</p>
+        
+        <h2>A19 Chip & More RAM</h2>
+        <p>The A19 Bionic chip, built on TSMC's enhanced 3nm process, promises another leap in performance and efficiency. More importantly, all iPhone 17 models are expected to ship with 12GB of RAM—up from 8GB—to better support Apple Intelligence features.</p>
+        <p>This RAM boost would enable more sophisticated on-device AI processing, including more natural Siri conversations, real-time language translation, and advanced photo editing capabilities.</p>
+        
+        <h2>Design Refresh</h2>
+        <p>The iPhone 17 Pro models may adopt a new horizontal camera bar design, reminiscent of Pixel phones but with Apple's signature polish. This change would give the device a fresh look while potentially improving heat dissipation for the camera system.</p>
+        <p>The Dynamic Island is expected to shrink further, with some rumors suggesting Apple has found a way to reduce it by 30% while maintaining Face ID functionality.</p>
+        
+        <h2>Under-Display Face ID?</h2>
+        <p>While this rumor has circulated for years, 2025 might finally be the year Apple hides Face ID sensors beneath the display. If achieved, this would be a first for the iPhone and could signal the eventual removal of the notch/Dynamic Island entirely by iPhone 18.</p>
+        
+        <h2>USB-C & Connectivity</h2>
+        <p>Following the switch to USB-C with iPhone 15, the iPhone 17 Pro models are expected to support USB 4 with Thunderbolt speeds up to 40Gbps. This would make the iPhone a more capable device for professional workflows, including direct video editing and faster file transfers.</p>
+        <p>Wi-Fi 7 support is also expected across the lineup, offering faster wireless speeds and better performance in congested network environments.</p>
+        
+        <h2>Pricing Expectations</h2>
+        <p>Apple is unlikely to change its pricing strategy significantly. Expect the base iPhone 17 to start around $799, with the new Slim model potentially commanding a premium of $899-$999. Pro models should remain at $999 and $1,199 for Pro and Pro Max respectively.</p>
+        
+        <h2>What We're Most Excited About</h2>
+        <p>The combination of ProMotion displays across all models, the intriguing Slim variant, and meaningful AI improvements make the iPhone 17 one of the most anticipated upgrades in years. If Apple delivers on even half these rumors, September 2025 could mark a significant evolution for the iPhone.</p>
+        <p>Stay tuned to TechReview Hub for the latest leaks and our hands-on coverage when Apple makes it official.</p>
+      `
     }
   };
 
