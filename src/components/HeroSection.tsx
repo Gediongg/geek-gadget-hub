@@ -28,7 +28,7 @@ const HeroSection = () => {
     title: "Nintendo Switch 2",
     description: "Launch window confirmed for 2025. Here's what the leaks reveal.",
     accent: "from-blue-500/20 to-indigo-500/20",
-    link: "/game-console"
+    link: "/review/nintendo-switch-2-rumors"
   }];
   const trendingTopics = [{
     icon: Laptop,
