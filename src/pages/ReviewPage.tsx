@@ -706,6 +706,51 @@ const ReviewPage = () => {
         <p>The combination of ProMotion displays across all models, the intriguing Slim variant, and meaningful AI improvements make the iPhone 17 one of the most anticipated upgrades in years. If Apple delivers on even half these rumors, September 2025 could mark a significant evolution for the iPhone.</p>
         <p>Stay tuned to TechReview Hub for the latest leaks and our hands-on coverage when Apple makes it official.</p>
       `
+    },
+
+    // Apple Watch Ultra 3 Rumors
+    "apple-watch-ultra-3-rumors": {
+      title: "Apple Watch Ultra 3: What to Expect in 2025",
+      image: appleWatchUltra,
+      alt: "Apple Watch Ultra concept",
+      content: `
+        <h2>The Next Evolution of Apple's Adventure Watch</h2>
+        <p>Following the success of the Apple Watch Ultra 2, Apple is reportedly preparing a significant upgrade for 2025. The Apple Watch Ultra 3 is expected to debut alongside the iPhone 17 in September, bringing new health features, improved durability, and potentially a game-changing new sensor.</p>
+        
+        <h2>Blood Pressure Monitoring</h2>
+        <p>The headline feature for the Ultra 3 is expected to be blood pressure monitoring. After years of development, Apple has reportedly cracked the challenge of accurate non-invasive blood pressure measurement. The feature would provide trend data rather than exact readings, alerting users to significant changes that warrant medical attention.</p>
+        <p>This would make the Apple Watch Ultra 3 an even more compelling health device, joining existing features like ECG, blood oxygen monitoring, and temperature sensing.</p>
+        
+        <h2>Larger Display</h2>
+        <p>Rumors suggest Apple may increase the display size from 49mm to 52mm, offering more screen real estate for complications and apps. Despite the size increase, the watch is expected to maintain a similar weight thanks to new materials.</p>
+        <p>The display itself may feature improved brightness—potentially reaching 3,500 nits—making it even more readable in bright outdoor conditions.</p>
+        
+        <h2>Satellite Messaging Expansion</h2>
+        <p>Building on the existing emergency SOS via satellite feature, the Ultra 3 may introduce two-way satellite messaging for non-emergency communication. This would be invaluable for adventurers in remote areas without cellular coverage.</p>
+        <p>Apple is also rumored to be working with more satellite providers to expand coverage and reduce connection times.</p>
+        
+        <h2>New Titanium Alloy</h2>
+        <p>The Ultra 3 may utilize a new grade of titanium that's even lighter and more scratch-resistant than the current model. Some reports suggest Apple is exploring a darker "Stealth" finish option alongside the standard natural titanium.</p>
+        
+        <h2>S10 Chip Performance</h2>
+        <p>The new S10 chip is expected to bring significant neural engine improvements for on-device Siri processing and health algorithms. Machine learning tasks would run faster while consuming less battery, potentially extending the Ultra's already impressive 36-hour battery life to 48 hours.</p>
+        
+        <h2>Enhanced Diving Features</h2>
+        <p>Following the Oceanic+ app success, Apple may introduce deeper water resistance—potentially up to 50 meters—and new diving-specific features. A dedicated dive computer mode with decompression tracking has been rumored.</p>
+        
+        <h2>Action Button Upgrades</h2>
+        <p>The signature Action Button may gain haptic feedback improvements and support for more customizable actions. Apple could introduce "Action Button Shortcuts" allowing complex multi-step automations with a single press.</p>
+        
+        <h2>New Band System</h2>
+        <p>While maintaining backward compatibility with existing Ultra bands, Apple may introduce a new quick-release mechanism for faster band swaps during activities. New band materials optimized for specific sports are also expected.</p>
+        
+        <h2>Pricing Speculation</h2>
+        <p>Given the significant upgrades, the Apple Watch Ultra 3 may see a modest price increase to $849-$899, up from the current $799 starting price. Apple typically maintains pricing on iterative updates, but the blood pressure feature alone could justify a premium.</p>
+        
+        <h2>What We're Watching</h2>
+        <p>The Apple Watch Ultra has carved out a unique space as a premium adventure-focused smartwatch. If the Ultra 3 delivers on blood pressure monitoring while maintaining its rugged appeal, it could further cement Apple's lead in the smartwatch market.</p>
+        <p>Stay tuned to TechReview Hub for all the latest Apple Watch Ultra 3 leaks and our hands-on coverage when Apple announces it.</p>
+      `
     }
   };
 

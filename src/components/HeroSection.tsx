@@ -44,7 +44,7 @@ const HeroSection = () => {
     icon: Watch,
     label: "Apple Watch Ultra 3",
     count: "12 articles",
-    link: "/wearables"
+    link: "/review/apple-watch-ultra-3-rumors"
   }, {
     icon: Camera,
     label: "Sony A9 III",
