@@ -4,7 +4,7 @@ const HeroSection = () => {
   const featuredStories = [{
     icon: Award,
     category: "Awards",
-    title: "Best Tech of 2024",
+    title: "Best Tech of 2025",
     description: "Our editors pick the most innovative gadgets that defined the year.",
     accent: "from-amber-500/20 to-yellow-500/20",
     link: "/top-review"
