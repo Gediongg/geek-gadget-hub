@@ -584,6 +584,45 @@ const ReviewPage = () => {
         <h2>Verdict</h2>
         <p>For users who want health tracking without a visible smartwatch, the Oura Ring is the best option available.</p>
       `
+    },
+
+    // CES 2025 Event Coverage
+    "ces-2025-preview": {
+      title: "CES 2025: Everything You Need to Know",
+      image: aiLaptop,
+      alt: "CES 2025 technology showcase",
+      content: `
+        <h2>The World's Biggest Tech Show Returns</h2>
+        <p>CES 2025 kicks off January 7-10 in Las Vegas, and this year promises to be one of the most transformative shows in recent memory. With over 4,000 exhibitors and 130,000+ attendees expected, the focus is squarely on AI integration, sustainable technology, and next-generation displays.</p>
+        
+        <h2>AI-Powered Laptops Take Center Stage</h2>
+        <p>The biggest theme of CES 2025 is undoubtedly AI PCs. Intel, AMD, and Qualcomm are all showcasing their latest NPU-equipped processors designed for on-device AI processing. Expect to see laptops that can run large language models locally, real-time translation, AI photo and video editing, and intelligent assistants that work without an internet connection.</p>
+        <p>Major announcements expected from Dell, HP, Lenovo, and ASUS will showcase how these new chips transform everyday productivity. Microsoft's Copilot+ PC initiative will be prominently featured with new exclusive AI features.</p>
+        
+        <h2>Smart Home & IoT Evolution</h2>
+        <p>Matter 2.0 compatibility is the new baseline for smart home devices. We're expecting major announcements from Samsung SmartThings, Google, and Amazon that push whole-home automation to new levels. AI-powered security cameras, smart appliances with predictive maintenance, and energy management systems are all hot topics.</p>
+        <p>The connected home is getting smarter with ambient computing—devices that anticipate your needs without explicit commands.</p>
+        
+        <h2>Breakthrough Display Technology</h2>
+        <p>Display manufacturers are pulling out all the stops. Samsung and LG are expected to unveil consumer-ready micro-LED TVs at more accessible price points. Transparent OLED displays are moving beyond concept stage, with practical applications in automotive and retail.</p>
+        <p>For PC monitors, we're anticipating new OLED panels with improved burn-in resistance, higher refresh rates up to 480Hz for gaming, and the first consumer 8K gaming monitors.</p>
+        
+        <h2>Automotive Tech & EVs</h2>
+        <p>CES has become a major automotive show, and 2025 is no exception. Expect announcements around solid-state batteries, advanced driver assistance systems (ADAS), and in-car entertainment. Sony Honda's AFEELA is expected to make waves alongside reveals from Mercedes, BMW, and emerging EV brands.</p>
+        <p>The integration of generative AI into vehicle interfaces is a major theme, with cars that can have natural conversations and adapt to driver preferences.</p>
+        
+        <h2>Wearables & Health Tech</h2>
+        <p>Health-focused wearables continue to evolve. We're expecting new smart rings with advanced health sensors, continuous glucose monitoring for non-diabetics, and AI-powered health insights. The Apple Watch Ultra 3 may be teased, and Samsung's Galaxy Ring is expected to receive major updates.</p>
+        <p>Mental health tech is also trending, with devices focused on stress management, sleep optimization, and cognitive performance.</p>
+        
+        <h2>Gaming Hardware Preview</h2>
+        <p>While major console announcements are unlikely (Nintendo's Switch 2 will have its own event), CES 2025 will showcase the next generation of gaming hardware. NVIDIA and AMD are expected to reveal new GPU architectures, and gaming handhelds from ASUS, Lenovo, and MSI will compete for the portable gaming crown.</p>
+        <p>Cloud gaming infrastructure improvements and AR/VR gaming devices are also on the agenda.</p>
+        
+        <h2>What We're Most Excited About</h2>
+        <p>Our editors are particularly excited about the convergence of AI across all device categories. From smartphones that understand context to laptops that work as genuine AI assistants, CES 2025 marks the beginning of a new era in personal computing.</p>
+        <p>Stay tuned for our live coverage starting January 7th, where we'll bring you hands-on impressions, interviews, and analysis of the most important announcements.</p>
+      `
     }
   };
 
