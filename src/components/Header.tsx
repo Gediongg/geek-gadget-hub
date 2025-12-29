@@ -31,8 +31,8 @@ const Header = () => {
   return (
     <header className="sticky top-0 bg-background/80 backdrop-blur-md border-b border-border/40 px-4 lg:px-8 py-2 md:py-3 relative z-50 shadow-sm">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Left - Menu button */}
-        <div className="flex items-center flex-shrink-0">
+        {/* Left - Menu button + Logo */}
+        <div className="flex items-center gap-2 flex-shrink-0 lg:w-48">
           <DropdownMenu open={isCategoryMenuOpen} onOpenChange={setIsCategoryMenuOpen}>
             <DropdownMenuTrigger asChild>
               <button 
@@ -105,20 +105,20 @@ const Header = () => {
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
-          </DropdownMenu>
+        </DropdownMenu>
+
+          {/* Logo - centered on mobile, left-aligned on tablet and desktop */}
+          <Link to="/" className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0">
+            <img 
+              src={logoMain} 
+              alt="Geek Gadget" 
+              className="h-12 md:h-16 lg:h-20 w-auto transition-transform hover:scale-105 duration-300" 
+            />
+          </Link>
         </div>
 
-        {/* Logo - centered on mobile, left-aligned on tablet and desktop */}
-        <Link to="/" className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex-shrink-0">
-          <img 
-            src={logoMain} 
-            alt="Geek Gadget" 
-            className="h-12 md:h-16 lg:h-20 w-auto transition-transform hover:scale-105 duration-300" 
-          />
-        </Link>
-
-        {/* Desktop Navigation - centered on desktop */}
-        <nav className="hidden md:flex items-center gap-1 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+        {/* Desktop Navigation - centered */}
+        <nav className="hidden md:flex items-center gap-1 flex-1 justify-center">
           {navigationItems.map((item) => (
             <Link
               key={item.name}
@@ -132,7 +132,7 @@ const Header = () => {
         </nav>
 
         {/* Right - Theme Toggle & Search */}
-        <div className="flex items-center gap-1 flex-shrink-0">
+        <div className="flex items-center gap-1 flex-shrink-0 lg:w-48 lg:justify-end">
           <ThemeToggle />
           
           <button className="p-2 md:p-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300 hover:scale-105 active:scale-95">
