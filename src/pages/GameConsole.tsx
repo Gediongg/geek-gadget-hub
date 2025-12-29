@@ -1,10 +1,10 @@
 import { Gamepad2 } from "lucide-react";
 import Footer from "@/components/Footer";
 import CategoryHero from "@/components/CategoryHero";
-import DynamicProductCard from "@/components/DynamicProductCard";
+import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 
-// Import images as fallbacks
+// Import images
 import asusRogAllyX from "@/assets/asus-rog-ally-x.png";
 import steamDeckOled from "@/assets/steam-deck-oled.png";
 import ps5Pro from "@/assets/ps5-pro.png";
@@ -15,7 +15,7 @@ import xboxSeriesX from "@/assets/xbox-series-x.png";
 const consoleProducts = [
   {
     title: "ASUS ROG Ally X",
-    localImage: asusRogAllyX,
+    image: asusRogAllyX,
     rating: 4.7,
     reviewCount: 289,
     price: "$799",
@@ -24,11 +24,10 @@ const consoleProducts = [
     badge: "Best Handheld",
     badgeVariant: "default" as const,
     specs: ["AMD Z1 Extreme", "24GB RAM", "80Wh Battery"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Steam Deck OLED",
-    localImage: steamDeckOled,
+    image: steamDeckOled,
     rating: 4.8,
     reviewCount: 567,
     price: "$549",
@@ -37,11 +36,10 @@ const consoleProducts = [
     badge: "Best Value",
     badgeVariant: "secondary" as const,
     specs: ["AMD APU", "7.4\" OLED", "SteamOS"],
-    imageSource: "newegg" as const,
   },
   {
     title: "PlayStation 5 Pro",
-    localImage: ps5Pro,
+    image: ps5Pro,
     rating: 4.6,
     reviewCount: 423,
     price: "$699",
@@ -50,40 +48,36 @@ const consoleProducts = [
     badge: "Most Powerful",
     badgeVariant: "default" as const,
     specs: ["Custom AMD", "8K Support", "2TB SSD"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Nintendo Switch 2",
-    localImage: nintendoSwitch2,
+    image: nintendoSwitch2,
     rating: 4.5,
     reviewCount: 834,
     price: "$399",
     excerpt: "Nintendo's next-gen hybrid console brings 4K docked gaming and backwards compatibility.",
     slug: "nintendo-switch-2-review",
     specs: ["Custom NVIDIA", "4K Docked", "Backwards Compatible"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Lenovo Legion Go",
-    localImage: lenovoLegionGo,
+    image: lenovoLegionGo,
     rating: 4.3,
     reviewCount: 156,
     price: "$699",
     excerpt: "Detachable controllers and a massive 8.8-inch screen set this apart from the competition.",
     slug: "lenovo-legion-go-review",
     specs: ["AMD Z1 Extreme", "8.8\" QHD+", "Detachable"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Xbox Series X",
-    localImage: xboxSeriesX,
+    image: xboxSeriesX,
     rating: 4.4,
     reviewCount: 912,
     price: "$499",
     excerpt: "Microsoft's flagship console delivers 4K gaming and incredible Game Pass value.",
     slug: "xbox-series-x-review",
     specs: ["Custom AMD", "4K/120fps", "1TB SSD"],
-    imageSource: "newegg" as const,
   },
 ];
 
@@ -123,7 +117,7 @@ const GameConsole = () => {
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {consoleProducts.map((product) => (
-              <DynamicProductCard key={product.slug} {...product} />
+              <CategoryProductCard key={product.slug} {...product} />
             ))}
           </div>
         </section>
