@@ -1,4 +1,6 @@
 import { Facebook, Twitter, Instagram, Youtube, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
+import logoMain from "@/assets/logo-main.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -8,9 +10,9 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 lg:py-12">
         <div className="flex flex-col items-center space-y-6">
           {/* Logo/Brand */}
-          <div className="text-2xl font-bold text-foreground">
-            GEEK GADGET
-          </div>
+          <Link to="/" className="transition-transform hover:scale-105 duration-300">
+            <img src={logoMain} alt="Geek Gadget" className="h-16 w-auto" />
+          </Link>
           
           {/* Social Media Icons */}
           <div className="flex items-center space-x-6">
