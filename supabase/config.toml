@@ -1,4 +1,7 @@
 project_id = "xqfxfqsgzfjxmnczxeto"
 
 [functions.scrape-product]
-verify_jwt = true
+verify_jwt = false
+
+[functions.fetch-product-images]
+verify_jwt = false

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Star, ArrowRight, Bookmark } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -29,6 +30,9 @@ const CategoryProductCard = ({
   badgeVariant = "default",
   specs = [],
 }: CategoryProductCardProps) => {
+  const [imgSrc, setImgSrc] = useState(image);
+  const [hasError, setHasError] = useState(false);
+
   return (
     <Card className="group relative overflow-hidden bg-card border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-xl">
       {/* Badge */}
@@ -49,12 +53,14 @@ const CategoryProductCard = ({
       {/* Image Container */}
       <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-muted/30 to-muted/10">
         <img
-          src={image}
+          src={imgSrc}
           alt={title}
           className="w-full h-full object-contain p-6 group-hover:scale-105 transition-transform duration-500"
-          onError={(e) => {
-            const target = e.target as HTMLImageElement;
-            target.src = '/placeholder.svg';
+          onError={() => {
+            if (!hasError) {
+              setHasError(true);
+              setImgSrc('/placeholder.svg');
+            }
           }}
         />
       </div>
