@@ -1,10 +1,10 @@
 import { Smartphone } from "lucide-react";
 import Footer from "@/components/Footer";
 import CategoryHero from "@/components/CategoryHero";
-import DynamicProductCard from "@/components/DynamicProductCard";
+import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 
-// Import images as fallbacks
+// Import images
 import galaxyS25Ultra from "@/assets/galaxy-s25-ultra.png";
 import galaxyS25Plus from "@/assets/galaxy-s25-plus.png";
 import iphone15Pro from "@/assets/iphone-15-pro.png";
@@ -14,7 +14,7 @@ import galaxyS24Ultra from "@/assets/galaxy-s24-ultra.png";
 const phoneProducts = [
   {
     title: "Samsung Galaxy S25 Ultra",
-    localImage: galaxyS25Ultra,
+    image: galaxyS25Ultra,
     rating: 4.9,
     reviewCount: 412,
     price: "$1,299",
@@ -23,11 +23,10 @@ const phoneProducts = [
     badge: "Best Android",
     badgeVariant: "default" as const,
     specs: ["Snapdragon 8 Gen 4", "200MP Camera", "5000mAh"],
-    imageSource: "gsmarena" as const,
   },
   {
     title: "iPhone 16 Pro Max",
-    localImage: iphone16ProMax,
+    image: iphone16ProMax,
     rating: 4.8,
     reviewCount: 567,
     price: "$1,199",
@@ -36,22 +35,20 @@ const phoneProducts = [
     badge: "Best iPhone",
     badgeVariant: "default" as const,
     specs: ["A18 Pro", "48MP Main", "Titanium"],
-    imageSource: "gsmarena" as const,
   },
   {
     title: "Samsung Galaxy S25+",
-    localImage: galaxyS25Plus,
+    image: galaxyS25Plus,
     rating: 4.6,
     reviewCount: 234,
     price: "$999",
     excerpt: "The sweet spot in Samsung's lineup with flagship features at a more accessible price.",
     slug: "samsung-galaxy-s25-plus-review",
     specs: ["Snapdragon 8 Gen 4", "50MP Camera", "4900mAh"],
-    imageSource: "gsmarena" as const,
   },
   {
     title: "iPhone 15 Pro",
-    localImage: iphone15Pro,
+    image: iphone15Pro,
     rating: 4.7,
     reviewCount: 689,
     price: "$999",
@@ -60,11 +57,10 @@ const phoneProducts = [
     badge: "Best Value iPhone",
     badgeVariant: "secondary" as const,
     specs: ["A17 Pro", "48MP Main", "USB-C"],
-    imageSource: "gsmarena" as const,
   },
   {
     title: "Samsung Galaxy S24 Ultra",
-    localImage: galaxyS24Ultra,
+    image: galaxyS24Ultra,
     rating: 4.5,
     reviewCount: 823,
     price: "$899",
@@ -73,7 +69,6 @@ const phoneProducts = [
     badge: "Price Drop",
     badgeVariant: "destructive" as const,
     specs: ["Snapdragon 8 Gen 3", "200MP Camera", "S Pen"],
-    imageSource: "gsmarena" as const,
   },
 ];
 
@@ -113,7 +108,7 @@ const Phones = () => {
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {phoneProducts.map((product) => (
-              <DynamicProductCard key={product.slug} {...product} />
+              <CategoryProductCard key={product.slug} {...product} />
             ))}
           </div>
         </section>

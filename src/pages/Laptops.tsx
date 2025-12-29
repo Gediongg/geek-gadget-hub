@@ -1,10 +1,10 @@
 import { Laptop } from "lucide-react";
 import Footer from "@/components/Footer";
 import CategoryHero from "@/components/CategoryHero";
-import DynamicProductCard from "@/components/DynamicProductCard";
+import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 
-// Import images as fallbacks
+// Import images
 import macbookAirM3 from "@/assets/macbook-air-m3.png";
 import dellXps15 from "@/assets/dell-xps-15.png";
 import lenovoYoga9i from "@/assets/lenovo-yoga-9i.png";
@@ -15,7 +15,7 @@ import msiCreatorZ16 from "@/assets/msi-creator-z16.png";
 const laptopProducts = [
   {
     title: "MacBook Air M3 (2024)",
-    localImage: macbookAirM3,
+    image: macbookAirM3,
     rating: 4.8,
     reviewCount: 324,
     price: "$1,099",
@@ -24,11 +24,10 @@ const laptopProducts = [
     badge: "Best Overall",
     badgeVariant: "default" as const,
     specs: ["M3 Chip", "15.3\" Display", "18hr Battery"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Dell XPS 15 (2024)",
-    localImage: dellXps15,
+    image: dellXps15,
     rating: 4.6,
     reviewCount: 218,
     price: "$1,299",
@@ -37,22 +36,20 @@ const laptopProducts = [
     badge: "Best Windows",
     badgeVariant: "secondary" as const,
     specs: ["Intel Core Ultra 7", "15.6\" OLED", "RTX 4050"],
-    imageSource: "newegg" as const,
   },
   {
-    title: "Lenovo Yoga 9i Gen 9",
-    localImage: lenovoYoga9i,
+    title: "Lenovo Yoga 9i Gen 8",
+    image: lenovoYoga9i,
     rating: 4.5,
     reviewCount: 156,
     price: "$1,449",
     excerpt: "A premium 2-in-1 convertible with exceptional build quality and versatile performance.",
     slug: "lenovo-yoga-9i-review",
     specs: ["Intel Core i7", "14\" OLED", "Rotating Soundbar"],
-    imageSource: "newegg" as const,
   },
   {
-    title: "ThinkPad X1 Carbon Gen 12",
-    localImage: thinkpadX1Carbon,
+    title: "ThinkPad X1 Carbon Gen 11",
+    image: thinkpadX1Carbon,
     rating: 4.7,
     reviewCount: 289,
     price: "$1,549",
@@ -61,11 +58,10 @@ const laptopProducts = [
     badge: "Best Business",
     badgeVariant: "default" as const,
     specs: ["Intel vPro", "14\" 2.8K", "1.12kg"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Acer Swift Go 14 OLED",
-    localImage: acerSwiftGo14,
+    image: acerSwiftGo14,
     rating: 4.3,
     reviewCount: 98,
     price: "$899",
@@ -74,18 +70,16 @@ const laptopProducts = [
     badge: "Best Value",
     badgeVariant: "secondary" as const,
     specs: ["AMD Ryzen 7", "14\" OLED", "1.25kg"],
-    imageSource: "newegg" as const,
   },
   {
-    title: "MSI Creator Z16",
-    localImage: msiCreatorZ16,
+    title: "MSI Creator Z16 HX Studio",
+    image: msiCreatorZ16,
     rating: 4.4,
     reviewCount: 67,
     price: "$2,799",
     excerpt: "A powerhouse for creative professionals with desktop-class performance.",
     slug: "msi-creator-z16-review",
     specs: ["Intel Core i9", "RTX 4070", "Mini-LED"],
-    imageSource: "newegg" as const,
   },
 ];
 
@@ -125,7 +119,7 @@ const Laptops = () => {
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {laptopProducts.map((product) => (
-              <DynamicProductCard key={product.slug} {...product} />
+              <CategoryProductCard key={product.slug} {...product} />
             ))}
           </div>
         </section>

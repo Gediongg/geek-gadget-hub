@@ -1,10 +1,10 @@
 import { Watch } from "lucide-react";
 import Footer from "@/components/Footer";
 import CategoryHero from "@/components/CategoryHero";
-import DynamicProductCard from "@/components/DynamicProductCard";
+import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 
-// Import wearable images as fallbacks
+// Import wearable images
 import appleWatchUltra from "@/assets/apple-watch-ultra.png";
 import galaxyWatch7 from "@/assets/galaxy-watch-7.png";
 import garminFenix8 from "@/assets/garmin-fenix-8.png";
@@ -15,7 +15,7 @@ import ouraRingGen3 from "@/assets/oura-ring-gen3.png";
 const wearableProducts = [
   {
     title: "Apple Watch Ultra 2",
-    localImage: appleWatchUltra,
+    image: appleWatchUltra,
     rating: 4.8,
     reviewCount: 512,
     price: "$799",
@@ -24,11 +24,10 @@ const wearableProducts = [
     badge: "Best Premium",
     badgeVariant: "default" as const,
     specs: ["S9 SiP", "36hr Battery", "Titanium"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Samsung Galaxy Watch 7",
-    localImage: galaxyWatch7,
+    image: galaxyWatch7,
     rating: 4.6,
     reviewCount: 345,
     price: "$299",
@@ -37,22 +36,20 @@ const wearableProducts = [
     badge: "Best Android",
     badgeVariant: "secondary" as const,
     specs: ["Exynos W1000", "BioActive Sensor", "Wear OS 5"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Apple Watch Series 10",
-    localImage: appleWatchSeries10,
+    image: appleWatchSeries10,
     rating: 4.7,
     reviewCount: 678,
     price: "$399",
     excerpt: "Thinner design, larger display, and sleep apnea detection make this a worthy upgrade.",
     slug: "apple-watch-series-10-review",
     specs: ["S10 SiP", "Wide-Angle OLED", "Sleep Apnea"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Garmin Fenix 8",
-    localImage: garminFenix8,
+    image: garminFenix8,
     rating: 4.9,
     reviewCount: 234,
     price: "$999",
@@ -61,22 +58,20 @@ const wearableProducts = [
     badge: "Best Fitness",
     badgeVariant: "default" as const,
     specs: ["AMOLED", "Solar Charging", "48-Day Battery"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Google Pixel Watch 3",
-    localImage: pixelWatch3,
+    image: pixelWatch3,
     rating: 4.4,
     reviewCount: 189,
     price: "$349",
     excerpt: "Google's best smartwatch yet with improved fitness tracking and larger display options.",
     slug: "pixel-watch-3-review",
     specs: ["Qualcomm W5", "41mm or 45mm", "Fitbit Integration"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Oura Ring Gen 3",
-    localImage: ouraRingGen3,
+    image: ouraRingGen3,
     rating: 4.5,
     reviewCount: 423,
     price: "$299",
@@ -85,7 +80,6 @@ const wearableProducts = [
     badge: "Most Discrete",
     badgeVariant: "secondary" as const,
     specs: ["7-Day Battery", "Titanium", "SpO2 Tracking"],
-    imageSource: "newegg" as const,
   },
 ];
 
@@ -125,7 +119,7 @@ const Wearables = () => {
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {wearableProducts.map((product) => (
-              <DynamicProductCard key={product.slug} {...product} />
+              <CategoryProductCard key={product.slug} {...product} />
             ))}
           </div>
         </section>

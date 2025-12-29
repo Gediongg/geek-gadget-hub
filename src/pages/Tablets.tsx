@@ -1,10 +1,10 @@
 import { Tablet } from "lucide-react";
 import Footer from "@/components/Footer";
 import CategoryHero from "@/components/CategoryHero";
-import DynamicProductCard from "@/components/DynamicProductCard";
+import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
 
-// Import tablet images as fallbacks
+// Import tablet images
 import ipadProM4 from "@/assets/ipad-pro-m4.png";
 import galaxyTabS9 from "@/assets/galaxy-tab-s9.png";
 import surfacePro from "@/assets/surface-pro.png";
@@ -15,7 +15,7 @@ import ipadMini2024 from "@/assets/ipad-mini-2024.png";
 const tabletProducts = [
   {
     title: "iPad Pro M4 (2024)",
-    localImage: ipadProM4,
+    image: ipadProM4,
     rating: 4.9,
     reviewCount: 456,
     price: "$999",
@@ -24,11 +24,10 @@ const tabletProducts = [
     badge: "Best Overall",
     badgeVariant: "default" as const,
     specs: ["M4 Chip", "13\" OLED", "5.1mm Thin"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Samsung Galaxy Tab S9 Ultra",
-    localImage: galaxyTabS9,
+    image: galaxyTabS9,
     rating: 4.7,
     reviewCount: 312,
     price: "$1,199",
@@ -37,11 +36,10 @@ const tabletProducts = [
     badge: "Best Android",
     badgeVariant: "secondary" as const,
     specs: ["Snapdragon 8 Gen 2", "14.6\" AMOLED", "S Pen"],
-    imageSource: "newegg" as const,
   },
   {
     title: "iPad Air M2 (2024)",
-    localImage: ipadAirM2,
+    image: ipadAirM2,
     rating: 4.6,
     reviewCount: 278,
     price: "$599",
@@ -50,40 +48,36 @@ const tabletProducts = [
     badge: "Best Value",
     badgeVariant: "default" as const,
     specs: ["M2 Chip", "11\" or 13\"", "Liquid Retina"],
-    imageSource: "newegg" as const,
   },
   {
     title: "Microsoft Surface Pro 11",
-    localImage: surfacePro,
+    image: surfacePro,
     rating: 4.5,
     reviewCount: 189,
     price: "$1,099",
     excerpt: "Windows 11 on ARM finally delivers with Snapdragon X Elite performance.",
     slug: "surface-pro-11-review",
     specs: ["Snapdragon X Elite", "13\" OLED", "Windows 11"],
-    imageSource: "newegg" as const,
   },
   {
     title: "OnePlus Pad 2",
-    localImage: oneplusPad2,
+    image: oneplusPad2,
     rating: 4.3,
     reviewCount: 124,
     price: "$549",
     excerpt: "A compelling alternative with flagship specs at a mid-range price point.",
     slug: "oneplus-pad-2-review",
     specs: ["Snapdragon 8 Gen 3", "12.1\" LCD", "67W Charging"],
-    imageSource: "newegg" as const,
   },
   {
     title: "iPad Mini (2024)",
-    localImage: ipadMini2024,
+    image: ipadMini2024,
     rating: 4.4,
     reviewCount: 203,
     price: "$499",
     excerpt: "The most portable iPad gets A17 Pro and Apple Intelligence support.",
     slug: "ipad-mini-2024-review",
     specs: ["A17 Pro", "8.3\" Display", "Apple Pencil Pro"],
-    imageSource: "newegg" as const,
   },
 ];
 
@@ -123,7 +117,7 @@ const Tablets = () => {
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {tabletProducts.map((product) => (
-              <DynamicProductCard key={product.slug} {...product} />
+              <CategoryProductCard key={product.slug} {...product} />
             ))}
           </div>
         </section>
