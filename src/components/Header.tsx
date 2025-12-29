@@ -2,9 +2,7 @@ import { Search, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
-import { useTheme } from "./ThemeProvider";
-import logoLight from "@/assets/logo-light.svg";
-import logoDark from "@/assets/logo-dark.svg";
+import logoMain from "@/assets/logo-main.png";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,15 +12,6 @@ import {
 
 const Header = () => {
   const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false);
-  const { theme } = useTheme();
-  
-  const getLogoSrc = () => {
-    if (theme === "dark") return logoDark;
-    if (theme === "light") return logoLight;
-    // For system theme, check actual preference
-    const isDarkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    return isDarkMode ? logoDark : logoLight;
-  };
   
   const categoryItems = [
     { name: "Laptops", path: "/laptops" },
@@ -96,7 +85,7 @@ const Header = () => {
           </DropdownMenu>
           <Link to="/" className="flex-shrink-0">
             <img 
-              src={getLogoSrc()} 
+              src={logoMain} 
               alt="Geek Gadget" 
               className="h-24 lg:h-28 w-auto transition-transform hover:scale-105 duration-300" 
             />
