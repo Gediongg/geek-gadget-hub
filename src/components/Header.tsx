@@ -123,7 +123,22 @@ const Header = () => {
             <Link
               key={item.name}
               to={item.path}
-              className="px-5 py-2.5 rounded-lg text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300 relative group"
+              className="px-4 py-2.5 rounded-lg text-sm lg:text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300 relative group"
+            >
+              {item.name}
+              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary group-hover:w-3/4 transition-all duration-300"></span>
+            </Link>
+          ))}
+          
+          {/* Separator */}
+          <span className="hidden lg:block w-px h-5 bg-border/60 mx-2"></span>
+          
+          {/* Category items - visible on larger screens */}
+          {categoryItems.map((item) => (
+            <Link
+              key={item.name}
+              to={item.path}
+              className="hidden lg:block px-4 py-2.5 rounded-lg text-sm lg:text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300 relative group"
             >
               {item.name}
               <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary group-hover:w-3/4 transition-all duration-300"></span>
