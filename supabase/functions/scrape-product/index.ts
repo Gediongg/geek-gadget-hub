@@ -15,7 +15,8 @@ const ALLOWED_DOMAINS = [
   'bhphoto.com',
   'microcenter.com',
   'walmart.com',
-  'target.com'
+  'target.com',
+  'gsmarena.com'
 ];
 
 interface ProductData {
@@ -127,6 +128,7 @@ function detectRetailer(url: string): string {
   if (domain.includes('microcenter')) return 'Micro Center';
   if (domain.includes('walmart')) return 'Walmart';
   if (domain.includes('target')) return 'Target';
+  if (domain.includes('gsmarena')) return 'GSMArena';
   return 'Unknown';
 }
 

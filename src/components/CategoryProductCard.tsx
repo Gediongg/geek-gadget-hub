@@ -52,6 +52,10 @@ const CategoryProductCard = ({
           src={image}
           alt={title}
           className="w-full h-full object-contain p-6 group-hover:scale-105 transition-transform duration-500"
+          onError={(e) => {
+            const target = e.target as HTMLImageElement;
+            target.src = '/placeholder.svg';
+          }}
         />
       </div>
 
