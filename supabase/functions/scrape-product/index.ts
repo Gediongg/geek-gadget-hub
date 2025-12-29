@@ -1,5 +1,4 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import FirecrawlApp from "https://esm.sh/@mendable/firecrawl-js@4.7.0";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -26,6 +25,40 @@ interface ProductData {
   link: string;
   retailer: string;
   description?: string;
+}
+
+// Direct HTTP call to Firecrawl API (no SDK)
+async function firecrawlScrape(url: string, apiKey: string): Promise<any> {
+  const response = await fetch('https://api.firecrawl.dev/v1/scrape', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      url,
+      formats: ['markdown'],
+      onlyMainContent: true,
+    }),
+  });
+  return response.json();
+}
+
+// Direct HTTP call to Firecrawl search API
+async function firecrawlSearch(query: string, apiKey: string, limit: number = 2): Promise<any> {
+  const response = await fetch('https://api.firecrawl.dev/v1/search', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      query,
+      limit,
+      scrapeOptions: { formats: ['markdown'] }
+    }),
+  });
+  return response.json();
 }
 
 // Validate URL is from allowed domains
@@ -134,7 +167,8 @@ function detectRetailer(url: string): string {
 
 function extractProductData(scrapeResult: any, url: string): ProductData {
   const retailer = detectRetailer(url);
-  const metadata = scrapeResult.metadata || {};
+  const data = scrapeResult.data || scrapeResult;
+  const metadata = data.metadata || {};
   
   // Extract title from metadata or markdown
   let title = metadata.title || metadata.ogTitle || '';
@@ -143,7 +177,7 @@ function extractProductData(scrapeResult: any, url: string): ProductData {
   title = title.replace(/\s*[-|:]\s*(Amazon|Best Buy|Newegg|B&H|Micro Center|Walmart|Target).*$/i, '').trim();
   
   // Extract price from markdown content
-  const markdown = scrapeResult.markdown || '';
+  const markdown = data.markdown || '';
   let price = '';
   
   // Common price patterns
@@ -205,8 +239,6 @@ serve(async (req) => {
     const { url, searchQuery } = await req.json();
     console.log('Received request:', { hasUrl: !!url, hasSearchQuery: !!searchQuery });
 
-    const firecrawl = new FirecrawlApp({ apiKey });
-
     if (searchQuery) {
       // Validate search query
       const queryValidation = validateSearchQuery(searchQuery);
@@ -229,10 +261,7 @@ serve(async (req) => {
       
       for (const query of searchQueries) {
         try {
-          const searchResult = await firecrawl.search(query, {
-            limit: 2,
-            scrapeOptions: { formats: ['markdown'] }
-          });
+          const searchResult = await firecrawlSearch(query, apiKey, 2);
           
           if (searchResult.success && searchResult.data) {
             for (const result of searchResult.data) {
@@ -271,13 +300,10 @@ serve(async (req) => {
       }
 
       console.log('Scraping URL:', urlValidation.sanitizedUrl);
-      const scrapeResult = await firecrawl.scrapeUrl(urlValidation.sanitizedUrl!, {
-        formats: ['markdown'],
-        onlyMainContent: true,
-      });
+      const scrapeResult = await firecrawlScrape(urlValidation.sanitizedUrl!, apiKey);
 
       if (!scrapeResult.success) {
-        console.error('Scrape failed');
+        console.error('Scrape failed:', scrapeResult);
         return new Response(
           JSON.stringify({ error: 'Failed to fetch product information' }),
           { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
