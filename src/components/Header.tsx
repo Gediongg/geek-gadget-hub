@@ -34,22 +34,23 @@ const Header = () => {
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Left - Menu button + Logo */}
         <div className="flex items-center gap-2 flex-shrink-0 lg:w-48">
+          {/* Mobile hamburger menu - hidden on md and up */}
           <DropdownMenu open={isCategoryMenuOpen} onOpenChange={setIsCategoryMenuOpen}>
             <DropdownMenuTrigger asChild>
               <button 
-                className="p-2 md:p-2.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300 hover:scale-105 active:scale-95 relative group"
+                className="md:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300 hover:scale-105 active:scale-95 relative group"
                 aria-label="Navigation menu"
               >
-                <div className="relative w-5 h-5 md:w-[22px] md:h-[22px]">
+                <div className="relative w-5 h-5">
                   <Menu 
-                    className={`absolute inset-0 w-5 h-5 md:w-[22px] md:h-[22px] transition-all duration-300 ${
+                    className={`absolute inset-0 w-5 h-5 transition-all duration-300 ${
                       isCategoryMenuOpen 
                         ? 'opacity-0 rotate-90 scale-0' 
                         : 'opacity-100 rotate-0 scale-100'
                     }`} 
                   />
                   <X 
-                    className={`absolute inset-0 w-5 h-5 md:w-[22px] md:h-[22px] transition-all duration-300 ${
+                    className={`absolute inset-0 w-5 h-5 transition-all duration-300 ${
                       isCategoryMenuOpen 
                         ? 'opacity-100 rotate-0 scale-100' 
                         : 'opacity-0 -rotate-90 scale-0'
@@ -59,32 +60,30 @@ const Header = () => {
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent 
-              className="bg-background/95 backdrop-blur-md border-border shadow-2xl z-50 min-w-[200px] rounded-xl overflow-hidden animate-in slide-in-from-top-2 duration-300"
+              className="md:hidden bg-background/95 backdrop-blur-md border-border shadow-2xl z-50 min-w-[200px] rounded-xl overflow-hidden animate-in slide-in-from-top-2 duration-300"
               sideOffset={8}
               align="start"
             >
-              {/* Navigation items - visible on mobile */}
-              <div className="md:hidden">
-                {navigationItems.map((item, index) => (
-                  <DropdownMenuItem 
-                    key={item.name} 
-                    asChild
-                    className="focus:bg-transparent"
-                    style={{ animationDelay: `${index * 30}ms` }}
+              {/* Navigation items */}
+              {navigationItems.map((item, index) => (
+                <DropdownMenuItem 
+                  key={item.name} 
+                  asChild
+                  className="focus:bg-transparent"
+                  style={{ animationDelay: `${index * 30}ms` }}
+                >
+                  <Link
+                    to={item.path}
+                    className="cursor-pointer font-medium px-4 py-3 transition-all duration-300 hover:bg-accent/80 hover:text-primary relative group flex items-center justify-center animate-in fade-in-0 slide-in-from-top-2"
                   >
-                    <Link
-                      to={item.path}
-                      className="cursor-pointer font-medium px-4 py-3 transition-all duration-300 hover:bg-accent/80 hover:text-primary relative group flex items-center justify-center animate-in fade-in-0 slide-in-from-top-2"
-                    >
-                      <span className="relative">
-                        {item.name}
-                        <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
-                      </span>
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-                <DropdownMenuSeparator />
-              </div>
+                    <span className="relative">
+                      {item.name}
+                      <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span>
+                    </span>
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator />
               
               {/* Category items */}
               {categoryItems.map((item, index) => (
