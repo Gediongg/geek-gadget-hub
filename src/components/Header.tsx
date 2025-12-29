@@ -117,8 +117,8 @@ const Header = () => {
           />
         </Link>
 
-        {/* Desktop Navigation - pushed to right on desktop */}
-        <nav className="hidden md:flex items-center gap-1 lg:ml-auto">
+        {/* Desktop Navigation - centered on desktop */}
+        <nav className="hidden md:flex items-center gap-1 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
           {navigationItems.map((item) => (
             <Link
               key={item.name}
