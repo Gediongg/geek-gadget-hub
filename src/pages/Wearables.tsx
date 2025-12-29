@@ -3,19 +3,11 @@ import Footer from "@/components/Footer";
 import CategoryHero from "@/components/CategoryHero";
 import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
-
-// Import wearable images
-import appleWatchUltra from "@/assets/apple-watch-ultra.png";
-import galaxyWatch7 from "@/assets/galaxy-watch-7.png";
-import garminFenix8 from "@/assets/garmin-fenix-8.png";
-import appleWatchSeries10 from "@/assets/apple-watch-series-10.png";
-import pixelWatch3 from "@/assets/pixel-watch-3.png";
-import ouraRingGen3 from "@/assets/oura-ring-gen3.png";
+import { getProductImage } from "@/data/productImages";
 
 const wearableProducts = [
   {
     title: "Apple Watch Ultra 2",
-    image: appleWatchUltra,
     rating: 4.8,
     reviewCount: 512,
     price: "$799",
@@ -27,7 +19,6 @@ const wearableProducts = [
   },
   {
     title: "Samsung Galaxy Watch 7",
-    image: galaxyWatch7,
     rating: 4.6,
     reviewCount: 345,
     price: "$299",
@@ -39,7 +30,6 @@ const wearableProducts = [
   },
   {
     title: "Apple Watch Series 10",
-    image: appleWatchSeries10,
     rating: 4.7,
     reviewCount: 678,
     price: "$399",
@@ -49,7 +39,6 @@ const wearableProducts = [
   },
   {
     title: "Garmin Fenix 8",
-    image: garminFenix8,
     rating: 4.9,
     reviewCount: 234,
     price: "$999",
@@ -61,7 +50,6 @@ const wearableProducts = [
   },
   {
     title: "Google Pixel Watch 3",
-    image: pixelWatch3,
     rating: 4.4,
     reviewCount: 189,
     price: "$349",
@@ -71,7 +59,6 @@ const wearableProducts = [
   },
   {
     title: "Oura Ring Gen 3",
-    image: ouraRingGen3,
     rating: 4.5,
     reviewCount: 423,
     price: "$299",
@@ -84,6 +71,11 @@ const wearableProducts = [
 ];
 
 const Wearables = () => {
+  const productsWithImages = wearableProducts.map(product => ({
+    ...product,
+    image: getProductImage(product.title, 'wearable'),
+  }));
+
   return (
     <div className="min-h-screen bg-background">
       
@@ -99,7 +91,7 @@ const Wearables = () => {
         <FeaturedProductBanner
           title="Apple Watch Ultra 2"
           subtitle="Built for extreme adventures and everyday excellence."
-          image={appleWatchUltra}
+          image={getProductImage("Apple Watch Ultra 2", 'wearable')}
           rating={4.8}
           slug="apple-watch-ultra-2-review"
           highlights={[
@@ -118,7 +110,7 @@ const Wearables = () => {
           </div>
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {wearableProducts.map((product) => (
+            {productsWithImages.map((product) => (
               <CategoryProductCard key={product.slug} {...product} />
             ))}
           </div>

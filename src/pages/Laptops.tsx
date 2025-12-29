@@ -3,19 +3,11 @@ import Footer from "@/components/Footer";
 import CategoryHero from "@/components/CategoryHero";
 import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
-
-// Import images
-import macbookAirM3 from "@/assets/macbook-air-m3.png";
-import dellXps15 from "@/assets/dell-xps-15.png";
-import lenovoYoga9i from "@/assets/lenovo-yoga-9i.png";
-import thinkpadX1Carbon from "@/assets/thinkpad-x1-carbon.png";
-import acerSwiftGo14 from "@/assets/acer-swift-go-14.png";
-import msiCreatorZ16 from "@/assets/msi-creator-z16.png";
+import { getProductImage } from "@/data/productImages";
 
 const laptopProducts = [
   {
     title: "MacBook Air M3 (2024)",
-    image: macbookAirM3,
     rating: 4.8,
     reviewCount: 324,
     price: "$1,099",
@@ -27,7 +19,6 @@ const laptopProducts = [
   },
   {
     title: "Dell XPS 15 (2024)",
-    image: dellXps15,
     rating: 4.6,
     reviewCount: 218,
     price: "$1,299",
@@ -39,7 +30,6 @@ const laptopProducts = [
   },
   {
     title: "Lenovo Yoga 9i Gen 8",
-    image: lenovoYoga9i,
     rating: 4.5,
     reviewCount: 156,
     price: "$1,449",
@@ -49,7 +39,6 @@ const laptopProducts = [
   },
   {
     title: "ThinkPad X1 Carbon Gen 11",
-    image: thinkpadX1Carbon,
     rating: 4.7,
     reviewCount: 289,
     price: "$1,549",
@@ -61,7 +50,6 @@ const laptopProducts = [
   },
   {
     title: "Acer Swift Go 14 OLED",
-    image: acerSwiftGo14,
     rating: 4.3,
     reviewCount: 98,
     price: "$899",
@@ -73,7 +61,6 @@ const laptopProducts = [
   },
   {
     title: "MSI Creator Z16 HX Studio",
-    image: msiCreatorZ16,
     rating: 4.4,
     reviewCount: 67,
     price: "$2,799",
@@ -84,6 +71,11 @@ const laptopProducts = [
 ];
 
 const Laptops = () => {
+  const productsWithImages = laptopProducts.map(product => ({
+    ...product,
+    image: getProductImage(product.title, 'laptop'),
+  }));
+
   return (
     <div className="min-h-screen bg-background">
       
@@ -99,7 +91,7 @@ const Laptops = () => {
         <FeaturedProductBanner
           title="MacBook Air M3 (2024)"
           subtitle="The perfect balance of power, portability, and all-day battery life."
-          image={macbookAirM3}
+          image={getProductImage("MacBook Air M3 (2024)", 'laptop')}
           rating={4.8}
           slug="macbook-air-m3-review"
           highlights={[
@@ -118,7 +110,7 @@ const Laptops = () => {
           </div>
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {laptopProducts.map((product) => (
+            {productsWithImages.map((product) => (
               <CategoryProductCard key={product.slug} {...product} />
             ))}
           </div>

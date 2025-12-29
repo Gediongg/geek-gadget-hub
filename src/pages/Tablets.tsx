@@ -3,19 +3,11 @@ import Footer from "@/components/Footer";
 import CategoryHero from "@/components/CategoryHero";
 import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
-
-// Import tablet images
-import ipadProM4 from "@/assets/ipad-pro-m4.png";
-import galaxyTabS9 from "@/assets/galaxy-tab-s9.png";
-import surfacePro from "@/assets/surface-pro.png";
-import ipadAirM2 from "@/assets/ipad-air-m2.png";
-import oneplusPad2 from "@/assets/oneplus-pad-2.png";
-import ipadMini2024 from "@/assets/ipad-mini-2024.png";
+import { getProductImage } from "@/data/productImages";
 
 const tabletProducts = [
   {
     title: "iPad Pro M4 (2024)",
-    image: ipadProM4,
     rating: 4.9,
     reviewCount: 456,
     price: "$999",
@@ -27,7 +19,6 @@ const tabletProducts = [
   },
   {
     title: "Samsung Galaxy Tab S9 Ultra",
-    image: galaxyTabS9,
     rating: 4.7,
     reviewCount: 312,
     price: "$1,199",
@@ -39,7 +30,6 @@ const tabletProducts = [
   },
   {
     title: "iPad Air M2 (2024)",
-    image: ipadAirM2,
     rating: 4.6,
     reviewCount: 278,
     price: "$599",
@@ -51,7 +41,6 @@ const tabletProducts = [
   },
   {
     title: "Microsoft Surface Pro 11",
-    image: surfacePro,
     rating: 4.5,
     reviewCount: 189,
     price: "$1,099",
@@ -61,7 +50,6 @@ const tabletProducts = [
   },
   {
     title: "OnePlus Pad 2",
-    image: oneplusPad2,
     rating: 4.3,
     reviewCount: 124,
     price: "$549",
@@ -71,7 +59,6 @@ const tabletProducts = [
   },
   {
     title: "iPad Mini (2024)",
-    image: ipadMini2024,
     rating: 4.4,
     reviewCount: 203,
     price: "$499",
@@ -82,6 +69,11 @@ const tabletProducts = [
 ];
 
 const Tablets = () => {
+  const productsWithImages = tabletProducts.map(product => ({
+    ...product,
+    image: getProductImage(product.title, 'tablet'),
+  }));
+
   return (
     <div className="min-h-screen bg-background">
       
@@ -97,7 +89,7 @@ const Tablets = () => {
         <FeaturedProductBanner
           title="iPad Pro M4 (2024)"
           subtitle="Apple's thinnest device ever redefines what a tablet can be."
-          image={ipadProM4}
+          image={getProductImage("iPad Pro M4 (2024)", 'tablet')}
           rating={4.9}
           slug="ipad-pro-m4-review"
           highlights={[
@@ -116,7 +108,7 @@ const Tablets = () => {
           </div>
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tabletProducts.map((product) => (
+            {productsWithImages.map((product) => (
               <CategoryProductCard key={product.slug} {...product} />
             ))}
           </div>

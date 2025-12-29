@@ -3,18 +3,11 @@ import Footer from "@/components/Footer";
 import CategoryHero from "@/components/CategoryHero";
 import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
-
-// Import images
-import galaxyS25Ultra from "@/assets/galaxy-s25-ultra.png";
-import galaxyS25Plus from "@/assets/galaxy-s25-plus.png";
-import iphone15Pro from "@/assets/iphone-15-pro.png";
-import iphone16ProMax from "@/assets/iphone-16-pro-max.png";
-import galaxyS24Ultra from "@/assets/galaxy-s24-ultra.png";
+import { getProductImage } from "@/data/productImages";
 
 const phoneProducts = [
   {
     title: "Samsung Galaxy S25 Ultra",
-    image: galaxyS25Ultra,
     rating: 4.9,
     reviewCount: 412,
     price: "$1,299",
@@ -26,7 +19,6 @@ const phoneProducts = [
   },
   {
     title: "iPhone 16 Pro Max",
-    image: iphone16ProMax,
     rating: 4.8,
     reviewCount: 567,
     price: "$1,199",
@@ -38,7 +30,6 @@ const phoneProducts = [
   },
   {
     title: "Samsung Galaxy S25+",
-    image: galaxyS25Plus,
     rating: 4.6,
     reviewCount: 234,
     price: "$999",
@@ -48,7 +39,6 @@ const phoneProducts = [
   },
   {
     title: "iPhone 15 Pro",
-    image: iphone15Pro,
     rating: 4.7,
     reviewCount: 689,
     price: "$999",
@@ -60,7 +50,6 @@ const phoneProducts = [
   },
   {
     title: "Samsung Galaxy S24 Ultra",
-    image: galaxyS24Ultra,
     rating: 4.5,
     reviewCount: 823,
     price: "$899",
@@ -73,6 +62,11 @@ const phoneProducts = [
 ];
 
 const Phones = () => {
+  const productsWithImages = phoneProducts.map(product => ({
+    ...product,
+    image: getProductImage(product.title, 'phone'),
+  }));
+
   return (
     <div className="min-h-screen bg-background">
       
@@ -88,7 +82,7 @@ const Phones = () => {
         <FeaturedProductBanner
           title="Samsung Galaxy S25 Ultra"
           subtitle="The ultimate Android flagship pushes mobile photography and AI to new heights."
-          image={galaxyS25Ultra}
+          image={getProductImage("Samsung Galaxy S25 Ultra", 'phone')}
           rating={4.9}
           slug="samsung-galaxy-s25-ultra-review"
           highlights={[
@@ -107,7 +101,7 @@ const Phones = () => {
           </div>
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {phoneProducts.map((product) => (
+            {productsWithImages.map((product) => (
               <CategoryProductCard key={product.slug} {...product} />
             ))}
           </div>

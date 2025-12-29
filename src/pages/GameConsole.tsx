@@ -3,19 +3,11 @@ import Footer from "@/components/Footer";
 import CategoryHero from "@/components/CategoryHero";
 import CategoryProductCard from "@/components/CategoryProductCard";
 import FeaturedProductBanner from "@/components/FeaturedProductBanner";
-
-// Import images
-import asusRogAllyX from "@/assets/asus-rog-ally-x.png";
-import steamDeckOled from "@/assets/steam-deck-oled.png";
-import ps5Pro from "@/assets/ps5-pro.png";
-import nintendoSwitch2 from "@/assets/nintendo-switch-2.png";
-import lenovoLegionGo from "@/assets/lenovo-legion-go.png";
-import xboxSeriesX from "@/assets/xbox-series-x.png";
+import { getProductImage } from "@/data/productImages";
 
 const consoleProducts = [
   {
     title: "ASUS ROG Ally X",
-    image: asusRogAllyX,
     rating: 4.7,
     reviewCount: 289,
     price: "$799",
@@ -27,7 +19,6 @@ const consoleProducts = [
   },
   {
     title: "Steam Deck OLED",
-    image: steamDeckOled,
     rating: 4.8,
     reviewCount: 567,
     price: "$549",
@@ -39,7 +30,6 @@ const consoleProducts = [
   },
   {
     title: "PlayStation 5 Pro",
-    image: ps5Pro,
     rating: 4.6,
     reviewCount: 423,
     price: "$699",
@@ -51,7 +41,6 @@ const consoleProducts = [
   },
   {
     title: "Nintendo Switch 2",
-    image: nintendoSwitch2,
     rating: 4.5,
     reviewCount: 834,
     price: "$399",
@@ -61,7 +50,6 @@ const consoleProducts = [
   },
   {
     title: "Lenovo Legion Go",
-    image: lenovoLegionGo,
     rating: 4.3,
     reviewCount: 156,
     price: "$699",
@@ -71,7 +59,6 @@ const consoleProducts = [
   },
   {
     title: "Xbox Series X",
-    image: xboxSeriesX,
     rating: 4.4,
     reviewCount: 912,
     price: "$499",
@@ -82,6 +69,11 @@ const consoleProducts = [
 ];
 
 const GameConsole = () => {
+  const productsWithImages = consoleProducts.map(product => ({
+    ...product,
+    image: getProductImage(product.title, 'console'),
+  }));
+
   return (
     <div className="min-h-screen bg-background">
       
@@ -97,7 +89,7 @@ const GameConsole = () => {
         <FeaturedProductBanner
           title="ASUS ROG Ally X"
           subtitle="The Windows gaming handheld that finally gets everything right."
-          image={asusRogAllyX}
+          image={getProductImage("ASUS ROG Ally X", 'console')}
           rating={4.7}
           slug="asus-rog-xbox-ally-x-review"
           highlights={[
@@ -116,7 +108,7 @@ const GameConsole = () => {
           </div>
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {consoleProducts.map((product) => (
+            {productsWithImages.map((product) => (
               <CategoryProductCard key={product.slug} {...product} />
             ))}
           </div>
