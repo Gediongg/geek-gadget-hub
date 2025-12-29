@@ -129,6 +129,21 @@ const Header = () => {
               <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary group-hover:w-3/4 transition-all duration-300"></span>
             </Link>
           ))}
+          
+          {/* Vertical separator */}
+          <div className="h-6 w-px bg-border mx-2"></div>
+          
+          {/* Category links */}
+          {categoryItems.map((item) => (
+            <Link
+              key={item.name}
+              to={item.path}
+              className="px-4 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all duration-300 relative group"
+            >
+              {item.name}
+              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary group-hover:w-3/4 transition-all duration-300"></span>
+            </Link>
+          ))}
         </nav>
 
         {/* Right - Theme Toggle & Search */}
