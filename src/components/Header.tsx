@@ -108,8 +108,8 @@ const Header = () => {
           </DropdownMenu>
         </div>
 
-        {/* Center - Logo */}
-        <Link to="/" className="absolute left-1/2 -translate-x-1/2 md:relative md:left-0 md:translate-x-0 flex-shrink-0">
+        {/* Center - Logo - centered on mobile AND desktop, relative on tablet only */}
+        <Link to="/" className="absolute left-1/2 -translate-x-1/2 md:relative md:left-0 md:translate-x-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 flex-shrink-0">
           <img 
             src={logoMain} 
             alt="Geek Gadget" 
@@ -117,8 +117,8 @@ const Header = () => {
           />
         </Link>
 
-        {/* Desktop Navigation - Center */}
-        <nav className="hidden md:flex items-center gap-1">
+        {/* Desktop Navigation - positioned after logo on tablet, auto-margin on desktop */}
+        <nav className="hidden md:flex items-center gap-1 lg:absolute lg:right-32">
           {navigationItems.map((item) => (
             <Link
               key={item.name}
