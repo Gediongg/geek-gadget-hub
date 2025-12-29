@@ -36,7 +36,7 @@ const Header = () => {
             <img 
               src={logoMain} 
               alt="Geek Gadget" 
-              className="h-12 md:h-16 lg:h-20 w-auto transition-transform hover:scale-105 duration-300" 
+              className="h-14 md:h-20 lg:h-24 w-auto transition-transform hover:scale-105 duration-300" 
             />
           </Link>
         </div>
