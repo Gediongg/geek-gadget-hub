@@ -109,7 +109,7 @@ const Header = () => {
         </div>
 
         {/* Logo - centered on mobile, left-aligned on tablet and desktop */}
-        <Link to="/" className="absolute left-1/2 -translate-x-1/2 md:relative md:left-0 md:translate-x-0 lg:relative lg:left-0 lg:translate-x-0 flex-shrink-0">
+        <Link to="/" className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex-shrink-0">
           <img 
             src={logoMain} 
             alt="Geek Gadget" 
