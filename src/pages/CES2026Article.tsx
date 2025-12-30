@@ -1,35 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { 
-  ChevronRight, 
-  Clock, 
-  Calendar, 
-  User, 
-  Cpu, 
-  Glasses, 
-  Tv, 
-  Laptop, 
-  Home, 
-  HeartPulse, 
-  Bot, 
-  Smartphone, 
-  Gamepad2, 
-  Palette, 
-  Headphones, 
-  Monitor, 
-  Car, 
-  Rocket,
-  Mic,
-  ArrowUp
-} from "lucide-react";
-import { 
-  Breadcrumb, 
-  BreadcrumbItem, 
-  BreadcrumbLink, 
-  BreadcrumbList, 
-  BreadcrumbPage, 
-  BreadcrumbSeparator 
-} from "@/components/ui/breadcrumb";
+import { ChevronRight, Clock, Calendar, User, Cpu, Glasses, Tv, Laptop, Home, HeartPulse, Bot, Smartphone, Gamepad2, Palette, Headphones, Monitor, Car, Rocket, Mic, ArrowUp } from "lucide-react";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Card, CardContent } from "@/components/ui/card";
 import Footer from "@/components/Footer";
 import cesHeroImage from "@/assets/ces-2026-hero.png";
@@ -50,38 +22,81 @@ import creatorToolsImg from "@/assets/ces-2026/creator-tools.webp";
 import transparentDisplaysImg from "@/assets/ces-2026/transparent-displays.webp";
 import automotiveImg from "@/assets/ces-2026/automotive.webp";
 import startupsImg from "@/assets/ces-2026/startups.webp";
-
-const sections = [
-  { id: "ai-everywhere", title: "AI Everywhere at CES 2026", icon: Cpu },
-  { id: "smart-glasses", title: "Smart Glasses and Wearable AI", icon: Glasses },
-  { id: "micro-rgb-oled", title: "Micro RGB and OLED TVs", icon: Tv },
-  { id: "laptops-chips", title: "Next-Gen Laptops and Chips", icon: Laptop },
-  { id: "smart-home", title: "Smart Home Innovations", icon: Home },
-  { id: "health-tech", title: "Health Tech and Longevity", icon: HeartPulse },
-  { id: "robotics", title: "Robotics and Home Assistants", icon: Bot },
-  { id: "foldables", title: "Foldable and Thin Mobile Devices", icon: Smartphone },
-  { id: "gaming-monitors", title: "Gaming Monitors and Peripherals", icon: Gamepad2 },
-  { id: "creator-tools", title: "Creator Tools and Content Tech", icon: Palette },
-  { id: "audio-tech", title: "Audio Tech: Soundbars and Headphones", icon: Headphones },
-  { id: "transparent-displays", title: "Transparent and Flexible Displays", icon: Monitor },
-  { id: "automotive", title: "Automotive and Mobility Tech", icon: Car },
-  { id: "startups", title: "Startups and Concept Gadgets", icon: Rocket },
-  { id: "keynotes", title: "CES 2026 Keynotes and Brand Showcases", icon: Mic },
-];
-
+const sections = [{
+  id: "ai-everywhere",
+  title: "AI Everywhere at CES 2026",
+  icon: Cpu
+}, {
+  id: "smart-glasses",
+  title: "Smart Glasses and Wearable AI",
+  icon: Glasses
+}, {
+  id: "micro-rgb-oled",
+  title: "Micro RGB and OLED TVs",
+  icon: Tv
+}, {
+  id: "laptops-chips",
+  title: "Next-Gen Laptops and Chips",
+  icon: Laptop
+}, {
+  id: "smart-home",
+  title: "Smart Home Innovations",
+  icon: Home
+}, {
+  id: "health-tech",
+  title: "Health Tech and Longevity",
+  icon: HeartPulse
+}, {
+  id: "robotics",
+  title: "Robotics and Home Assistants",
+  icon: Bot
+}, {
+  id: "foldables",
+  title: "Foldable and Thin Mobile Devices",
+  icon: Smartphone
+}, {
+  id: "gaming-monitors",
+  title: "Gaming Monitors and Peripherals",
+  icon: Gamepad2
+}, {
+  id: "creator-tools",
+  title: "Creator Tools and Content Tech",
+  icon: Palette
+}, {
+  id: "audio-tech",
+  title: "Audio Tech: Soundbars and Headphones",
+  icon: Headphones
+}, {
+  id: "transparent-displays",
+  title: "Transparent and Flexible Displays",
+  icon: Monitor
+}, {
+  id: "automotive",
+  title: "Automotive and Mobility Tech",
+  icon: Car
+}, {
+  id: "startups",
+  title: "Startups and Concept Gadgets",
+  icon: Rocket
+}, {
+  id: "keynotes",
+  title: "CES 2026 Keynotes and Brand Showcases",
+  icon: Mic
+}];
 const CES2026Article = () => {
   const [activeSection, setActiveSection] = useState("");
   const [showBackToTop, setShowBackToTop] = useState(false);
-
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 150;
       setShowBackToTop(window.scrollY > 500);
-
       for (const section of sections) {
         const element = document.getElementById(section.id);
         if (element) {
-          const { offsetTop, offsetHeight } = element;
+          const {
+            offsetTop,
+            offsetHeight
+          } = element;
           if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
             setActiveSection(section.id);
             break;
@@ -89,33 +104,30 @@ const CES2026Article = () => {
         }
       }
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
       const offset = 100;
       const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: elementPosition - offset, behavior: "smooth" });
+      window.scrollTo({
+        top: elementPosition - offset,
+        behavior: "smooth"
+      });
     }
   };
-
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   };
-
-  return (
-    <div className="min-h-screen bg-background">
+  return <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <div className="relative h-[50vh] min-h-[400px] overflow-hidden">
-        <img 
-          src={cesHeroImage} 
-          alt="CES 2026 Convention Center" 
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+        <img alt="CES 2026 Convention Center" className="absolute inset-0 w-full h-full object-cover" src="/lovable-uploads/8e829861-9677-4654-9093-5897e697386c.webp" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-12">
           <div className="max-w-4xl mx-auto">
@@ -196,20 +208,10 @@ const CES2026Article = () => {
             <div className="sticky top-24 space-y-2">
               <h3 className="font-semibold text-foreground mb-4">Table of Contents</h3>
               <nav className="space-y-1">
-                {sections.map((section) => (
-                  <button
-                    key={section.id}
-                    onClick={() => scrollToSection(section.id)}
-                    className={`flex items-center gap-2 w-full text-left px-3 py-2 rounded-lg text-sm transition-all ${
-                      activeSection === section.id
-                        ? "bg-primary text-primary-foreground font-medium"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                    }`}
-                  >
+                {sections.map(section => <button key={section.id} onClick={() => scrollToSection(section.id)} className={`flex items-center gap-2 w-full text-left px-3 py-2 rounded-lg text-sm transition-all ${activeSection === section.id ? "bg-primary text-primary-foreground font-medium" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
                     <section.icon className="w-4 h-4 flex-shrink-0" />
                     <span className="line-clamp-1">{section.title.replace("CES 2026 ", "").replace(" at CES 2026", "")}</span>
-                  </button>
-                ))}
+                  </button>)}
               </nav>
             </div>
           </aside>
@@ -700,19 +702,11 @@ const CES2026Article = () => {
       </div>
 
       {/* Back to Top Button */}
-      {showBackToTop && (
-        <button
-          onClick={scrollToTop}
-          className="fixed bottom-8 right-8 p-3 rounded-full bg-primary text-primary-foreground shadow-lg hover:shadow-xl hover:scale-110 transition-all z-50"
-          aria-label="Back to top"
-        >
+      {showBackToTop && <button onClick={scrollToTop} className="fixed bottom-8 right-8 p-3 rounded-full bg-primary text-primary-foreground shadow-lg hover:shadow-xl hover:scale-110 transition-all z-50" aria-label="Back to top">
           <ArrowUp className="w-5 h-5" />
-        </button>
-      )}
+        </button>}
 
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default CES2026Article;
