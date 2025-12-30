@@ -240,7 +240,7 @@ const CES2026Article = () => {
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">1. AI Everywhere at CES 2026</h2>
               </div>
               <div className="mb-6 rounded-xl overflow-hidden">
-                <img src={cesHallImg} alt="CES 2026 exhibition hall with Samsung displays" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+                <img alt="CES 2026 exhibition hall with Samsung displays" className="w-full h-64 md:h-80 object-cover" loading="lazy" src="/lovable-uploads/ed252292-207b-4b10-afc9-4d995c423488.webp" />
               </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
@@ -604,7 +604,7 @@ const CES2026Article = () => {
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">15. CES 2026 Keynotes and Brand Showcases</h2>
               </div>
               <div className="mb-6 rounded-xl overflow-hidden">
-                <img src={asusKeynoteImg} alt="ASUS Always Incredible CES 2026 launch event" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+                <img alt="ASUS Always Incredible CES 2026 launch event" className="w-full h-64 md:h-80 object-cover" loading="lazy" src="/lovable-uploads/05db8484-d8c0-406e-88ad-49073366dc1b.webp" />
               </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
