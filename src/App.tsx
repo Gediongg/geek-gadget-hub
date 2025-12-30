@@ -38,7 +38,9 @@ const App = () => (
           <Route path="/game-console" element={<GameConsole />} />
           <Route path="/wearables" element={<Wearables />} />
           <Route path="/ces-2026" element={<CES2026Article />} />
-          <Route path="/admin/fetch-images" element={<AdminFetchImages />} />
+          {import.meta.env.DEV && (
+            <Route path="/admin/fetch-images" element={<AdminFetchImages />} />
+          )}
           <Route path="/review/:title" element={<ReviewPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
