@@ -34,6 +34,18 @@ import { Card, CardContent } from "@/components/ui/card";
 import Footer from "@/components/Footer";
 import cesHeroImage from "@/assets/ces-2026-hero.png";
 
+// Section images
+import cesHallImg from "@/assets/ces-2026/ces-hall.webp";
+import arGlassesImg from "@/assets/ces-2026/ar-glasses.webp";
+import microRgbTvImg from "@/assets/ces-2026/micro-rgb-tv.webp";
+import intelPantherLakeImg from "@/assets/ces-2026/intel-panther-lake.webp";
+import smartHomeImg from "@/assets/ces-2026/smart-home.webp";
+import roboticsImg from "@/assets/ces-2026/robotics.webp";
+import iphoneFoldImg from "@/assets/ces-2026/iphone-fold.webp";
+import gamingMonitorsImg from "@/assets/ces-2026/gaming-monitors.webp";
+import audioTechImg from "@/assets/ces-2026/audio-tech.webp";
+import asusKeynoteImg from "@/assets/ces-2026/asus-keynote.webp";
+
 const sections = [
   { id: "ai-everywhere", title: "AI Everywhere at CES 2026", icon: Cpu },
   { id: "smart-glasses", title: "Smart Glasses and Wearable AI", icon: Glasses },
@@ -220,6 +232,9 @@ const CES2026Article = () => {
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">1. AI Everywhere at CES 2026</h2>
               </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={cesHallImg} alt="CES 2026 exhibition hall with Samsung displays" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+              </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
                   Artificial intelligence has evolved from buzzword to fundamental backbone of CES 2026, with a staggering 65% of exhibitors focusing on AI-centric products. This year, the technology isn't merely a feature—it's the infrastructure powering innovation across every category.
@@ -242,6 +257,9 @@ const CES2026Article = () => {
                   <Glasses className="w-6 h-6 text-primary" />
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">2. Smart Glasses and Wearable AI</h2>
+              </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={arGlassesImg} alt="Cellid AR glasses at CES 2026" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
               </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
@@ -266,6 +284,9 @@ const CES2026Article = () => {
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">3. Micro RGB and OLED TVs</h2>
               </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={microRgbTvImg} alt="Large Micro RGB TV display at CES 2026" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+              </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
                   Television technology takes a quantum leap at CES 2026 with 'Micro RGB' leading the display revolution. This breakthrough technology uses microscopic red, green, and blue LEDs measuring less than 100 μm for unprecedented light control and color accuracy.
@@ -289,6 +310,9 @@ const CES2026Article = () => {
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">4. Next-Gen Laptops and Chips</h2>
               </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={intelPantherLakeImg} alt="Intel Panther Lake 18A processors at CES 2026" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+              </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
                   Intel's Panther Lake (Core Ultra Series 3) marks a significant leap using 2-nanometer 18A process technology, delivering 50% more processing performance and matching GPU improvements over previous generations.
@@ -311,6 +335,9 @@ const CES2026Article = () => {
                   <Home className="w-6 h-6 text-primary" />
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">5. Smart Home Innovations</h2>
+              </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={smartHomeImg} alt="Smart home with robots and connected devices at CES 2026" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
               </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
@@ -358,6 +385,9 @@ const CES2026Article = () => {
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">7. Robotics and Home Assistants</h2>
               </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={roboticsImg} alt="Humanoid robot assistant at CES 2026" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+              </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
                   Home robotics leaps from concept to reality at CES 2026 with advanced machines designed to handle everyday tasks and transform household routines.
@@ -381,6 +411,9 @@ const CES2026Article = () => {
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">8. Foldable and Thin Mobile Devices</h2>
               </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={iphoneFoldImg} alt="iPhone Fold concept device" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+              </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
                   Foldable devices dominate the mobile tech landscape at CES 2026, with manufacturers pushing the limits of physical design and functionality. This year marks a turning point as tri-fold designs enter the mainstream.
@@ -403,6 +436,9 @@ const CES2026Article = () => {
                   <Gamepad2 className="w-6 h-6 text-primary" />
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">9. Gaming Monitors and Peripherals</h2>
+              </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={gamingMonitorsImg} alt="LG UltraGear evo AI gaming monitors lineup" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
               </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
@@ -449,6 +485,9 @@ const CES2026Article = () => {
                   <Headphones className="w-6 h-6 text-primary" />
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">11. Audio Tech: Soundbars and Headphones</h2>
+              </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={audioTechImg} alt="Massive speaker display at CES 2026 audio exhibition" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
               </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
@@ -541,6 +580,9 @@ const CES2026Article = () => {
                   <Mic className="w-6 h-6 text-primary" />
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">15. CES 2026 Keynotes and Brand Showcases</h2>
+              </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={asusKeynoteImg} alt="ASUS Always Incredible CES 2026 launch event" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
               </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
