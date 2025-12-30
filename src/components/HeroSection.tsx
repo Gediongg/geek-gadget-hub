@@ -32,7 +32,7 @@ const HeroSection = () => {
   }];
   const trendingTopics = [{
     icon: Laptop,
-    label: "AI Laptops",
+    label: "Best Laptops",
     count: "24 articles",
     link: "/laptops"
   }, {
