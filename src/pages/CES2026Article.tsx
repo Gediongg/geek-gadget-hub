@@ -45,6 +45,11 @@ import iphoneFoldImg from "@/assets/ces-2026/iphone-fold.webp";
 import gamingMonitorsImg from "@/assets/ces-2026/gaming-monitors.webp";
 import audioTechImg from "@/assets/ces-2026/audio-tech.webp";
 import asusKeynoteImg from "@/assets/ces-2026/asus-keynote.webp";
+import healthTechImg from "@/assets/ces-2026/health-tech.webp";
+import creatorToolsImg from "@/assets/ces-2026/creator-tools.webp";
+import transparentDisplaysImg from "@/assets/ces-2026/transparent-displays.webp";
+import automotiveImg from "@/assets/ces-2026/automotive.webp";
+import startupsImg from "@/assets/ces-2026/startups.webp";
 
 const sections = [
   { id: "ai-everywhere", title: "AI Everywhere at CES 2026", icon: Cpu },
@@ -362,6 +367,9 @@ const CES2026Article = () => {
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">6. Health Tech and Longevity Devices</h2>
               </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={healthTechImg} alt="CES 2026 Health Tech and Cybersecurity" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+              </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
                   Digital health innovation dominates CES 2026 with technologies designed to transform personal wellness monitoring and care. The global wearable medical device market highlights this growth, expected to triple from $103 billion in 2025 to nearly $325 billion by 2032.
@@ -463,6 +471,9 @@ const CES2026Article = () => {
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">10. Creator Tools and Content Tech</h2>
               </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={creatorToolsImg} alt="SN Display creator tools showcase at CES 2026" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+              </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
                   Content creation technology at CES 2026 emphasizes tools that streamline professional workflows while maintaining exceptional quality standards.
@@ -512,6 +523,9 @@ const CES2026Article = () => {
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">12. Transparent and Flexible Displays</h2>
               </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={transparentDisplaysImg} alt="TCL transparent automotive display at CES" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+              </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
                   Transparent displays emerge as a standout innovation at CES 2026, bridging the gap between technology and invisibility when not in use.
@@ -535,6 +549,9 @@ const CES2026Article = () => {
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">13. Automotive and Mobility Tech</h2>
               </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={automotiveImg} alt="Holographic car design visualization at CES 2026" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+              </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
                   Automotive technology dominates CES 2026 as the industry rapidly shifts from mechanical engineering to software-defined, AI-powered mobility experiences.
@@ -557,6 +574,9 @@ const CES2026Article = () => {
                   <Rocket className="w-6 h-6 text-primary" />
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">14. Startups and Concept Gadgets</h2>
+              </div>
+              <div className="mb-6 rounded-xl overflow-hidden">
+                <img src={startupsImg} alt="Innovators show up - CES 2026 startups showcase" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
               </div>
               <div className="space-y-4 text-muted-foreground">
                 <p>
