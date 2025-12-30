@@ -5,9 +5,46 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+// Rate limiting: Track requests per IP
+const requestCounts = new Map<string, { count: number; resetAt: number }>();
+const MAX_REQUESTS = 15;
+const WINDOW_MS = 60000; // 1 minute
+
+function rateLimit(identifier: string): boolean {
+  const now = Date.now();
+  const record = requestCounts.get(identifier);
+  
+  if (!record || now > record.resetAt) {
+    requestCounts.set(identifier, { count: 1, resetAt: now + WINDOW_MS });
+    return true;
+  }
+  
+  if (record.count >= MAX_REQUESTS) {
+    console.warn(`Rate limit exceeded for IP: ${identifier}`);
+    return false;
+  }
+  
+  record.count++;
+  return true;
+}
+
+// Clean up old entries periodically
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, value] of requestCounts.entries()) {
+    if (now > value.resetAt) {
+      requestCounts.delete(key);
+    }
+  }
+}, 60000);
+
+// Allowed categories
+const ALLOWED_CATEGORIES = ['phone', 'laptop', 'tablet', 'wearable', 'console'] as const;
+type Category = typeof ALLOWED_CATEGORIES[number];
+
 interface ProductImageRequest {
   productName: string;
-  category: 'phone' | 'laptop' | 'tablet' | 'wearable' | 'console';
+  category: Category;
 }
 
 interface ProductImageResult {
@@ -15,6 +52,46 @@ interface ProductImageResult {
   imageUrl: string | null;
   source: string;
   error?: string;
+}
+
+function validateProductRequest(product: any): { valid: boolean; error?: string; sanitized?: ProductImageRequest } {
+  if (!product || typeof product !== 'object') {
+    return { valid: false, error: 'Invalid product request format' };
+  }
+
+  const { productName, category } = product;
+
+  if (!productName || typeof productName !== 'string') {
+    return { valid: false, error: 'productName is required and must be a string' };
+  }
+
+  const trimmedName = productName.trim();
+  if (trimmedName.length === 0) {
+    return { valid: false, error: 'productName cannot be empty' };
+  }
+
+  if (trimmedName.length > 200) {
+    return { valid: false, error: 'productName is too long (max 200 characters)' };
+  }
+
+  // Sanitize product name - remove potentially harmful characters
+  const sanitizedName = trimmedName.replace(/[<>{}|\\^`]/g, '');
+
+  if (!category || typeof category !== 'string') {
+    return { valid: false, error: 'category is required and must be a string' };
+  }
+
+  if (!ALLOWED_CATEGORIES.includes(category as Category)) {
+    return { valid: false, error: `category must be one of: ${ALLOWED_CATEGORIES.join(', ')}` };
+  }
+
+  return {
+    valid: true,
+    sanitized: {
+      productName: sanitizedName,
+      category: category as Category
+    }
+  };
 }
 
 // Search Firecrawl for product image
@@ -41,7 +118,7 @@ async function searchProductImage(
     });
 
     const result = await response.json();
-    console.log(`Search result for ${productName}:`, JSON.stringify(result).substring(0, 500));
+    console.log(`Search result for ${productName}: ${result.success ? 'success' : 'failed'}`);
 
     if (result.success && result.data && result.data.length > 0) {
       for (const item of result.data) {
@@ -129,26 +206,70 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Rate limiting
+  const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 
+                   req.headers.get('x-real-ip') || 
+                   'unknown';
+  
+  if (!rateLimit(clientIp)) {
+    console.warn(`Rate limit exceeded for ${clientIp}`);
+    return new Response(
+      JSON.stringify({ error: 'Rate limit exceeded. Please try again later.' }),
+      { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    );
+  }
+
   try {
     const apiKey = Deno.env.get('FIRECRAWL_API_KEY');
     if (!apiKey) {
       console.error('FIRECRAWL_API_KEY not configured');
       return new Response(
-        JSON.stringify({ error: 'Firecrawl API key not configured' }),
+        JSON.stringify({ error: 'Service configuration error' }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    const body = await req.json();
-    const products: ProductImageRequest[] = Array.isArray(body) ? body : [body];
+    let body: any;
+    try {
+      body = await req.json();
+    } catch {
+      return new Response(
+        JSON.stringify({ error: 'Invalid JSON body' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const rawProducts = Array.isArray(body) ? body : [body];
     
-    console.log(`Processing ${products.length} products`);
+    // Limit batch size to prevent abuse
+    const MAX_BATCH_SIZE = 10;
+    if (rawProducts.length > MAX_BATCH_SIZE) {
+      return new Response(
+        JSON.stringify({ error: `Maximum ${MAX_BATCH_SIZE} products per request` }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Validate all products
+    const validatedProducts: ProductImageRequest[] = [];
+    for (const product of rawProducts) {
+      const validation = validateProductRequest(product);
+      if (!validation.valid) {
+        return new Response(
+          JSON.stringify({ error: validation.error }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+      validatedProducts.push(validation.sanitized!);
+    }
+    
+    console.log(`Processing ${validatedProducts.length} products from IP: ${clientIp}`);
     
     const results: ProductImageResult[] = [];
     
-    for (const product of products) {
+    for (const product of validatedProducts) {
       const { productName, category } = product;
-      console.log(`\nFetching image for: ${productName} (${category})`);
+      console.log(`Fetching image for: ${productName} (${category})`);
       
       let imageUrl: string | null = null;
       let source = '';
@@ -187,7 +308,7 @@ serve(async (req) => {
       
       console.log(`Result for ${productName}: ${imageUrl ? 'Found' : 'Not found'}`);
       
-      // Small delay to avoid rate limiting
+      // Small delay to avoid rate limiting external APIs
       await new Promise(resolve => setTimeout(resolve, 500));
     }
     
@@ -199,7 +320,7 @@ serve(async (req) => {
   } catch (error) {
     console.error('Error in fetch-product-images:', error);
     return new Response(
-      JSON.stringify({ error: error.message || 'Failed to fetch product images' }),
+      JSON.stringify({ error: 'Internal server error' }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }
