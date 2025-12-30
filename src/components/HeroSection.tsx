@@ -17,7 +17,7 @@ const HeroSection = () => {
     link: "/review/iphone-17-rumors"
   }, {
     icon: Cpu,
-    category: "CES 2025",
+    category: "CES 2026",
     title: "What to Expect",
     description: "AI laptops, smart home tech, and breakthrough displays coming to Vegas.",
     accent: "from-emerald-500/20 to-teal-500/20",
