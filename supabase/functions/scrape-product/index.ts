@@ -5,6 +5,39 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+// Rate limiting: Track requests per IP
+const requestCounts = new Map<string, { count: number; resetAt: number }>();
+const MAX_REQUESTS = 20;
+const WINDOW_MS = 60000; // 1 minute
+
+function rateLimit(identifier: string): boolean {
+  const now = Date.now();
+  const record = requestCounts.get(identifier);
+  
+  if (!record || now > record.resetAt) {
+    requestCounts.set(identifier, { count: 1, resetAt: now + WINDOW_MS });
+    return true;
+  }
+  
+  if (record.count >= MAX_REQUESTS) {
+    console.warn(`Rate limit exceeded for IP: ${identifier}`);
+    return false;
+  }
+  
+  record.count++;
+  return true;
+}
+
+// Clean up old entries periodically
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, value] of requestCounts.entries()) {
+    if (now > value.resetAt) {
+      requestCounts.delete(key);
+    }
+  }
+}, 60000);
+
 // Whitelist of allowed retailer domains
 const ALLOWED_DOMAINS = [
   'amazon.com',
@@ -226,6 +259,19 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Rate limiting
+  const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 
+                   req.headers.get('x-real-ip') || 
+                   'unknown';
+  
+  if (!rateLimit(clientIp)) {
+    console.warn(`Rate limit exceeded for ${clientIp}`);
+    return new Response(
+      JSON.stringify({ error: 'Rate limit exceeded. Please try again later.' }),
+      { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    );
+  }
+
   try {
     const apiKey = Deno.env.get('FIRECRAWL_API_KEY');
     if (!apiKey) {
@@ -236,8 +282,18 @@ serve(async (req) => {
       );
     }
 
-    const { url, searchQuery } = await req.json();
-    console.log('Received request:', { hasUrl: !!url, hasSearchQuery: !!searchQuery });
+    let body: any;
+    try {
+      body = await req.json();
+    } catch {
+      return new Response(
+        JSON.stringify({ error: 'Invalid JSON body' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const { url, searchQuery } = body;
+    console.log(`Received request from IP ${clientIp}:`, { hasUrl: !!url, hasSearchQuery: !!searchQuery });
 
     if (searchQuery) {
       // Validate search query
