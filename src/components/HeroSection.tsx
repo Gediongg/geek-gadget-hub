@@ -21,7 +21,7 @@ const HeroSection = () => {
     title: "What to Expect",
     description: "AI laptops, smart home tech, and breakthrough displays coming to Vegas.",
     accent: "from-emerald-500/20 to-teal-500/20",
-    link: "/review/ces-2025-preview"
+    link: "/ces-2026"
   }, {
     icon: Gamepad2,
     category: "Gaming",
@@ -64,10 +64,10 @@ const HeroSection = () => {
   const latestNews = [{
     category: "Event",
     time: "1 hour ago",
-    title: "CES 2025: Complete Preview Guide",
+    title: "CES 2026: Complete Preview Guide",
     excerpt: "AI laptops, breakthrough displays, and the future of smart homes await in Vegas.",
     image: "🎪",
-    link: "/review/ces-2025-preview"
+    link: "/ces-2026"
   }, {
     category: "Breaking",
     time: "2 hours ago",
