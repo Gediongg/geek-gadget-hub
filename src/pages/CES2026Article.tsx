@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight, Clock, Calendar, User, Cpu, Glasses, Tv, Laptop, Home, HeartPulse, Bot, Smartphone, Gamepad2, Palette, Headphones, Monitor, Car, Rocket, Mic, ArrowUp } from "lucide-react";
+import { ChevronRight, Clock, Calendar, User, Cpu, Glasses, Tv, Laptop, Home, HeartPulse, Bot, Smartphone, Gamepad2, Palette, Headphones, Monitor, Car, Rocket, Mic, ArrowUp, Star, TrendingUp, Zap } from "lucide-react";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Card, CardContent } from "@/components/ui/card";
 import Footer from "@/components/Footer";
@@ -22,102 +22,36 @@ import creatorToolsImg from "@/assets/ces-2026/creator-tools.webp";
 import transparentDisplaysImg from "@/assets/ces-2026/transparent-displays.webp";
 import automotiveImg from "@/assets/ces-2026/automotive.webp";
 import startupsImg from "@/assets/ces-2026/startups.webp";
-const sections = [{
-  id: "ai-everywhere",
-  title: "AI Everywhere at CES 2026",
-  icon: Cpu
-}, {
-  id: "smart-glasses",
-  title: "Smart Glasses and Wearable AI",
-  icon: Glasses
-}, {
-  id: "micro-rgb-oled",
-  title: "Micro RGB and OLED TVs",
-  icon: Tv
-}, {
-  id: "laptops-chips",
-  title: "Next-Gen Laptops and Chips",
-  icon: Laptop
-}, {
-  id: "smart-home",
-  title: "Smart Home Innovations",
-  icon: Home
-}, {
-  id: "health-tech",
-  title: "Health Tech and Longevity",
-  icon: HeartPulse
-}, {
-  id: "robotics",
-  title: "Robotics and Home Assistants",
-  icon: Bot
-}, {
-  id: "foldables",
-  title: "Foldable and Thin Mobile Devices",
-  icon: Smartphone
-}, {
-  id: "gaming-monitors",
-  title: "Gaming Monitors and Peripherals",
-  icon: Gamepad2
-}, {
-  id: "creator-tools",
-  title: "Creator Tools and Content Tech",
-  icon: Palette
-}, {
-  id: "audio-tech",
-  title: "Audio Tech: Soundbars and Headphones",
-  icon: Headphones
-}, {
-  id: "transparent-displays",
-  title: "Transparent and Flexible Displays",
-  icon: Monitor
-}, {
-  id: "automotive",
-  title: "Automotive and Mobility Tech",
-  icon: Car
-}, {
-  id: "startups",
-  title: "Startups and Concept Gadgets",
-  icon: Rocket
-}, {
-  id: "keynotes",
-  title: "CES 2026 Keynotes and Brand Showcases",
-  icon: Mic
-}];
+// Sidebar data
+const latestReviews = [
+  { title: "iPhone 17 Pro Review", category: "Phones", rating: 4.5, link: "/phones", image: "/lovable-uploads/05db8484-d8c0-406e-88ad-49073366dc1b.webp" },
+  { title: "Samsung Galaxy S25 Ultra", category: "Phones", rating: 4.8, link: "/phones", image: "/lovable-uploads/8e829861-9677-4654-9093-5897e697386c.webp" },
+  { title: "ASUS ROG Ally X Review", category: "Gaming", rating: 4.3, link: "/game-console", image: "/lovable-uploads/ed252292-207b-4b10-afc9-4d995c423488.webp" },
+];
+
+const trendingTopics = [
+  { title: "AI Wearables", views: "12.5K" },
+  { title: "Foldable Phones", views: "9.8K" },
+  { title: "Smart Home 2026", views: "8.2K" },
+  { title: "Gaming Handhelds", views: "7.1K" },
+];
+
+const latestProducts = [
+  { name: "MacBook Air M4", category: "Laptops", price: "$1,099" },
+  { name: "Pixel Buds Pro 2", category: "Audio", price: "$229" },
+  { name: "Galaxy Ring 2", category: "Wearables", price: "$399" },
+];
+
 const CES2026Article = () => {
-  const [activeSection, setActiveSection] = useState("");
   const [showBackToTop, setShowBackToTop] = useState(false);
+  
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 150;
       setShowBackToTop(window.scrollY > 500);
-      for (const section of sections) {
-        const element = document.getElementById(section.id);
-        if (element) {
-          const {
-            offsetTop,
-            offsetHeight
-          } = element;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section.id);
-            break;
-          }
-        }
-      }
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 100;
-      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({
-        top: elementPosition - offset,
-        behavior: "smooth"
-      });
-    }
-  };
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -203,103 +137,93 @@ const CES2026Article = () => {
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
-          {/* Sticky TOC - Modern Design */}
+          {/* Content Discovery Sidebar */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24">
-              {/* Glassmorphism container */}
-              <div className="relative rounded-2xl border border-border/50 bg-card/80 backdrop-blur-xl shadow-xl overflow-hidden">
-                {/* Gradient accent top border */}
+            <div className="sticky top-24 space-y-6">
+              {/* Latest Reviews */}
+              <div className="rounded-2xl border border-border/50 bg-card/80 backdrop-blur-xl shadow-lg overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-primary/60 to-primary/20" />
-                
-                {/* Reading progress bar */}
-                <div className="px-4 pt-5 pb-3">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Reading Progress</span>
-                    <span className="text-xs font-bold text-primary">
-                      {Math.round((sections.findIndex(s => s.id === activeSection) + 1) / sections.length * 100) || 0}%
-                    </span>
+                <div className="p-4">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Star className="w-4 h-4 text-primary" />
+                    <h3 className="font-semibold text-foreground text-sm uppercase tracking-wider">Latest Reviews</h3>
                   </div>
-                  <div className="h-1.5 bg-muted rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-to-r from-primary to-primary/70 rounded-full transition-all duration-500 ease-out"
-                      style={{ width: `${((sections.findIndex(s => s.id === activeSection) + 1) / sections.length * 100) || 0}%` }}
-                    />
+                  <div className="space-y-3">
+                    {latestReviews.map((review, index) => (
+                      <Link
+                        key={index}
+                        to={review.link}
+                        className="group flex gap-3 p-2 -mx-2 rounded-xl hover:bg-muted/50 transition-all duration-200"
+                      >
+                        <img
+                          src={review.image}
+                          alt={review.title}
+                          className="w-16 h-12 object-cover rounded-lg flex-shrink-0"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <h4 className="text-sm font-medium text-foreground line-clamp-1 group-hover:text-primary transition-colors">
+                            {review.title}
+                          </h4>
+                          <div className="flex items-center gap-2 mt-1">
+                            <span className="text-xs text-muted-foreground">{review.category}</span>
+                            <div className="flex items-center gap-0.5">
+                              <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
+                              <span className="text-xs font-medium text-foreground">{review.rating}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
                   </div>
                 </div>
+              </div>
 
-                {/* Navigation with timeline */}
-                <nav className="relative px-2 pb-4">
-                  {/* Vertical timeline line */}
-                  <div className="absolute left-6 top-0 bottom-4 w-px bg-gradient-to-b from-border via-border to-transparent" />
-                  
-                  <div className="space-y-0.5">
-                    {sections.map((section, index) => {
-                      const isActive = activeSection === section.id;
-                      const isPassed = sections.findIndex(s => s.id === activeSection) > index;
-                      
-                      return (
-                        <button
-                          key={section.id}
-                          onClick={() => scrollToSection(section.id)}
-                          className={`
-                            group relative flex items-center gap-3 w-full text-left px-2 py-2.5 rounded-xl text-sm transition-all duration-300
-                            ${isActive 
-                              ? "bg-primary/10" 
-                              : "hover:bg-muted/50"
-                            }
-                          `}
-                        >
-                          {/* Active indicator bar */}
-                          <div className={`
-                            absolute left-0 top-1/2 -translate-y-1/2 w-1 rounded-full transition-all duration-300
-                            ${isActive ? "h-8 bg-primary shadow-[0_0_12px_rgba(var(--primary),0.5)]" : "h-0 bg-transparent"}
-                          `} />
-                          
-                          {/* Timeline dot/number */}
-                          <div className={`
-                            relative z-10 flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold transition-all duration-300 flex-shrink-0
-                            ${isActive 
-                              ? "bg-primary text-primary-foreground scale-110 shadow-lg shadow-primary/30" 
-                              : isPassed
-                                ? "bg-primary/20 text-primary"
-                                : "bg-muted text-muted-foreground group-hover:bg-muted/80"
-                            }
-                          `}>
-                            {String(index + 1).padStart(2, '0')}
-                          </div>
-                          
-                          {/* Icon and text */}
-                          <div className="flex items-center gap-2 min-w-0 flex-1">
-                            <section.icon className={`
-                              w-4 h-4 flex-shrink-0 transition-colors duration-300
-                              ${isActive ? "text-primary" : isPassed ? "text-primary/60" : "text-muted-foreground group-hover:text-foreground"}
-                            `} />
-                            <span className={`
-                              line-clamp-1 transition-colors duration-300
-                              ${isActive 
-                                ? "text-foreground font-medium" 
-                                : isPassed 
-                                  ? "text-foreground/70"
-                                  : "text-muted-foreground group-hover:text-foreground"
-                              }
-                            `}>
-                              {section.title.replace("CES 2026 ", "").replace(" at CES 2026", "")}
-                            </span>
-                          </div>
-                          
-                          {/* Completion checkmark for passed sections */}
-                          {isPassed && (
-                            <div className="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                              <svg className="w-2.5 h-2.5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                              </svg>
-                            </div>
-                          )}
-                        </button>
-                      );
-                    })}
+              {/* Trending Topics */}
+              <div className="rounded-2xl border border-border/50 bg-card/80 backdrop-blur-xl shadow-lg overflow-hidden">
+                <div className="p-4">
+                  <div className="flex items-center gap-2 mb-4">
+                    <TrendingUp className="w-4 h-4 text-primary" />
+                    <h3 className="font-semibold text-foreground text-sm uppercase tracking-wider">Trending Topics</h3>
                   </div>
-                </nav>
+                  <div className="space-y-2">
+                    {trendingTopics.map((topic, index) => (
+                      <div
+                        key={index}
+                        className="flex items-center justify-between p-2.5 -mx-2 rounded-xl hover:bg-muted/50 transition-all duration-200 cursor-pointer group"
+                      >
+                        <div className="flex items-center gap-3">
+                          <span className="text-xs font-bold text-primary/60 w-4">#{index + 1}</span>
+                          <span className="text-sm text-foreground group-hover:text-primary transition-colors">{topic.title}</span>
+                        </div>
+                        <span className="text-xs text-muted-foreground">{topic.views} views</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Latest Products */}
+              <div className="rounded-2xl border border-border/50 bg-card/80 backdrop-blur-xl shadow-lg overflow-hidden">
+                <div className="p-4">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Zap className="w-4 h-4 text-primary" />
+                    <h3 className="font-semibold text-foreground text-sm uppercase tracking-wider">Latest Products</h3>
+                  </div>
+                  <div className="space-y-3">
+                    {latestProducts.map((product, index) => (
+                      <div
+                        key={index}
+                        className="flex items-center justify-between p-2.5 -mx-2 rounded-xl hover:bg-muted/50 transition-all duration-200 cursor-pointer group"
+                      >
+                        <div>
+                          <h4 className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">{product.name}</h4>
+                          <span className="text-xs text-muted-foreground">{product.category}</span>
+                        </div>
+                        <span className="text-sm font-semibold text-primary">{product.price}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </aside>
