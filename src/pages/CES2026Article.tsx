@@ -203,16 +203,104 @@ const CES2026Article = () => {
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
-          {/* Sticky TOC */}
+          {/* Sticky TOC - Modern Design */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24 space-y-2">
-              <h3 className="font-semibold text-foreground mb-4">Table of Contents</h3>
-              <nav className="space-y-1">
-                {sections.map(section => <button key={section.id} onClick={() => scrollToSection(section.id)} className={`flex items-center gap-2 w-full text-left px-3 py-2 rounded-lg text-sm transition-all ${activeSection === section.id ? "bg-primary text-primary-foreground font-medium" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
-                    <section.icon className="w-4 h-4 flex-shrink-0" />
-                    <span className="line-clamp-1">{section.title.replace("CES 2026 ", "").replace(" at CES 2026", "")}</span>
-                  </button>)}
-              </nav>
+            <div className="sticky top-24">
+              {/* Glassmorphism container */}
+              <div className="relative rounded-2xl border border-border/50 bg-card/80 backdrop-blur-xl shadow-xl overflow-hidden">
+                {/* Gradient accent top border */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-primary/60 to-primary/20" />
+                
+                {/* Reading progress bar */}
+                <div className="px-4 pt-5 pb-3">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Reading Progress</span>
+                    <span className="text-xs font-bold text-primary">
+                      {Math.round((sections.findIndex(s => s.id === activeSection) + 1) / sections.length * 100) || 0}%
+                    </span>
+                  </div>
+                  <div className="h-1.5 bg-muted rounded-full overflow-hidden">
+                    <div 
+                      className="h-full bg-gradient-to-r from-primary to-primary/70 rounded-full transition-all duration-500 ease-out"
+                      style={{ width: `${((sections.findIndex(s => s.id === activeSection) + 1) / sections.length * 100) || 0}%` }}
+                    />
+                  </div>
+                </div>
+
+                {/* Navigation with timeline */}
+                <nav className="relative px-2 pb-4">
+                  {/* Vertical timeline line */}
+                  <div className="absolute left-6 top-0 bottom-4 w-px bg-gradient-to-b from-border via-border to-transparent" />
+                  
+                  <div className="space-y-0.5">
+                    {sections.map((section, index) => {
+                      const isActive = activeSection === section.id;
+                      const isPassed = sections.findIndex(s => s.id === activeSection) > index;
+                      
+                      return (
+                        <button
+                          key={section.id}
+                          onClick={() => scrollToSection(section.id)}
+                          className={`
+                            group relative flex items-center gap-3 w-full text-left px-2 py-2.5 rounded-xl text-sm transition-all duration-300
+                            ${isActive 
+                              ? "bg-primary/10" 
+                              : "hover:bg-muted/50"
+                            }
+                          `}
+                        >
+                          {/* Active indicator bar */}
+                          <div className={`
+                            absolute left-0 top-1/2 -translate-y-1/2 w-1 rounded-full transition-all duration-300
+                            ${isActive ? "h-8 bg-primary shadow-[0_0_12px_rgba(var(--primary),0.5)]" : "h-0 bg-transparent"}
+                          `} />
+                          
+                          {/* Timeline dot/number */}
+                          <div className={`
+                            relative z-10 flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold transition-all duration-300 flex-shrink-0
+                            ${isActive 
+                              ? "bg-primary text-primary-foreground scale-110 shadow-lg shadow-primary/30" 
+                              : isPassed
+                                ? "bg-primary/20 text-primary"
+                                : "bg-muted text-muted-foreground group-hover:bg-muted/80"
+                            }
+                          `}>
+                            {String(index + 1).padStart(2, '0')}
+                          </div>
+                          
+                          {/* Icon and text */}
+                          <div className="flex items-center gap-2 min-w-0 flex-1">
+                            <section.icon className={`
+                              w-4 h-4 flex-shrink-0 transition-colors duration-300
+                              ${isActive ? "text-primary" : isPassed ? "text-primary/60" : "text-muted-foreground group-hover:text-foreground"}
+                            `} />
+                            <span className={`
+                              line-clamp-1 transition-colors duration-300
+                              ${isActive 
+                                ? "text-foreground font-medium" 
+                                : isPassed 
+                                  ? "text-foreground/70"
+                                  : "text-muted-foreground group-hover:text-foreground"
+                              }
+                            `}>
+                              {section.title.replace("CES 2026 ", "").replace(" at CES 2026", "")}
+                            </span>
+                          </div>
+                          
+                          {/* Completion checkmark for passed sections */}
+                          {isPassed && (
+                            <div className="w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                              <svg className="w-2.5 h-2.5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                              </svg>
+                            </div>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </nav>
+              </div>
             </div>
           </aside>
 
