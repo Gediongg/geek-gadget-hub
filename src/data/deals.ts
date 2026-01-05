@@ -41,7 +41,7 @@ export const deals: Deal[] = [
     salePrice: "$129.99",
     discount: "35% OFF",
     retailer: "Amazon",
-    retailerLink: "https://gizmodo.com/massive-300w-anker-power-bank-powers-3-devices-at-once-drops-to-historic-low-on-amazon-2000680685",
+    retailerLink: "https://www.amazon.com/dp/B0DDHDKDQ1",
     author: "Jason Coles",
     isFeatured: true
   },
@@ -67,7 +67,7 @@ export const deals: Deal[] = [
     salePrice: "$159.00",
     discount: "30% OFF",
     retailer: "Amazon",
-    retailerLink: "https://gizmodo.com/amazon-hits-google-hard-pixel-buds-pro-2-drop-to-record-low-price-and-challenge-airpods-2000680669",
+    retailerLink: "https://www.amazon.com/dp/B0D7RQJKN6",
     author: "Tech Deals Team"
   },
   {
@@ -92,7 +92,7 @@ export const deals: Deal[] = [
     salePrice: "$799.00",
     discount: "50% OFF",
     retailer: "Amazon",
-    retailerLink: "https://gizmodo.com/amazon-dumps-this-1500w-power-station-for-nearly-free-perfect-if-you-fear-winter-power-outages-2000680626",
+    retailerLink: "https://www.amazon.com/dp/B099P5V9PK",
     author: "Tech Deals Team"
   },
   {
@@ -117,7 +117,7 @@ export const deals: Deal[] = [
     salePrice: "$23.99",
     discount: "40% OFF",
     retailer: "Amazon",
-    retailerLink: "https://gizmodo.com/official-magnetic-charger-for-iphone-is-40-off-now-cheaper-than-most-budget-wired-chargers-2000680613",
+    retailerLink: "https://www.amazon.com/dp/B094FMWPPM",
     author: "Tech Deals Team"
   },
   {
@@ -142,7 +142,7 @@ export const deals: Deal[] = [
     salePrice: "$899.00",
     discount: "$200 OFF",
     retailer: "Amazon",
-    retailerLink: "https://gizmodo.com/ditch-your-old-windows-laptop-the-2025-macbook-air-is-now-cheaper-than-most-mid-range-laptops-2000680611",
+    retailerLink: "https://www.amazon.com/dp/B0DRH8S4C4",
     author: "Tech Deals Team"
   },
   {
@@ -167,7 +167,7 @@ export const deals: Deal[] = [
     salePrice: "$199.99",
     discount: "43% OFF",
     retailer: "Amazon",
-    retailerLink: "https://gizmodo.com/samsung-nukes-the-990-evo-plus-4tb-price-this-monster-is-cheaper-than-most-2tb-drives-2000680571",
+    retailerLink: "https://www.amazon.com/dp/B0DCSJYC47",
     author: "Tech Deals Team"
   },
   {
@@ -192,7 +192,7 @@ export const deals: Deal[] = [
     salePrice: "$379.00",
     discount: "71% OFF",
     retailer: "Amazon",
-    retailerLink: "https://gizmodo.com/hps-beastly-laptop-with-2tb-ssd-drops-71-off-amazon-dumping-this-power-monster-for-peanuts-2000680599",
+    retailerLink: "https://www.amazon.com/dp/B0D7PV3YW7",
     author: "Tech Deals Team"
   },
   {
@@ -217,7 +217,7 @@ export const deals: Deal[] = [
     salePrice: "$149.95",
     discount: "35% OFF",
     retailer: "Amazon",
-    retailerLink: "https://gizmodo.com/fitbit-versa-4-hits-all-time-low-amazon-just-sold-8k-units-since-massive-price-drop-2000680591",
+    retailerLink: "https://www.amazon.com/dp/B0B4MWCFV4",
     author: "Tech Deals Team"
   },
   {
@@ -242,7 +242,7 @@ export const deals: Deal[] = [
     salePrice: "$49.99",
     discount: "44% OFF",
     retailer: "Amazon",
-    retailerLink: "https://gizmodo.com/this-24h-bluetooth-speaker-is-practically-free-as-amazon-slashes-stock-by-44-until-gone-2000680583",
+    retailerLink: "https://www.amazon.com/dp/B097BDHBTS",
     author: "Tech Deals Team"
   }
 ];
