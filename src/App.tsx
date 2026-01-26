@@ -16,7 +16,6 @@ import GameConsole from "./pages/GameConsole";
 import Wearables from "./pages/Wearables";
 import AdminFetchImages from "./pages/AdminFetchImages";
 import CES2026Article from "./pages/CES2026Article";
-import Compare from "./pages/Compare";
 import Header from "./components/Header";
 
 const queryClient = new QueryClient();
@@ -39,7 +38,6 @@ const App = () => (
           <Route path="/game-console" element={<GameConsole />} />
           <Route path="/wearables" element={<Wearables />} />
           <Route path="/ces-2026" element={<CES2026Article />} />
-          <Route path="/compare" element={<Compare />} />
           {import.meta.env.DEV && (
             <Route path="/admin/fetch-images" element={<AdminFetchImages />} />
           )}

@@ -1,135 +1,126 @@
-import { ArrowRight, Cpu, Smartphone, Gamepad2, Watch, Award, Sparkles, Laptop, Camera, Headphones, Tv, Clock, ChevronRight, Trophy, Zap, Monitor, Tablet } from "lucide-react";
+import { ArrowRight, Cpu, Smartphone, Gamepad2, Watch, Award, Sparkles, Laptop, Camera, Headphones, Tv, Clock, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { comparisons, comparisonCategories, platformStats } from "@/data/comparisons";
-
 const HeroSection = () => {
-  // Featured comparisons (VS-style hot matchups)
   const featuredStories = [{
-    icon: Smartphone,
-    category: "Hot Comparison",
-    title: "iPhone 17 Pro Max vs Galaxy S25 Ultra",
-    description: "The ultimate flagship showdown. See which smartphone takes the crown in 2025.",
-    accent: "from-rose-500/20 to-orange-500/20",
-    link: "/compare"
+    icon: Award,
+    category: "Awards",
+    title: "Best Tech of 2025",
+    description: "Our editors pick the most innovative gadgets that defined the year.",
+    accent: "from-amber-500/20 to-yellow-500/20",
+    link: "/top-review"
   }, {
-    icon: Laptop,
-    category: "Popular VS",
-    title: "MacBook Air M3 vs Dell XPS 15",
-    description: "Two premium laptops battle it out. Battery life vs raw power - who wins?",
-    accent: "from-blue-500/20 to-indigo-500/20",
-    link: "/compare"
+    icon: Smartphone,
+    category: "Mobile",
+    title: "iPhone 17 Rumors",
+    description: "Everything we know about Apple's next-gen smartphone launching in 2025.",
+    accent: "from-rose-500/20 to-orange-500/20",
+    link: "/review/iphone-17-rumors"
+  }, {
+    icon: Cpu,
+    category: "CES 2026",
+    title: "What to Expect",
+    description: "AI laptops, smart home tech, and breakthrough displays coming to Vegas.",
+    accent: "from-emerald-500/20 to-teal-500/20",
+    link: "/ces-2026"
   }, {
     icon: Gamepad2,
-    category: "Trending",
-    title: "PS5 Pro vs Xbox Series X",
-    description: "Next-gen gaming consoles compared. Performance, exclusives, and value analyzed.",
-    accent: "from-emerald-500/20 to-teal-500/20",
-    link: "/compare"
-  }, {
-    icon: Watch,
-    category: "New Comparison",
-    title: "Apple Watch Ultra 3 vs Garmin Fenix 8",
-    description: "Smartwatch vs adventure watch. Which wearable suits your lifestyle?",
-    accent: "from-amber-500/20 to-yellow-500/20",
-    link: "/compare"
+    category: "Gaming",
+    title: "Nintendo Switch 2",
+    description: "Launch window confirmed for 2025. Here's what the leaks reveal.",
+    accent: "from-blue-500/20 to-indigo-500/20",
+    link: "/review/nintendo-switch-2-rumors"
   }];
-
-  // Trending categories with product counts (Versus-style)
   const trendingTopics = [{
-    icon: Smartphone,
-    label: "Smartphones",
-    count: "94 products",
-    link: "/phones"
-  }, {
     icon: Laptop,
-    label: "Laptops",
-    count: "67 products",
+    label: "Best Laptops",
+    count: "24 articles",
     link: "/laptops"
   }, {
-    icon: Tablet,
-    label: "Tablets",
-    count: "34 products",
-    link: "/tablets"
+    icon: Smartphone,
+    label: "Galaxy S25",
+    count: "18 articles",
+    link: "/review/samsung-galaxy-s25-ultra-review"
   }, {
     icon: Watch,
-    label: "Wearables",
-    count: "52 products",
-    link: "/wearables"
+    label: "Apple Watch Ultra 3",
+    count: "12 articles",
+    link: "/review/apple-watch-ultra-3-rumors"
   }, {
-    icon: Gamepad2,
-    label: "Gaming",
-    count: "28 products",
-    link: "/game-console"
+    icon: Camera,
+    label: "Sony A9 III",
+    count: "9 articles",
+    link: "/review/sony-a9-iii-review"
   }, {
-    icon: Monitor,
-    label: "Monitors",
-    count: "61 products",
+    icon: Headphones,
+    label: "AirPods Pro 3",
+    count: "15 articles",
+    link: "/top-review"
+  }, {
+    icon: Tv,
+    label: "OLED TVs 2025",
+    count: "21 articles",
     link: "/top-review"
   }];
-
-  // Latest comparisons and new products
   const latestNews = [{
-    category: "New Product",
+    category: "Event",
     time: "1 hour ago",
-    title: "Samsung Galaxy S25 Ultra Added",
-    excerpt: "Compare with 45 other smartphones. See how it stacks up against iPhone 17.",
-    image: "📱",
-    link: "/compare"
+    title: "CES 2026: Complete Preview Guide",
+    excerpt: "AI laptops, breakthrough displays, and the future of smart homes await in Vegas.",
+    image: "🎪",
+    link: "/ces-2026"
   }, {
-    category: "Hot VS",
+    category: "Breaking",
     time: "2 hours ago",
-    title: "Steam Deck OLED vs ROG Ally X",
-    excerpt: "Portable gaming handhelds face off. 1.5M users compared these devices.",
-    image: "🎮",
-    link: "/compare"
-  }, {
-    category: "Trending",
-    time: "5 hours ago",
-    title: "iPad Pro M4 vs Galaxy Tab S9 Ultra",
-    excerpt: "Premium tablets compared across 50+ specs and benchmarks.",
-    image: "📲",
-    link: "/compare"
-  }, {
-    category: "New Product",
-    time: "8 hours ago",
-    title: "Nintendo Switch 2 Now Available",
-    excerpt: "Compare Nintendo's latest with other gaming devices in our database.",
-    image: "🕹️",
-    link: "/compare"
-  }, {
-    category: "Popular",
-    time: "1 day ago",
-    title: "ThinkPad X1 Carbon vs Dell XPS 15",
-    excerpt: "Business vs Creator laptop. See the winner based on 87 specifications.",
-    image: "💻",
-    link: "/compare"
-  }];
-
-  // Top-rated products with Versus-style scores (0-100)
-  const editorsPicks = [{
-    title: "iPad Pro M4",
-    subtitle: "Top Tablet Score",
-    rating: 95,
-    image: "📲",
-    link: "/tablets"
-  }, {
-    title: "iPhone 17 Pro Max",
-    subtitle: "Top Smartphone",
-    rating: 94,
+    title: "Apple Announces M4 Pro and M4 Max MacBook Pro Models",
+    excerpt: "The new chips deliver unprecedented performance for creative professionals.",
     image: "📱",
-    link: "/phones"
+    link: "/review/macbook-air-m3"
   }, {
-    title: "PS5 Pro",
-    subtitle: "Top Gaming Console",
-    rating: 93,
+    category: "Review",
+    time: "5 hours ago",
+    title: "Samsung Galaxy S25 Ultra: First Impressions",
+    excerpt: "Hands-on with Samsung's most powerful smartphone yet.",
+    image: "⭐",
+    link: "/review/samsung-galaxy-s25-ultra-review"
+  }, {
+    category: "Analysis",
+    time: "8 hours ago",
+    title: "Why 2025 Will Be the Year of AI-Powered Devices",
+    excerpt: "From smartphones to laptops, AI is transforming how we interact with technology.",
+    image: "🤖",
+    link: "/laptops"
+  }, {
+    category: "Guide",
+    time: "1 day ago",
+    title: "Best Gaming Monitors for PS5 and Xbox Series X",
+    excerpt: "Our top picks for the ultimate console gaming experience.",
     image: "🎮",
     link: "/game-console"
-  }, {
+  }];
+  const editorsPicks = [{
     title: "MacBook Air M3",
-    subtitle: "Top Laptop Score",
-    rating: 91,
+    subtitle: "Best Overall Laptop",
+    rating: 9.5,
     image: "💻",
-    link: "/laptops"
+    link: "/review/macbook-air-m3"
+  }, {
+    title: "iPhone 15 Pro Max",
+    subtitle: "Best Smartphone",
+    rating: 9.3,
+    image: "📱",
+    link: "/review/iphone-15-pro-max"
+  }, {
+    title: "Sony WH-1000XM5",
+    subtitle: "Best Headphones",
+    rating: 9.4,
+    image: "🎧",
+    link: "/top-review"
+  }, {
+    title: "iPad Pro M4",
+    subtitle: "Best Tablet",
+    rating: 9.6,
+    image: "📲",
+    link: "/review/ipad-pro-m4"
   }];
   return <section className="relative overflow-hidden">
       {/* Premium background */}
@@ -148,33 +139,33 @@ const HeroSection = () => {
         {/* Top badge */}
         <div className="flex justify-center mb-8">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
-            <Trophy className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-primary">Compare {platformStats.totalProducts} Products</span>
+            <Sparkles className="w-4 h-4 text-primary" />
+            <span className="text-sm font-medium text-primary">2025 Tech Preview</span>
           </div>
         </div>
 
         {/* Main headline */}
         <div className="text-center max-w-4xl mx-auto mb-12">
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground mb-6 leading-[1.1]">
-            Find Your Perfect
+            The Future of Tech
             <span className="block mt-2 bg-gradient-to-r from-primary via-primary/80 to-accent bg-clip-text text-transparent">
-              Tech Match
+              Starts Here
             </span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            Compare specifications, features, and performance across {platformStats.totalCategories} categories. 
-            Data-driven scores help you make the right choice.
+            Expert reviews, in-depth analysis, and exclusive insights on the technology 
+            shaping tomorrow. Your trusted source since 2018.
           </p>
         </div>
 
         {/* CTA buttons */}
         <div className="flex flex-wrap justify-center gap-4 mb-16">
-          <Link to="/compare" className="group inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-base shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:scale-105 transition-all duration-300">
-            Start Comparing
-            <Zap className="w-4 h-4 group-hover:rotate-12 transition-transform" />
+          <Link to="/top-review" className="group inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold text-base shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:scale-105 transition-all duration-300">
+            Best of 2025 Awards
+            <Award className="w-4 h-4 group-hover:rotate-12 transition-transform" />
           </Link>
           <Link to="/deals" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-card border border-border text-foreground font-semibold text-base hover:bg-muted hover:border-primary/30 transition-all duration-300">
-            Best Deals
+            Holiday Deals
           </Link>
         </div>
 
@@ -280,41 +271,41 @@ const HeroSection = () => {
                 </Link>)}
             </div>
             
-            {/* Quick Stats - Versus style */}
+            {/* Quick Stats */}
             <div className="mt-6 p-4 rounded-xl bg-gradient-to-br from-primary/5 to-accent/5 border border-border/50">
-              <h4 className="font-semibold text-foreground mb-3">Platform Stats</h4>
+              <h4 className="font-semibold text-foreground mb-3">This Week</h4>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Total Products</span>
-                  <span className="font-semibold text-foreground">{platformStats.totalProducts}</span>
+                  <span className="text-muted-foreground">New Reviews</span>
+                  <span className="font-semibold text-foreground">24</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Categories</span>
-                  <span className="font-semibold text-foreground">{platformStats.totalCategories}</span>
+                  <span className="text-muted-foreground">Products Tested</span>
+                  <span className="font-semibold text-foreground">18</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Comparisons</span>
-                  <span className="font-semibold text-foreground">{platformStats.totalComparisons}</span>
+                  <span className="font-semibold text-foreground">7</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom stats - Versus style */}
+        {/* Bottom stats */}
         <div className="flex flex-wrap justify-center gap-8 md:gap-16 pt-8 border-t border-border/50">
           {[{
-          value: platformStats.totalProducts,
-          label: "Products"
+          value: "2,500+",
+          label: "Expert Reviews"
         }, {
-          value: platformStats.totalCategories,
-          label: "Categories"
+          value: "150K+",
+          label: "Monthly Readers"
         }, {
-          value: platformStats.totalComparisons,
-          label: "Comparisons"
+          value: "98%",
+          label: "Accuracy Rate"
         }, {
-          value: platformStats.dailyUsers,
-          label: "Daily Users"
+          value: "50+",
+          label: "Tech Categories"
         }].map((stat, index) => <div key={index} className="text-center">
               <div className="font-serif text-3xl md:text-4xl font-bold text-foreground">{stat.value}</div>
               <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
