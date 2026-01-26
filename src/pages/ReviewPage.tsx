@@ -2,6 +2,8 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Footer from "@/components/Footer";
+import VersusProductPage from "@/components/VersusProductPage";
+import { galaxyS25UltraData } from "@/data/galaxyS25UltraData";
 
 // Import images
 import iphone17 from "@/assets/iphone17.png";
@@ -27,6 +29,11 @@ import sonyA7iv from "@/assets/sony-a7iv.png";
 
 const ReviewPage = () => {
   const { title } = useParams();
+
+  // Check for Versus-style pages first
+  if (title === "samsung-galaxy-s25-ultra-review") {
+    return <VersusProductPage data={galaxyS25UltraData} />;
+  }
   
   const reviews: Record<string, { title: string; image: string; alt: string; content: string }> = {
     // ASUS ROG Ally X
