@@ -70,63 +70,63 @@ export const phoneImages: ProductImageMap = {
   },
   // New phones from Versus.com content
   "Xiaomi 15 Ultra": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15-ultra.jpg",
     fallback: "/placeholder.svg",
   },
   "Vivo X200 Ultra": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/vivo-x200-ultra.jpg",
     fallback: "/placeholder.svg",
   },
   "OnePlus 13": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/oneplus-13.jpg",
     fallback: "/placeholder.svg",
   },
   "Google Pixel 9 Pro XL": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro-xl.jpg",
     fallback: "/placeholder.svg",
   },
   "Xiaomi 15": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/xiaomi-15.jpg",
     fallback: "/placeholder.svg",
   },
   "Samsung Galaxy Z Fold 6": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold6.jpg",
     fallback: "/placeholder.svg",
   },
   "Google Pixel 9 Pro": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel-9-pro.jpg",
     fallback: "/placeholder.svg",
   },
   "OnePlus 12": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/oneplus-12.jpg",
     fallback: "/placeholder.svg",
   },
   "iPhone 16 Pro": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro.jpg",
     fallback: iphone16ProMax,
   },
   "Motorola Edge 50 Ultra": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/motorola-edge-50-ultra.jpg",
     fallback: "/placeholder.svg",
   },
   "Google Pixel 9": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/google-pixel9.jpg",
     fallback: "/placeholder.svg",
   },
   "Samsung Galaxy Z Flip 6": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-flip6.jpg",
     fallback: "/placeholder.svg",
   },
   "iPhone 15 Pro Max": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg",
     fallback: iphone15Pro,
   },
   "Nothing Phone (2a)": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/nothing-phone-2a.jpg",
     fallback: "/placeholder.svg",
   },
   "Samsung Galaxy A55": {
-    url: "",
+    url: "https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a55.jpg",
     fallback: "/placeholder.svg",
   },
 };
