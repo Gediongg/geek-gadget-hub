@@ -1,54 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Star, Award, TrendingUp, Mail, ChevronRight, Sparkles } from "lucide-react";
+import { Trophy, TrendingUp, Mail, ChevronRight, Sparkles, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
+import { getHotComparisons, comparisonCategories } from "@/data/comparisons";
 
 const Sidebar = () => {
-  const popularReviews = [
-    {
-      title: "Best Smartphones",
-      description: "Our top picks for the best smartphones of 2024.",
-      rating: 5,
-      timeAgo: "2 days ago",
-      link: "/phones"
-    },
-    {
-      title: "Best Wireless Earbuds", 
-      description: "The best wireless earbuds for clear sound and comfort.",
-      rating: 4,
-      timeAgo: "4 days ago",
-      link: "/top-review"
-    },
-    {
-      title: "Comparing Wearables",
-      description: "A detailed comparison of the top wearables in the market.",
-      rating: 5,
-      timeAgo: "1 week ago",
-      link: "/wearables"
-    }
-  ];
-
-  const renderStars = (rating: number) => {
-    return (
-      <div className="flex items-center gap-0.5">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <Star
-            key={star}
-            size={12}
-            className={`${
-              star <= rating 
-                ? "fill-primary text-primary" 
-                : "fill-muted text-muted-foreground/30"
-            }`}
-          />
-        ))}
-      </div>
-    );
-  };
+  const hotComparisons = getHotComparisons(3);
 
   return (
     <aside className="space-y-6">
-      {/* Popular Reviews Section */}
+      {/* Hot Comparisons Section */}
       <div className="relative rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 overflow-hidden">
         {/* Decorative gradient */}
         <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
@@ -57,43 +18,87 @@ const Sidebar = () => {
           {/* Header */}
           <div className="flex items-center gap-3 mb-6">
             <div className="p-2 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20">
-              <TrendingUp className="w-4 h-4 text-primary" />
+              <Trophy className="w-4 h-4 text-primary" />
             </div>
-            <h3 className="font-serif text-xl font-bold text-foreground">Popular Reviews</h3>
+            <h3 className="font-serif text-xl font-bold text-foreground">Hot Comparisons</h3>
           </div>
 
-          {/* Review Items */}
+          {/* Comparison Items */}
           <div className="space-y-4">
-            {popularReviews.map((item, index) => (
+            {hotComparisons.map((comparison, index) => (
               <Link 
                 key={index} 
-                to={item.link}
+                to="/compare"
                 className="block group"
               >
                 <div className="p-3 -mx-3 rounded-xl hover:bg-primary/5 transition-colors duration-200">
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors">
-                      {item.title}
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center flex-shrink-0">
+                      <span className="text-white font-bold text-xs">VS</span>
+                    </div>
+                    <h4 className="font-semibold text-foreground group-hover:text-primary transition-colors text-sm line-clamp-1">
+                      {comparison.product1.name.split(" ").slice(0, 2).join(" ")} vs {comparison.product2.name.split(" ").slice(0, 2).join(" ")}
                     </h4>
-                    {renderStars(item.rating)}
                   </div>
-                  <p className="text-sm text-muted-foreground mb-2 line-clamp-2">
-                    {item.description}
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-muted-foreground/70">{item.timeAgo}</span>
+                  <div className="flex items-center justify-between pl-11">
+                    <span className="text-xs text-muted-foreground flex items-center gap-1">
+                      <TrendingUp className="w-3 h-3" />
+                      {comparison.viewCount} views
+                    </span>
                     <span className="text-xs font-medium text-primary flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                      Read
+                      Compare
                       <ChevronRight className="w-3 h-3" />
                     </span>
                   </div>
                 </div>
-                {index < popularReviews.length - 1 && (
+                {index < hotComparisons.length - 1 && (
                   <div className="border-b border-border/50 mt-1" />
                 )}
               </Link>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* Top Categories Section */}
+      <div className="relative rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 overflow-hidden">
+        <div className="relative p-6">
+          {/* Header */}
+          <div className="flex items-center gap-3 mb-6">
+            <div className="p-2 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20">
+              <Zap className="w-4 h-4 text-primary" />
+            </div>
+            <h3 className="font-serif text-xl font-bold text-foreground">Top Categories</h3>
+          </div>
+
+          {/* Category Items */}
+          <div className="space-y-3">
+            {comparisonCategories.slice(0, 5).map((category, index) => (
+              <Link 
+                key={index} 
+                to={`/${category.slug}`}
+                className="flex items-center justify-between p-2 -mx-2 rounded-lg hover:bg-primary/5 transition-colors group"
+              >
+                <div className="flex items-center gap-3">
+                  <category.icon className="w-4 h-4 text-primary" />
+                  <span className="font-medium text-foreground group-hover:text-primary transition-colors text-sm">
+                    {category.name}
+                  </span>
+                </div>
+                <span className="text-xs text-muted-foreground">
+                  {category.productCount} products
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <Link 
+            to="/compare"
+            className="mt-4 flex items-center justify-center gap-1 text-sm font-medium text-primary hover:underline"
+          >
+            View all categories
+            <ChevronRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
 
@@ -112,7 +117,7 @@ const Sidebar = () => {
           </div>
 
           <p className="text-sm text-muted-foreground mb-5">
-            Get the latest tech reviews and buying guides delivered to your inbox.
+            Get the latest comparisons and buying guides delivered to your inbox.
           </p>
 
           <div className="space-y-3">
