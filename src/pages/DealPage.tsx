@@ -58,11 +58,11 @@ const DealPage = () => {
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Image */}
           <div className="relative">
-            <div className="aspect-square lg:aspect-[4/3] rounded-3xl overflow-hidden bg-card border border-border">
+            <div className="aspect-square lg:aspect-[4/3] rounded-3xl overflow-hidden bg-muted/20 border border-border flex items-center justify-center">
               <img 
                 src={deal.image} 
                 alt={deal.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain p-6"
               />
             </div>
             <div className="absolute top-4 left-4 flex gap-2">
