@@ -1,21 +1,29 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Star, ArrowRight, Bookmark } from "lucide-react";
+import { Star, ArrowRight, Bookmark, Smartphone, MemoryStick, Grid3X3, Battery } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
+interface PhoneSpecsType {
+  screenSize: string;
+  ram: string;
+  pixelDensity: string;
+  battery: string;
+}
+
 interface CategoryProductCardProps {
   title: string;
   image: string;
-  rating: number;
-  reviewCount: number;
+  rating?: number;
+  reviewCount?: number;
+  versusScore?: number;
   price?: string;
   excerpt: string;
   slug: string;
   badge?: string;
   badgeVariant?: "default" | "secondary" | "destructive" | "outline";
-  specs?: string[];
+  specs?: string[] | PhoneSpecsType;
 }
 
 const CategoryProductCard = ({
@@ -23,12 +31,13 @@ const CategoryProductCard = ({
   image,
   rating,
   reviewCount,
+  versusScore,
   price,
   excerpt,
   slug,
   badge,
   badgeVariant = "default",
-  specs = [],
+  specs,
 }: CategoryProductCardProps) => {
   const [imgSrc, setImgSrc] = useState(image);
   const [hasError, setHasError] = useState(false);
@@ -67,31 +76,62 @@ const CategoryProductCard = ({
 
       {/* Content */}
       <div className="p-5 space-y-4">
-        {/* Rating */}
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1">
-            {[...Array(5)].map((_, i) => (
-              <Star
-                key={i}
-                className={`w-4 h-4 ${
-                  i < Math.floor(rating)
-                    ? "fill-primary text-primary"
-                    : "fill-muted/30 text-muted/30"
-                }`}
-              />
-            ))}
+        {/* Versus Score or Rating */}
+        {versusScore !== undefined ? (
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 bg-primary/10 px-3 py-1.5 rounded-full">
+              <span className="text-lg font-bold text-primary">{versusScore}</span>
+              <span className="text-xs text-primary/80">points</span>
+            </div>
           </div>
-          <span className="text-sm font-medium text-foreground">{rating.toFixed(1)}</span>
-          <span className="text-sm text-muted-foreground">({reviewCount} reviews)</span>
-        </div>
+        ) : rating !== undefined && reviewCount !== undefined ? (
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Star
+                  key={i}
+                  className={`w-4 h-4 ${
+                    i < Math.floor(rating)
+                      ? "fill-primary text-primary"
+                      : "fill-muted/30 text-muted/30"
+                  }`}
+                />
+              ))}
+            </div>
+            <span className="text-sm font-medium text-foreground">{rating.toFixed(1)}</span>
+            <span className="text-sm text-muted-foreground">({reviewCount} reviews)</span>
+          </div>
+        ) : null}
 
         {/* Title */}
         <h3 className="font-semibold text-lg text-foreground line-clamp-2 group-hover:text-primary transition-colors">
           {title}
         </h3>
 
-        {/* Specs Pills */}
-        {specs.length > 0 && (
+        {/* Phone Specs with Icons */}
+        {specs && typeof specs === 'object' && !Array.isArray(specs) && (
+          <div className="grid grid-cols-2 gap-2">
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Smartphone className="w-3.5 h-3.5" />
+              <span>{specs.screenSize}</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <MemoryStick className="w-3.5 h-3.5" />
+              <span>{specs.ram}</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Grid3X3 className="w-3.5 h-3.5" />
+              <span>{specs.pixelDensity}</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Battery className="w-3.5 h-3.5" />
+              <span>{specs.battery}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Array Specs Pills */}
+        {specs && Array.isArray(specs) && specs.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {specs.slice(0, 3).map((spec, index) => (
               <span

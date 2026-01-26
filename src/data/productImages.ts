@@ -68,6 +68,67 @@ export const phoneImages: ProductImageMap = {
     url: "",
     fallback: galaxyS25,
   },
+  // New phones from Versus.com content
+  "Xiaomi 15 Ultra": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
+  "Vivo X200 Ultra": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
+  "OnePlus 13": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
+  "Google Pixel 9 Pro XL": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
+  "Xiaomi 15": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
+  "Samsung Galaxy Z Fold 6": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
+  "Google Pixel 9 Pro": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
+  "OnePlus 12": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
+  "iPhone 16 Pro": {
+    url: "",
+    fallback: iphone16ProMax,
+  },
+  "Motorola Edge 50 Ultra": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
+  "Google Pixel 9": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
+  "Samsung Galaxy Z Flip 6": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
+  "iPhone 15 Pro Max": {
+    url: "",
+    fallback: iphone15Pro,
+  },
+  "Nothing Phone (2a)": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
+  "Samsung Galaxy A55": {
+    url: "",
+    fallback: "/placeholder.svg",
+  },
 };
 
 // Laptop images (using local fallbacks)

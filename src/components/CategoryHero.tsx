@@ -16,6 +16,9 @@ interface CategoryHeroProps {
   productCount: number;
   icon: ReactNode;
   accentColor?: string;
+  filterTags?: string[];
+  activeFilter?: string;
+  onFilterChange?: (tag: string) => void;
 }
 
 const CategoryHero = ({
@@ -23,6 +26,9 @@ const CategoryHero = ({
   description,
   productCount,
   icon,
+  filterTags = [],
+  activeFilter,
+  onFilterChange,
 }: CategoryHeroProps) => {
   return (
     <div className="relative overflow-hidden">
@@ -79,6 +85,25 @@ const CategoryHero = ({
             </Button>
           </div>
         </div>
+
+        {/* Quick Filter Tags */}
+        {filterTags.length > 0 && (
+          <div className="flex gap-2 overflow-x-auto pb-2 mt-6 scrollbar-hide">
+            {filterTags.map((tag) => (
+              <button
+                key={tag}
+                onClick={() => onFilterChange?.(tag)}
+                className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
+                  activeFilter === tag
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
